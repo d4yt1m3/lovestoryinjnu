@@ -1,5 +1,5 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
-
-# LoveStoryInJNU
-
-Created in [T3 Code](https://t3.codes).
+```sh
+git clone https://github.com/d4yt1m3/lovestoryinjnu.git
+cd lovestoryinjnu
+npm start
+```

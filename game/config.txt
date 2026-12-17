@@ -1,0 +1,8 @@
+Game_name:恋在江南;
+Game_key:LoveStoryInJNU01;
+Title_img:lakeside-sunset.webp;
+Title_bgm:september.mp3;
+Enable_Appreciation:false;
+Enable_Continue:true;
+Enable_flowchart:false;
+Default_Language:zh_CN;
