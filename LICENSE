@@ -1,12 +1,21 @@
-恋在江南 · 非商业使用许可
+MIT License
+
 Copyright (c) 2026 d4yt1m3
 
-本许可适用于《恋在江南》自 v0.1.1 起随本许可发布的自有程序代码、剧本、对白、角色设定、立绘、背景、配乐及其他自有素材，包括源码和构建产物中的对应内容。
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-在权利人有权许可的范围内，任何人均可为非商业目的使用、复制、修改和分享上述内容。分享时须保留版权声明和本许可，并标明所作修改。
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-未经相关权利人事先书面许可，不得将上述内容的全部或部分、修改版或改编作品用于商业目的，包括销售、付费服务、广告变现、商业推广或集成到商业产品中。免费提供下载不代表用途一定属于非商业用途。
-
-第三方组件及资源适用各自的许可，详见 NOTICE.txt。本许可不限制法律允许的使用，也不改变先前版本已授予的权利。未明确授予的权利由权利人保留。
-
-本项目按现状提供。在适用法律允许的范围内，权利人不提供任何担保，也不承担因使用本项目产生的损失。
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
