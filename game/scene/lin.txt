@@ -21,4 +21,4 @@ changeFigure:none -next;
 :我翻开刚订好的手工书，在空白页上写下了今晚的最后一句话。
 我:希望这本小说，能连载得久一点。
 :序章完  ·  借书的期限
-end;
+changeScene:bookmark.txt;

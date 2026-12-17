@@ -18,4 +18,4 @@ changeBg:road-night.webp -next;
 :回去的路上，手机振了一下。她发来一张手绘地图，从我的宿舍一直画到食堂。
 许知夏:这次跟着我的箭头走哦。
 :序章完  ·  明早七点二十
-end;
+changeScene:breakfast.txt;

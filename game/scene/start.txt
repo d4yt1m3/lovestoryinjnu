@@ -15,10 +15,12 @@ changeBg:avenue-afternoon.webp -next;
 许知夏:左边是卖水的阿姨。右边这只抱着大箭头的，你猜？
 choose:给那只兔子画件红马甲:draw|问她能不能把兔子画帅一点:handsome;
 label:draw;
+setVar:rabbitStyle=1;
 我:借支红笔。好歹是个志愿者，得穿得正式点。
 许知夏:那我画个小一点的跟在旁边。今天刚认识的，暂时挨近一点吧。
 jumpLabel:club;
 label:handsome;
+setVar:rabbitStyle=2;
 我:人工智能专业，擅长修图。要不要我帮你把右边这只美化一下？
 许知夏:不行。耳朵一长一短才像你，刚才你的帽子就是歪的。
 label:club;

@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "bash build.sh",
-    "start": "npm run build && python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
+    "start": "npm run build && python3 serve.py"
   },
   "version": "0.1.2",
   "license": "MIT"
