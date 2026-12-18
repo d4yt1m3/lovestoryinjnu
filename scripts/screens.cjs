@@ -24,3 +24,15 @@ replace(choose, fallback, `const first = props.options[0]?.text;
     ` + fallback);
 const title = screens + 'title/default/index.js';
 replace(title, "renderButton('exit',", "_jsx(window.Lihu.Shelf, {}, 'journal'), renderButton('exit',");
+
+// Bridge the pinned runtime's save-aware stage to the campus overlays.
+replace('index.html','</head>', ['air','campus'].map(name =>
+  '<link rel="stylesheet" href="./game/'+name+'.css">').join('') +
+  ['air','blink','campus'].map(name=>'<script src="./game/'+name+'.js"></script>').join('')+'</head>');
+replace('assets/index-D9DupsMp.js','function P4(){',`function P4(){
+  window.Campus.connect({
+    read:()=>({stage:Re.getViewStageState(), data:H.sceneManager.sceneData,
+      gui:vt.getState().GUI, options:vt.getState().userData.optionData, pixi:H.gameplay.pixiStage}),
+    save:(key,value)=>Re.setStageVarAndCommit({key,value}),
+    pause:()=>{kx();qa()}
+  });`);

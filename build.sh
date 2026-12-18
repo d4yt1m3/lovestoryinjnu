@@ -30,4 +30,5 @@ manifest.name = manifest.short_name = "恋在江南";
 manifest.description = "江南大学校园恋爱短篇 · 迎新序章";
 fs.writeFileSync(file, JSON.stringify(manifest, null, 2));
 '
+node scripts/eyelids.cjs
 node scripts/screens.cjs

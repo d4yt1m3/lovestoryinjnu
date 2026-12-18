@@ -1,12 +1,14 @@
+setVar:campusScene=5;
 changeBg:road-night.webp -next;
 :第二天，傍晚六点五十二分。图书馆门口。
 :隔着一排自行车，我看见晚晴学姐把书从包里拿出来，又放回去。
 :第三次拿出来时，她终于看见了我。
-changeFigure:lin-wanqing-smile.webp -next;
+changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
 林晚晴:你早到了八分钟。
 我:学姐也是。
 林晚晴:我来还书，顺便等你。
 :身后的自动还书机亮着一行字。「本次归还成功。时间：18:31。」
+changeFigure:lin-wanqing-shy.webp -duration=165 -animationFlag=on -eyesOpen=lin-wanqing-shy.webp -eyesClose=lin-wanqing-shy-blink.webp -next;
 林晚晴:……那台机器的字，怎么这么大。
 changeFigure:none -next;
 changeBg:bookmark.webp -next;
@@ -20,6 +22,8 @@ unlockCg:bookmark.webp -name=夹在第十七页的秋天;
 :叶子底下压着一行铅笔小字。「读到喜欢的地方，可以在这里停一下。」下面留了两行空白。
 choose:把银杏叶往前挪一页:earlier|问她借一支铅笔:pencil;
 label:earlier;
+setVar:linMemory=1;
+setVar:linBond=linBond + 1;
 我:我想停在前一页。
 林晚晴:第十六页？那里只印了个章节名吧。
 我:嗯。「她提前到了二十分钟」。
@@ -29,6 +33,8 @@ label:earlier;
 林晚晴:那你算错了。我提前了二十九分钟。
 jumpLabel:read;
 label:pencil;
+setVar:linMemory=2;
+setVar:linBond=linBond + 2;
 :她递来一支削得很短的铅笔。我在空白处写下「图书馆门口，晚上七点」。
 林晚晴:这里是让你记页码的。
 我:可我现在最喜欢的这段，书里还没写。
@@ -36,19 +42,19 @@ label:pencil;
 林晚晴:「同意」。这样够不够两个人的读后感？
 label:read;
 changeBg:road-night.webp -next;
-changeFigure:lin-wanqing-smile.webp -next;
+changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
 :我们在台阶上坐下来。她说只陪我读完这一页。
 :翻到下一页时，我特意停了一下。她没说话，只伸出一根手指，把快要翻回去的书角轻轻按住了。
 我:学姐，看完了吗？
 林晚晴:还差一行。
 :过了好一会儿，那根手指还停在原处。
 我:这一行有这么难懂？
-changeFigure:lin-wanqing-shy.webp -next;
+changeFigure:lin-wanqing-shy.webp -duration=165 -animationFlag=on -eyesOpen=lin-wanqing-shy.webp -eyesClose=lin-wanqing-shy-blink.webp -next;
 林晚晴:我刚才说，只陪你读完这一页。
 林晚晴:你要是再问一次，我就没有借口坐在这里了。
 :我把银杏叶夹回去，合上书。
 我:那换我陪你。沿着湖走一圈，好吗？
-changeFigure:lin-wanqing-smile.webp -next;
+changeFigure:lin-wanqing-smile.webp -duration=165 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
 林晚晴:好。不过今天就别往后翻了。
 我:怕我读得太快？
 林晚晴:嗯。明天我还想跟你从这一页接着看。

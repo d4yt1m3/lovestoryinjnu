@@ -82,7 +82,7 @@ window.Lihu = (() => {
           h('div',{className:'li-avatar'}),h('p',null,person.line),h('p',null,person.hint),
           reply<0 ? btn(h('img',{src:map,alt:'小蠡湖手绘地图'}),()=>go('map'),'li-attachment') :
             h('div',{className:'li-chat-reply'},h('p',{className:'mine'},person.replies[reply]),h('p',null,person.answers[reply]))),
-        h('footer',null,reply<0 ? person.replies.map((s,i)=>btn(s,()=>answer(i),'',{key:i})) :
+        h('footer',null,reply<0 ? person.replies.map((s,i)=>btn(s,()=>{window.Campus.reply(i);answer(i)},'',{key:i})) :
           btn('打开小蠡湖地图  →',()=>go('map'),'primary'))),
       step==='map' && h('section',{className:'li-full'},
         header('小蠡湖  /  十月',()=>go('phone')),
@@ -97,5 +97,5 @@ window.Lihu = (() => {
         h(Print,{photo}), h('footer',null,error ? '浏览器未允许保存' : btn(collected.includes(photo.site)?'替换照片，继续逛':'贴好，再逛逛',()=>keep(false)),
           btn(error?'不保存，继续':collected.includes(photo.site)?'替换并发给她':'贴好，发给她',error?()=>finish(photo.site):()=>keep(true),'primary'))));
   }
-  return {Walk,Shelf};
+  return {Walk,Shelf,read,people,places};
 })();
