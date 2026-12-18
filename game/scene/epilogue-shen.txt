@@ -1,8 +1,9 @@
 setVar:campusScene=31;
+jumpLabel:missed -when=shenEnding==3;
 bgm:september.mp3 -volume=48;
 changeBg:clubs-afternoon.webp -next;
 :尾声　第一排  ·  沈予安
-:九月，理学院的迎新摊位。一个戴着红袖章的学姐正给新生分发自己做的入学小册子。
+:九月，数学与数据科学学院的迎新摊位。一个戴着红袖章的学姐正给新生分发自己做的入学小册子。
 changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-smile.webp -eyesClose=shen-yuan-smile-blink.webp -next;
 沈予安:最后一页有空课表。建议你们先拿粉色的笔，填一件特别想做的事。
 新生:学姐，我还不知道自己喜欢什么，怎么办？
@@ -27,6 +28,17 @@ changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-y
 label:card;
 changeFigure:none -next;
 :沈予安线完  ·  慢慢想
+jumpLabel:sendCard;
+label:missed;
+bgm:winter.mp3 -volume=38;
+changeBg:clubs-afternoon.webp -next;
+:又一个九月  ·  空课
+:我终于把星期三空了出来。十二点半，食堂二楼，两只蛋挞刚出炉。
+:她回了我一张新课表。粉色那格写着「自己去试一家没吃过的店」。
+沈予安:谢谢你还记得。我现在不用等别人有空，才安排自己喜欢的事了。
+:我把第二只蛋挞装进纸袋。走到楼下，袋子已经不热了。
+:沈予安线完  ·  错过
+label:sendCard;
 choose:收好予安的明信片:finish;
 label:finish;
 end;

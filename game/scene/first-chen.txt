@@ -16,7 +16,7 @@ changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on 
 我:啊？
 陈映禾:后面那棵树。刚才从你脑袋上长出来的。
 changeFigure:none -next;
-:等摄影社的新生陆续到齐，她已经帮我试了十七次光。
+:等摄影爱好者协会的新生陆续到齐，她已经帮我试了十七次光。
 :十几个刚认识的人挤在长椅前。她把眼镜往上一推，喊「刚才谁说咱们社管饭来着」。所有人都笑了。
 :快门响了三声。大家围过来看，一张张点过去，选定了最后那张。我帮忙把它印了出来。
 changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
@@ -54,7 +54,7 @@ setVar:chenBond=chenBond + 1;
 changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
 :她把照片翻过来。十五个名字写完，她在最后一行写了「陈映禾」，又画了个戴眼镜的小圆脸。
 陈映禾:你也签。
-我:我又没入社。
+我:我又没入会。
 陈映禾:今天的地平线相当平。你有重大贡献。
 :她的名字旁边，还给我留了很宽的一块空地。
 label:noodles;

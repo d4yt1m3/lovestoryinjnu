@@ -63,5 +63,5 @@ jumpLabel:group -when=firstVisit>0;
 :第一章完  ·  还差一行
 changeScene:walk-lin.txt;
 label:group;
-:回寝室时，五人群已经改名了。新群名叫「离交稿还有二十一天」。
-changeScene:binding.txt;
+:回寝室时，八人群已经改名了。新群名叫「离交稿还有二十一天」。
+changeScene:first-lu.txt;

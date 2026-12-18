@@ -1,0 +1,50 @@
+setVar:campusScene=33;
+changeBg:classroom-afternoon.webp -next;
+:下午三点，离下一节课还有二十分钟。我刚到空教室门口，手机就亮了。
+唐梨:「请进。最后一排，靠窗，橙色的那个。」
+changeFigure:tang-li-smile.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-smile.webp -eyesClose=tang-li-smile-blink.webp -next;
+:她在我面前举起一只橙子。
+我:我还以为说的是头发。
+唐梨:这样答错也有奖。拿着。
+:她掏出一副有线耳机，左边塞进自己耳朵，右边递给了我。屏幕上，一只胖得很不适合飞行的黑猫爬上纸飞机。
+:我把进度条拖回开头。
+我:这里。舱门开的时候，它怎么往后看了一眼？
+唐梨:……你发现了？
+:她突然坐直。膝盖撞到桌肚，橙子骨碌碌滚到我手边。
+唐梨:我昨天为了这一眼，画到宿管阿姨起床。室友看了三遍，只问我猫为什么没有脖子。
+我:它在等谁？
+唐梨:没想好。原来画了个送行的，越画越像它欠人家钱。
+changeFigure:none -next;
+:片尾滚过一长串「唐梨」。最后一行很小的字，「特别鸣谢　右声道」。
+:她按下空格，把分镜本推过来。最后一格，纸飞机飞出画面，只剩一条弯弯的白线。
+唐梨:你觉得，地上该有谁？
+choose:让地面塔台说一句「看见你了」:tower|留一盏一直亮着的灯:lamp;
+label:tower;
+setVar:tangFirst=1;
+setVar:tangBond=tangBond + 2;
+我:地面呼叫阿黑。看见你了，飞得很稳。
+changeFigure:tang-li-shy.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-shy.webp -eyesClose=tang-li-shy-blink.webp -next;
+唐梨:你等一下。刚才那句，用刚才那个声音，再来一次。
+我:我刚才是什么声音？
+唐梨:就是……好像觉得我肯定能飞起来的那种声音。
+jumpLabel:ring;
+label:lamp;
+setVar:tangFirst=2;
+setVar:tangBond=tangBond + 1;
+我:画个小窗户吧。猫飞过去的时候，灯闪两下。
+changeFigure:tang-li-smile.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-smile.webp -eyesClose=tang-li-smile-blink.webp -next;
+:她拿铅笔点了两个小方块。想了想，又在旁边画了个趴在桌上睡着的人。
+唐梨:我室友。每次我赶稿子，她都说要陪我熬，十点半准时睡着。
+我:那灯呢？
+唐梨:她买的小台灯。夹在我床边，用了两年了。
+label:ring;
+:上课铃响。我们同时往两边站起来，又被耳机线拽回了原位。
+changeFigure:tang-li-shy.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-shy.webp -eyesClose=tang-li-shy-blink.webp -next;
+:唐梨捂着右边脸。我揉了揉左边的额头。
+唐梨:声道反了。
+:我正想说什么，她已经抓着包跑出了教室。
+changeFigure:none -next;
+唐梨:「橙子别忘了拿。」
+唐梨:「还有，你刚才问它在等谁的时候，我其实特别开心。」
+:这次我没打字。我把耳机接回手机，给她录了一句「收到」。
+changeScene:first-chen.txt;

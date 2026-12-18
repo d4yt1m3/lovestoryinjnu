@@ -1,29 +1,40 @@
 .title-enter__initial-background {
-  background: linear-gradient(#25355712,#1e224e70), url('./background/lakeside-sunset.webp') center/cover !important;
+  background: linear-gradient(transparent 62%,#14234088), url('./background/east-splash.webp') center/cover !important;
 }
-.title-enter-container__center-text > div {color:white!important;letter-spacing:.26em;text-shadow:0 3px 16px #3d426a}
+.title-enter-container__center-text > div {position:relative;top:34%;color:white!important;letter-spacing:.26em;text-shadow:0 3px 16px #3d426a}
+.Title_main {
+  background-image:url('./background/september-group.webp')!important;
+}
 .Title_main::before {
   content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,#fffdf7ed, #fff8f1bd 21%, transparent 43%),
-    url('./figure/xu-zhixia-smile.webp') 30% 100% / auto 86% no-repeat,
-    url('./figure/lin-wanqing-smile.webp') 95% 100% / auto 94% no-repeat,
-    url('./figure/chen-yinghe-smile.webp') 63% 100% / auto 81% no-repeat,
-    url('./figure/shen-yuan-smile.webp') 122% 100% / auto 85% no-repeat;
+  pointer-events:none;
+  background:linear-gradient(90deg,#fffdf7e0, #fff8f1a3 16%, transparent 30%);
 }
 .Title_main .Title_buttonList {padding:370px 0 0 300px;background:none!important}
 .Title_buttonList::before {
-  content:"恋在江南";white-space:nowrap; position:absolute;top:252px;left:130px;
-  font:bold 160px "Songti SC","STSong",serif;letter-spacing:.05em;
+  content:"恋在江南";white-space:nowrap; position:absolute;top:252px;left:90px;
+  font:bold 126px "Songti SC","STSong",serif;letter-spacing:.05em;
   color:#3a456e;text-shadow:0 4px 0 white,0 10px 26px #fff;
 }
 .Title_buttonList::after {
-  content:"L O V E   S T O R Y   I N   J N U";white-space:pre;position:absolute;top:469px;left:148px;
-  color:#b35168;font:600 30px Georgia;letter-spacing:5px;
+  content:"L O V E   S T O R Y   I N   J N U";white-space:pre;position:absolute;top:432px;left:104px;
+  color:#b35168;font:600 25px Georgia;letter-spacing:3.5px;
 }
 .Title_main .Title_button {margin:8px 0!important;padding:12px 0!important}
 .Title_main .Title_button_text {color:#354268!important;text-shadow:0 2px 12px white!important}
 .Title_main .Title_button:hover .Title_button_text {color:#b84b69!important;transform:translateX(12px)}
 .Title_main .Title_button:last-child {display:none}
-.Choose_Main .Choose_item {background:#fffaf4ef;border-radius:64px;color:#3a456e}
-.Choose_Main .Choose_item:hover {background:white;border-color:#df8ca4}
 body .TextBox_Container .TextBox_Background {background:linear-gradient(transparent,#161e41b8 29%,#151d40e8)!important;mask:none!important;-webkit-mask:none!important}
+
+body .Choose_Main {height:1100px!important}
+body .Choose_Main .Choose_item {
+  margin:9px 0;
+  padding:11px 56px;
+  background:#fffaf4f2;
+  border-radius:60px;
+  transition:background-color .15s,border-color .15s;
+}
+body .Choose_Main .Choose_item:is(:hover,:focus-visible,:active):enabled {
+  background:#ffdee2;
+  border-color:#df8ca4;
+}

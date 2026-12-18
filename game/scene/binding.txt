@@ -1,7 +1,7 @@
 setVar:campusScene=1;
 changeBg:classroom-afternoon.webp -next;
 :九月底，群名终于变成「离交稿还有四十分钟」。
-:我们五个围在讲台边，盯着手工书的最后一页。
+:我们八个围在讲台边，盯着手工书的最后一页。
 changeFigure:xu-zhixia-smile.webp -duration=220 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
 许知夏:你们有没有觉得，这只兔子有一点点……扁？
 陈映禾:它刚才还好好的。
@@ -12,16 +12,32 @@ changeFigure:chen-yinghe-smile.webp -duration=220 -animationFlag=on -eyesOpen=ch
 陈映禾:等一下。你们谁有创可贴？
 我:纸割到手了？
 陈映禾:给它。工伤。
-:我还真从钱包里摸出一片。四个人凑过来看，包装上印着一行小字，防水，透气，肤色。
+:我还真从钱包里摸出一片。七个人凑过来看，包装上印着一行小字，防水，透气，肤色。
 changeFigure:lin-wanqing-smile.webp -duration=220 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
 林晚晴:要不要让耳朵留在外面？合起来，正好可以当书签。
 许知夏:那得有个往外钻的理由。最后一页写了什么？
-:我翻开本子。我们各自写了一句话，五行字挤在一块儿。
+:我翻开本子。我们各自写了一句话，八行字挤在一块儿。
+jumpLabel:stars -when=firstVisit==6;
+jumpLabel:silk -when=firstVisit==7;
+jumpLabel:dub -when=firstVisit==5;
 jumpLabel:fold -when=firstVisit==4;
 jumpLabel:lake -when=firstVisit==1;
 jumpLabel:thread -when=firstVisit==2;
 :「两块五的合照。」最后那个句号被谁改成了一个小镜头。
 陈映禾:还差一张。下次我要拍到整张脸。
+jumpLabel:fix;
+label:stars;
+陆星遥:「从路牌背面出发，向北走，走到有两只脚的地方。」
+我:这个导航软件能卸载吗？
+jumpLabel:fix;
+label:silk;
+秦涵:「温馨提示，翻页前，请先解开挂在书角上的袖子。」
+我:有这么严重吗？
+:她没说话，指了指我的书包带。
+jumpLabel:fix;
+label:dub;
+:「本书翻动时请自行配音。」旁边一只戴耳机的小黑猫，正用爪子敲一块箭头牌。
+唐梨:翻慢一点。它还没敲到右边。
 jumpLabel:fix;
 label:fold;
 :「装订前，请检查辫子。」后面画了一把打了叉的订书机。
@@ -40,7 +56,7 @@ label:thread;
 label:fix;
 changeFigure:none -next;
 :晚晴把剪刀和胶水往中间一推。离交稿还有三十七分钟，足够给兔子找个去处。
-choose:陪知夏剪一扇能推开的小窗:paper|和晚晴给兔子续写一句:line|借映禾的镜头拍窗外:focus|和予安做一道折纸机关:hinge;
+choose:陪知夏剪一扇能推开的小窗:paper|和晚晴给兔子续写一句:line|借映禾的镜头拍窗外:focus|和予安做一道折纸机关:hinge|跟唐梨给兔子配音:voice|和星遥做个会转的夜空:orbit|和秦涵缝一个小口袋:sew;
 label:paper;
 setVar:workshop=1;
 setVar:xuBond=xuBond + 2;
@@ -88,10 +104,46 @@ changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen
 我:最早这只，上星期就折好了？
 changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-shy.webp -eyesClose=shen-yuan-shy-blink.webp -next;
 沈予安:嗯。你说你周五有空。我想，得留个好玩的地方让你做。
+jumpLabel:done;
+label:voice;
+setVar:workshop=5;
+setVar:tangBond=tangBond + 2;
+changeFigure:tang-li-smile.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-smile.webp -eyesClose=tang-li-smile-blink.webp -next;
+唐梨:我配兔子，你配耳朵。准备，三、二、一。
+我:等一下，耳朵有什么台词？
+唐梨:你听到什么，就小声告诉我。
+:我低下头。她一手捂住嘴，另一只手放在耳边，装作一只很专心的兔子。
+我:听到你在笑。
+changeFigure:tang-li-shy.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-shy.webp -eyesClose=tang-li-shy-blink.webp -next;
+唐梨:再听听。
+:教室里只剩下风扇转动的声音。她脸红了一会儿，伸手来拿我的录音笔。
+唐梨:这段我自己留。交给学姐的那版，配个「啵」就行。
+jumpLabel:done;
+label:orbit;
+setVar:workshop=6;
+setVar:luBond=luBond + 2;
+changeFigure:lu-xingyao-smile.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-smile.webp -eyesClose=lu-xingyao-smile-blink.webp -next;
+:星遥把透明片叠在兔子上。只用一颗两脚钉，窗外的星星就能绕着它转。
+陆星遥:转慢点。你一下把我这学期转完了。
+我:那就倒回去。想回哪一天？
+changeFigure:lu-xingyao-shy.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-shy.webp -eyesClose=lu-xingyao-shy-blink.webp -next;
+陆星遥:周四。你站在布前面那天。我想再看一遍，你鼻尖亮起来的样子。
+jumpLabel:done;
+label:sew;
+setVar:workshop=7;
+setVar:qinBond=qinBond + 2;
+changeFigure:qin-han-smile.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-smile.webp -eyesClose=qin-han-smile-blink.webp -next;
+:秦涵用剩下的布做了个小口袋。兔子塞进去，只露出两只耳朵。
+我:它睡着了？
+秦涵:嗯，盖好。现在轮到你了。
+:她在我包上那只燕子眼睛的位置落下一针，把线藏好。
+changeFigure:qin-han-shy.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-shy.webp -eyesClose=qin-han-shy-blink.webp -next;
+秦涵:说好下次见面给你点的。你怎么都不催我呀？
+我:我还想多见几次呢。
 label:done;
 changeFigure:none -next;
 :交稿前三分钟，我们把书塞进了展柜。兔子两只耳朵露在外面，隔着玻璃，冲路过的人招手。
 :第二天去看，柜门上贴着一张便签。「请问这本能借吗？」
-:底下四种笔迹，写的全是「能」。
-:第一章完  ·  一本书的五个作者
+:底下七种笔迹，写的全是「能」。
+:第一章完  ·  一本书的八个作者
 changeScene:invite-october.txt;

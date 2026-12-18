@@ -1,0 +1,22 @@
+setVar:campusScene=46;
+changeBg:avenue-afternoon.webp -next;
+changeFigure:qin-han-smile.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-smile.webp -eyesClose=qin-han-smile-blink.webp -next;
+:秦涵把团扇递给我，自己扶着星图。两条细绳中间打了个小得看不见的结。
+秦涵:你捏着这个圈。对，先别用劲。
+我:你经常给人解这个？
+秦涵:一般是我自己走路挂在门把手上。上个月最远的一次，从宿舍走到电梯，才发现还牵着一根晾衣绳。
+:结松开的那一刻，她松了口气。我却发现手腕上还挂着一根红线。
+我:这根呢？
+changeFigure:qin-han-shy.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-shy.webp -eyesClose=qin-han-shy-blink.webp -next;
+秦涵:这根是我的。等一下，别拽。
+:她从小布包里摸出一把剪刀，咔嚓一下。我这边剩了半截线，她袖口少了一只没缝完的小燕子。
+我:剪坏了？
+秦涵:本来只想绣一只。现在看来，你得来帮我做另一只了。
+我:我只会缝扣子。
+秦涵:正好。我这身战国袍靠系带，不用扣子。书袋上倒还缺一颗，交给你了。
+:她把那根红线打成一个小圈，套在我的书包拉链上。
+秦涵:周四见面，凭这个认领你。
+changeFigure:none -next;
+setVar:firstVisit=7;
+setVar:qinBond=qinBond + 1;
+changeScene:invitations.txt;

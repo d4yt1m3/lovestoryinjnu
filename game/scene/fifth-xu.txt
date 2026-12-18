@@ -70,7 +70,20 @@ changeFigure:xu-zhixia-shy.webp -duration=165 -animationFlag=on -eyesOpen=xu-zhi
 :她把两本书并排放好，又把笔推到我面前。
 许知夏:我喜欢你。来，轮到你了。
 changeFigure:none -next;
-choose:告诉她，我也喜欢她:love|诚实地告诉她，我想做朋友:friend;
+choose:告诉她，我也喜欢她:love|诚实地告诉她，我想做朋友:friend|把纸条塞回去，假装没听清:hesitate;
+label:hesitate;
+:她还在等我回答。如果现在走开，这段话也许再没有机会说完。
+choose:留下来，认真告诉她我喜欢她:love|说清楚我想做朋友:friend|还是没有回答，错过这一次:miss;
+label:miss;
+setVar:xuEnding=3;
+我:要不先把书订完？打印店快关门了。
+:她举着笔，过了好一会儿，才把它扣上。
+许知夏:嗯。那你那一半，我就给你空着。
+:订书机咔哒响了两次。这一次她没把另一本递给我。
+changeFigure:none -next;
+changeBg:road-night.webp -next;
+:第五章完  ·  没有寄出的那一半
+changeScene:epilogue-xu.txt;
 label:love;
 setVar:xuEnding=1;
 我:我也喜欢你，许知夏。想跟你谈恋爱。

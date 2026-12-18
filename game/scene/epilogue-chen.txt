@@ -1,8 +1,9 @@
 setVar:campusScene=24;
+jumpLabel:missed -when=chenEnding==3;
 bgm:september.mp3 -volume=48;
 changeBg:clubs-afternoon.webp -next;
 :尾声　请看这里  ·  陈映禾
-:大三开学，摄影社多了一项业务。免费拍照，现场打印。每人一张，拍不好可以重来。
+:大三开学，摄影爱好者协会多了一项业务。免费拍照，现场打印。每人一张，拍不好可以重来。
 :队伍拐了两个弯。排在最前面的女生紧紧抓着背包带，问能不能把自己拍瘦一点。
 changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
 陈映禾:能。我先给你拍一张，你看看想怎么改，行吗？
@@ -21,7 +22,7 @@ changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on 
 我:先回答一个问题。周末跟我回家吃饭，你想让我怎么介绍你？
 changeFigure:chen-yinghe-shy.webp -duration=165 -animationFlag=on -eyesOpen=chen-yinghe-shy.webp -eyesClose=chen-yinghe-shy-blink.webp -next;
 :她把眼镜往上推了推，接过我手里的水笔，趴在纸板背面写了好一会儿。
-:「陈映禾，摄影社，擅长拍人。爱吃面，不吃香菜。第一次来有点紧张，麻烦大家多笑一笑。」
+:「陈映禾，摄影爱好者协会，擅长拍人。爱吃面，不吃香菜。第一次来有点紧张，麻烦大家多笑一笑。」
 我:你是不是漏了最重要的一项？
 陈映禾:你把牌子翻过来。
 :正面只有三个字。「女朋友」。旁边一个大大的箭头，指向她自己。
@@ -55,7 +56,7 @@ changeBg:avenue-afternoon.webp -next;
 :她把三脚架架在长椅前，朝还没走远的新生挥了挥手。
 changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
 陈映禾:麻烦大家再来一张！这次谁帮忙喊一下？
-:一个刚刚入社的女生自告奋勇。她说，等我喊到三，你们就说摄影社最好的福利是什么。
+:一个刚刚入会的女生自告奋勇。她说，等我喊到三，你们就说摄影爱好者协会最好的福利是什么。
 :映禾按下快门，跑了两步，又回头冲我伸出手。
 陈映禾:还不快来？
 :我跟她一块儿挤进那个空隙。周围有人用气声问，咱们社到底有什么福利啊？
@@ -68,6 +69,17 @@ changeFigure:none -next;
 :「摄影师在场。」
 :陈映禾线完  ·  摄影师在场
 label:card;
+jumpLabel:sendCard;
+label:missed;
+bgm:winter.mp3 -volume=38;
+changeBg:clubs-afternoon.webp -next;
+:又一个九月  ·  画面以外
+:招新照洗出来时，我第一眼就找到了映禾。她站在最中间，圆眼镜上有两粒小小的光。
+:大家都在笑。她这次把自己拍得很好。
+:我在手机里翻到去年那张合照。右下角青绿色的一缕头发，我一直没舍得剪。
+:我们最后一次同时出现在一张照片里，原来是在一把汤勺上。
+:陈映禾线完  ·  错过
+label:sendCard;
 choose:收好映禾的明信片:finish;
 label:finish;
 end;

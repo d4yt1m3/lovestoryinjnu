@@ -1,0 +1,42 @@
+setVar:campusScene=36;
+bgm:winter.mp3 -volume=46;
+changeBg:winter.webp -next;
+:第四章　雪的音量  ·  唐梨
+changeFigure:tang-li-smile.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-smile.webp -eyesClose=tang-li-smile-blink.webp -next;
+:一月，唐梨终于舍得从暖气房里出来。她给录音笔套上绒袜，在校车站旁边蹲了五分钟。
+唐梨:动画里下雪都沙沙响。真的雪怎么这么安静。
+我:你想录给谁？
+唐梨:给我室友。她去南方实习了，走之前说，江大下雪一定要叫她。
+:她给我看手机。上一次对话停在十一月。她打了一行字，没发，又删掉。
+唐梨:隔这么久，突然找她会不会很奇怪？
+choose:踩出一串很响的脚印:one|把录音笔转向她:two;
+label:one;
+setVar:tangWinter=1;
+setVar:tangBond=tangBond + 2;
+我:你就说，找了个临时演员，演雪。
+:我从路灯这头跑到那头。第二趟，身后多了一串小得多的脚印。
+唐梨:停！主角跑太快了，导演追不上！
+jumpLabel:both;
+label:two;
+setVar:tangWinter=2;
+setVar:tangBond=tangBond + 1;
+我:她想听的，会不会是这个？
+唐梨:什么？
+:我按下回放。里面是她刚才吸着鼻子抱怨「真的雪怎么这么安静」。
+changeFigure:tang-li-shy.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-shy.webp -eyesClose=tang-li-shy-blink.webp -next;
+唐梨:……鼻音太重了吧。再录一次。
+label:both;
+changeFigure:none -next;
+:消息发出去不到半分钟，对面打来了视频。她们从第一场雪聊到宿舍窗台上那盆死了两次的薄荷。
+changeFigure:tang-li-smile.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-smile.webp -eyesClose=tang-li-smile-blink.webp -next;
+唐梨:我一直以为毕业最可怕的是没工作。
+唐梨:可能更怕有一天，想找谁说句话，还得先攒够一场雪。
+我:你现在给我发个句号试试。
+:手机一振。我在她旁边按下接听。
+我:喂，今天没下雪也可以。
+changeFigure:tang-li-shy.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-shy.webp -eyesClose=tang-li-shy-blink.webp -next;
+唐梨:……那明天也接啊。
+changeFigure:none -next;
+:第四章完  ·  雪的音量
+setVar:winterDate=5;
+changeScene:invite-fifth.txt;

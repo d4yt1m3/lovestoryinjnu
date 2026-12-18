@@ -1,0 +1,46 @@
+setVar:campusScene=41;
+bgm:october.mp3 -volume=46;
+changeBg:lakeside-sunset.webp -next;
+:第二章　迟到的第一颗星  ·  陆星遥
+changeFigure:lu-xingyao-smile.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-smile.webp -eyesClose=lu-xingyao-smile-blink.webp -next;
+:十月，陆星遥把一只耳机塞给我。里面每隔半分钟，就有人用一本正经的声音报告一次时间。
+我:这是哪家电台？
+陆星遥:我录的。今天比赛，看谁先发现第一颗星。低头看表就要输。
+我:输的人干吗？
+陆星遥:陪赢的人吃晚饭。
+我:那赢的人呢？
+陆星遥:陪输的人啊。
+:我转头看她。她把星图举得高高的，刚好挡住半张脸。
+陆星遥:认真点，比赛已经开始三分钟了。
+:一粒光从教学楼上方冒出来。我伸手一指。光点闪了两下，慢悠悠地飞走了。
+choose:给路过的飞机记一分:one|把望远镜递给她:two;
+label:one;
+setVar:luAutumn=1;
+setVar:luBond=luBond + 2;
+我:现在比分，飞机一，咱俩零。
+:她笑得肩膀发颤。半分钟后，耳机里传来一声干干净净的「十八点零七分」。
+陆星遥:我以前怎么没发现，自己的声音这么凶。
+jumpLabel:both;
+label:two;
+setVar:luAutumn=2;
+setVar:luBond=luBond + 1;
+我:你确认一下，刚才那个乘客吃的什么。
+陆星遥:好的，据目击者报告，有一位乘客正在吃……
+:她把镜头盖扣回去。
+陆星遥:不行。我太饿了，连云都像炸鸡。
+label:both;
+changeFigure:none -next;
+changeBg:road-night.webp -next;
+:吃完晚饭，走到宿舍楼下，她忽然扯了扯我的袖子。
+changeFigure:lu-xingyao-shy.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-shy.webp -eyesClose=lu-xingyao-shy-blink.webp -next;
+陆星遥:看。那棵树往右，两根手指宽。
+:树杈间露出一粒亮点。我们站着看了好一会儿，它没有飞走。
+我:恭喜。明天想吃什么？
+陆星遥:明天也算吗？
+我:刚才那顿是陪飞机吃的。
+:她把另一只耳机也塞进我手里。这一回，报时的人在最后偷偷加了一句。
+陆星遥:「如果今天没看到，明天还来吗？」
+changeFigure:none -next;
+:第二章完  ·  迟到的第一颗星
+setVar:autumnDate=6;
+changeScene:invite-third.txt;

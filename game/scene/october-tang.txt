@@ -1,0 +1,42 @@
+setVar:campusScene=34;
+bgm:october.mp3 -volume=46;
+changeBg:classroom-afternoon.webp -next;
+:第二章　请在哔声后起飞  ·  唐梨
+changeFigure:tang-li-smile.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-smile.webp -eyesClose=tang-li-smile-blink.webp -next;
+:十月，唐梨约我去空教室录片头。她带来了两只枕头、一条小毯子和半袋虾条。
+我:学姐，咱们录几天？
+唐梨:枕头吸音，毯子挡风。虾条是报酬。你别动，先让我挑个声音。
+:她清清嗓子。下一秒，一位老船长在教室里宣布，距离月面还有三分钟。
+:紧接着是飞行员、修理工、乘务员和一位急着上厕所的小乘客。五个人吵成一团，她自己差点没接上气。
+我:既然一个人都能配，叫我来干什么？
+唐梨:飞船熄火以后，有个地面的人要接它回家。
+:她把台本翻到最后。纸上只有一个空括号。
+唐梨:试了十七遍。自己等自己回来，听着总有点傻。
+choose:把枕头挪近点，轻声说「我在」:one|用播音腔报出宿舍宵禁时间:two;
+label:one;
+setVar:tangAutumn=1;
+setVar:tangBond=tangBond + 2;
+我:阿黑，听见了吗？我在。
+changeFigure:tang-li-shy.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-shy.webp -eyesClose=tang-li-shy-blink.webp -next;
+:她忘记按停。录音里多出好长一段呼吸声。
+唐梨:这一条，能不能给我留个没加背景音乐的版本？
+jumpLabel:both;
+label:two;
+setVar:tangAutumn=2;
+setVar:tangBond=tangBond + 1;
+我:本次航班即将抵达宿舍楼。请带好随身物品，尤其是没吃完的半袋虾条。
+:她把脸埋进枕头里，闷闷地笑。
+唐梨:完了。我现在一看月亮就想吃虾条。
+label:both;
+changeFigure:none -next;
+:收摊时我发现，那条小毯子底下还有半本用订书钉钉起来的漫画。
+我:你还画过漫画？
+唐梨:初中画的。每话结尾都写「下回见」。其实根本没人看。
+我:借我？我想看看下一话。
+changeFigure:tang-li-shy.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-shy.webp -eyesClose=tang-li-shy-blink.webp -next;
+:她把书递给我，又飞快地抽回去，在扉页上添了几个字。
+:「读者人数　壹」。
+changeFigure:none -next;
+:第二章完  ·  请在哔声后起飞
+setVar:autumnDate=5;
+changeScene:invite-third.txt;

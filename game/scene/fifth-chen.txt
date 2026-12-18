@@ -36,7 +36,21 @@ changeFigure:chen-yinghe-shy.webp -duration=165 -animationFlag=on -eyesOpen=chen
 :她没去按快门。我们两个还站在粉笔画的小叉上，脚尖隔着一寸。
 陈映禾:我想先听听你想怎么说。
 changeFigure:none -next;
-choose:我喜欢你，映禾。想做你男朋友:love|我想做那个能陪你拍到老的朋友:friend;
+choose:我喜欢你，映禾。想做你男朋友:love|我想做那个能陪你拍到老的朋友:friend|退到镜头外，说只想帮她按快门:hesitate;
+label:hesitate;
+:她还在等我回答。如果现在走开，这段话也许再没有机会说完。
+choose:留下来，认真告诉她我喜欢她:love|说清楚我想做朋友:friend|还是没有回答，错过这一次:miss;
+label:miss;
+setVar:chenEnding=3;
+我:你先站好吧。我给你拍一张，一个人的。
+陈映禾:那我刚才问你的呢？
+:我低下头，反复拧着已经合焦的镜头。
+陈映禾:懂了。那麻烦你，把左边空出来的地方也裁掉。
+:她用鞋尖蹭掉了地上多余的那个叉。
+changeFigure:none -next;
+changeBg:road-night.webp -next;
+:第五章完  ·  画面以外
+changeScene:epilogue-chen.txt;
 label:love;
 setVar:chenEnding=1;
 我:我喜欢你，映禾。想做你男朋友。
@@ -73,7 +87,7 @@ changeFigure:chen-yinghe-shy.webp -duration=165 -animationFlag=on -eyesOpen=chen
 我:好。我帮你拿……
 陈映禾:让我自己慢慢收。今天的三张，我过几天再发给你，行吗？
 changeFigure:none -next;
-:过了一个星期，我收到三张原图，外加一张摄影社招募海报。
+:过了一个星期，我收到三张原图，外加一张摄影爱好者协会招募海报。
 陈映禾:缺一个会修电脑的人。也能修三脚架的优先。
 我:我会。能面试吗？
 陈映禾:试用期到八十岁。到了八十，看你还能不能蹲下去。

@@ -1,0 +1,36 @@
+setVar:campusScene=52;
+jumpLabel:missed -when=qinEnding==3;
+bgm:september.mp3 -volume=48;
+changeBg:clubs-afternoon.webp -next;
+:尾声　又到招新日  ·  秦涵
+changeFigure:qin-han-smile.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-smile.webp -eyesClose=qin-han-smile-blink.webp -next;
+jumpLabel:dating -when=qinEnding==1;
+秦涵:下一位，哪里需要补？
+:新生小心翼翼递来一条断了带子的裙子。秦涵把凳子拉近一点，示意她坐。
+我:我去买茶？
+秦涵:今天三杯。还有，给这位同学也带一份小笼。
+:她冲我眨了眨眼。针线包旁边，多了一双跟着她学穿针的手。
+jumpLabel:card;
+label:dating;
+秦涵:书包给我。今天送你一只新的。
+我:旧的还在呢。
+:她从团扇后面探出头，把自己的帆布包挨着我的挂好。
+秦涵:谁说要拆了？我说的是，以后去上课，记得来接这一只。
+:两只小燕子在风里碰了碰翅膀。
+label:card;
+changeFigure:none -next;
+:秦涵线完  ·  燕子回来的时候
+jumpLabel:sendCard;
+label:missed;
+bgm:winter.mp3 -volume=38;
+changeBg:clubs-afternoon.webp -next;
+:又一个九月  ·  燕子单飞
+:汉风社摊位上挂着一排绣好的布袋。有人认出我包上的燕子，问能不能买一只一样的。
+:秦涵隔着人群听见，摇摇头，笑着说那一版已经不做了。
+:我低头想把燕子翘起来的翅膀压平。
+:松开的那根线，被风轻轻一拉，就从我手心滑了出去。
+:秦涵线完  ·  错过
+label:sendCard;
+choose:收好秦涵的明信片:finish;
+label:finish;
+end;

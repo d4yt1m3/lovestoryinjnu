@@ -1,6 +1,17 @@
 // A conversation belongs to a save. Like the photo journal, the field guide spans routes.
 window.Campus = (() => {
   const scenes = ['', 'start','xu','lin','breakfast','bookmark','walk-xu','walk-lin','october-xu','october-lin','third-xu','third-lin','fourth-xu','fourth-lin','fifth-xu','fifth-lin','epilogue-xu','epilogue-lin','chen','first-chen','october-chen','third-chen','fourth-chen','fifth-chen','epilogue-chen','shen','first-shen','october-shen','third-shen','fourth-shen','fifth-shen','epilogue-shen'];
+  const newcomers = {
+    tang:['唐梨','共振动漫社','右声道','配音','放映会','录雪声','湖边首映','耳机分你一边，听完记得还我。','这次片尾字幕多了一个名字。','classroom-afternoon'],
+    lu:['陆星遥','天见天文协会','星图','等第一颗星','观测摊位','看冬夜星空','湖边看星星','今晚的天气，适合把头抬起来。','今天的观测记录多了一个人。','road-night'],
+    qin:['秦涵','汉风社','书包上的小燕子','试衣摆','换旧布','送热茶','曲水桥见','明天试装书脊，能把你的帆布包也带来吗？','今天针线包里的白线又少了一截。','osmanthus-path']
+  };
+  for(const id of Object.keys(newcomers)){
+    for(const prefix of ['','first-','october-','third-','fourth-','fifth-','epilogue-'])scenes.push(prefix+id);
+  }
+  const ids=['','xu','lin','chen','shen',...Object.keys(newcomers)];
+  const extraIds=Object.keys(newcomers);
+  const missed=()=>v[route+'Ending']===3;
   const cats = [
     ['门卫','东门 · 清晨','新生一来就翻肚皮。今天已经送走了三批家长。','#667586',18,57],
     ['锅贴','梧桐道 · 早饭前后','橘白，左耳缺一小角。听见纸袋响就走在你前面。','#e19a58',76,55],
@@ -35,17 +46,26 @@ window.Campus = (() => {
   const save=(k,value)=>{api.save(k,value); v={...v,[k]:value}};
   const img=name=>'./game/background/'+name+'.webp';
   const button=(action,label,cls='')=>`<button type="button" class="${cls}" data-action="${action}">${label}</button>`;
-  const person=id=>id==='shen'?'沈予安':id==='chen'?'陈映禾':Lihu.people[id].name;
+  const person=id=>newcomers[id]?.[0] || (id==='shen'?'沈予安':id==='chen'?'陈映禾':Lihu.people[id].name);
   const avatar=id=>`<i class="face ${id}"></i>`;
   const photo=(name,title)=>button('photo:'+name,`<img src="${img(name)}" alt="${title}">`,'picture');
   const has=i=>!!(found & (1<<i));
   const count=()=>cats.filter((_,i)=>has(i)).length;
   // A date belongs to the person we met that month, even after changing plans.
-  const owner = (key,active) => ['','xu','lin','chen','shen'][v[key]] || (active ? route : '');
-  const october = () => owner('autumnDate',n>=6 && n<=17 || n>=20 && n<=24 || n>=27);
+  const owner = (key,active) => ids[v[key]] || (active ? route : '');
+  const october = () => owner('autumnDate',n>=6 && n<=17 || n>=20 && n<=24 || n>=27 && (n-18)%7>=2);
   function messages() {
     const list=[];
     function add(id,who,line,a,b,c,d,pic) {list.push({id,who,line,choices:[a,c],answers:[b,d],pic})}
+    for(const [id,info] of Object.entries(newcomers)){
+      if(v[id+'Bond'])add(id+'Hi',id,info[7],'收到！','那就说好了。','我能带点什么？','带上你自己。');
+      if(v[id+'First'])add(id+'First',id,info[2]+'，记得吗？','当然。','下次见面要抽查。','有新进展？','等你来就知道啦。');
+      if(v[id+'Autumn'])add(id+'Oct',id,'十月一起'+info[3]+'的那天，过得好快。','下次慢一点。','那要早点出门。','再来一次？','等你约我。');
+      if(v[id+'Fair'])add(id+'Fair',id,'谢谢你来帮忙，终于收摊了。','辛苦啦。','见到你就值了。','一起吃饭？','好呀，等我！');
+      if(v[id+'Winter'])add(id+'Win',id,'回去以后有好好暖手吗？','已经暖和了。','那就好。','还差一点。','热茶分你一半。');
+      if(v[id+'Ending'] && !missed())add(id+'End',id,v[id+'Ending']===1?'男朋友，今天也一起回去吗？':'老朋友，来招新摊位帮忙吗？','我到了。','看见啦！','等我五分钟。','好，慢慢来。');
+      if(route===id && count()===cats.length && !missed())add(id+'Cat',id,'六只猫都认全啦？','还差一张合照。','我来帮你拍。','想看看吗？','下课就来！');
+    }
     if(v.xuBond) add('Map','xu','学长，箭头现在朝哪边？','朝设计学院。','答对一半，朝我这边！','跟着你走。','那我走慢一点。','east-gate-morning');
     if(v.linBond) add('Book','lin','给你的那张卡片，别扔。','背面还有字？','嗯，留给你写的。','夹进书里了。','那下次见面，我要检查。','clubs-afternoon');
     if(v.mapDate || v.xuMemory || n===4 || n===2 && bg==='road-night') add('Bun','xu','七点二十，食堂门口见！','闹钟设好了。','我设了三个，分你一个。','豆浆要甜的吗？','要！今天可以多甜一点。');
@@ -55,7 +75,7 @@ window.Campus = (() => {
     if(v.shenTalk)add('Board','shen','下次我站上讲台，你还来吗？','给我留个位子。','第一排，正中间。','我带上水杯。','喝水的时候也算点头。');
     if(v.shenCup)add('Sugar','shen','有个同学拿三个纸杯来找我复仇了。','结果呢？','我们俩把糖吃完了。','我能报名吗？','带上饭团，免报名费。');
     if(v.shenSnow)add('Break','shen','休息了四十五分钟，我还想再休息一会儿。','去散步？','我就在路灯下面。','还有五分钟。','留给你了。');
-    if(n===31)add('TermShen','shen',v.shenEnding===1?'男朋友，周四也给我留着好吗？':'答疑角的第一位同学，今天吃什么？','老规矩。','你来就好。','让我想想。','慢慢想，我等得起。');
+    if(!missed() && n===31)add('TermShen','shen',v.shenEnding===1?'男朋友，周四也给我留着好吗？':'答疑角的第一位同学，今天吃什么？','老规矩。','你来就好。','让我想想。','慢慢想，我等得起。');
     if(route==='shen' && count()===cats.length)add('CatShen','shen','六只猫两两碰面，一共见几次？','十五次。','满分。我们呢？','看它们愿不愿意。','好吧，这次算你赢。');
     if(v.chenBond)add('Arrow','chen','底片归我，肖像权归你。','能不能给我修一下？','修好了。箭头扶正了。','给照片起个名？','《反方向的你》。','east-gate-morning');
     if(v.photoDate || n>=19 && n<=24)add('Tree','chen','四点五十，梧桐道。别忘了带眼睛。','两只都带来了。','很好，比我的镜头多一只。','眼镜算吗？','那我今天有四只。');
@@ -63,7 +83,7 @@ window.Campus = (() => {
     if(owner('novemberDate',n===21||!v.firstVisit&&n>=21)==='chen')add('Gallery','chen','摄影展给我留了六十厘米。','挂得下几张？','如果挂证件照，能挂一个年级。','需要帮手吗？','需要一双能把照片贴平的手。');
     if(owner('winterDate',n===22||!v.firstVisit&&n>=22)==='chen')add('Cold','chen','从外面进屋，眼镜又起雾了。','我来接你。','你站住，我循声靠近。','镜头还好吗？','放心，裹得比我暖。');
     if(n===23 || n===24)add('Timer','chen','帮我算算，十秒钟能跑多远？','从三脚架跑到我身边。','那你先站好。','走过来也够了。','我试了。还多出五秒。');
-    if(n===24)add('Frame','chen',v.chenEnding===1?'男朋友，今年的迎新照想怎么拍？':'搭档，今年的招新照归你啦。','你也要入镜。','这次我站中间。','先把箭头拿来。','不许再指反啦。');
+    if(!missed() && n===24)add('Frame','chen',v.chenEnding===1?'男朋友，今年的迎新照想怎么拍？':'搭档，今年的招新照归你啦。','你也要入镜。','这次我站中间。','先把箭头拿来。','不许再指反啦。');
     if(route==='chen' && count()===cats.length)add('CatChen','chen','终于集齐六位模特了！','拍张大合照？','行。你负责说服它们。','选谁做封面？','锅贴。它是唯一没动的。');
     if(Lihu.people[october()]){
       const p=Lihu.people[october()];
@@ -81,12 +101,16 @@ window.Campus = (() => {
     if(owner('winterDate',n>=12)==='lin')add('Draft','lin','写馄饨的时候，肚子一直叫。','写之前先吃一碗。','这算采风吗？','我念给你听？','那我大概会饿两倍。');
     if((n>14 || n===14 && bg!=='east-gate-morning') && route==='xu')add('Print','xu','今天要把那两本书都带上。','封面归你，扉页归我。','成交。','请问许老师肯签名吗？','那得看你拿什么来换。');
     if(n>=15 && route==='lin')add('Read','lin','第一排有个座，给你的。','需要我带什么？','纸巾。两包。','能提前入场吗？','你来就开门。');
-    if(n===16)add('Year','xu',v.xuEnding===1?'男朋友，今天听谁指路？':'搭档，今天轮到我举牌了。','听许学姐的。','再叫一遍！','我负责拍照。','那我负责笑。','east-gate-morning');
-    if(n===17)add('Year','lin',v.linEnding===1?'猜猜今天信箱里会有几封情书？':'老朋友，信箱搭好了。','我写的算吗？','算。请亲自投递。','能寄到明年吗？','可以，我慢慢等。','clubs-afternoon');
+    if(!missed() && n===16)add('Year','xu',v.xuEnding===1?'男朋友，今天听谁指路？':'搭档，今天轮到我举牌了。','听许学姐的。','再叫一遍！','我负责拍照。','那我负责笑。','east-gate-morning');
+    if(!missed() && n===17)add('Year','lin',v.linEnding===1?'猜猜今天信箱里会有几封情书？':'老朋友，信箱搭好了。','我写的算吗？','算。请亲自投递。','能寄到明年吗？','可以，我慢慢等。','clubs-afternoon');
     return list;
   }
   function posts(){
     const items=[];
+    for(const [id,info] of Object.entries(newcomers)){
+      if(v[id+'First'])items.push([id+'Post',id,info[8],info[9],'我也记得。','下次见。']);
+      if(v[id+'Ending']===1)items.push([id+'Date',id,'今年还是两个人一起。',id+'-finale','明年呢？','明年也要。']);
+    }
     if(v.xuBond) items.push(['Gate','xu','开学第一天，捡到一个会转弯的路标。','east-gate-morning','路标申请转正。','批准，明天也要来！']);
     if(v.linBond) items.push(['Club','lin','今天收到了三句一模一样的开场白。第三句，决定装订起来。','clubs-afternoon','第三句有什么特别？','第三个人问了两遍。']);
     if(v.xuMemory) items.push(['Card','xu',v.xuMemory===1?'两张校园卡，今天开始面对面吃早饭。':'今天的签名是交换来的。加号描了两遍，应该够明显了。','breakfast','明早还来吗？','七点十五，不许迟到。']);
@@ -95,27 +119,40 @@ window.Campus = (() => {
     if(v.shenTalk)items.push(['Chalk','shen','今天举手举过了头顶。','classroom-afternoon','后排都听懂了。','第一排也算。']);
     if(v.shenCup)items.push(['Cup','shen','最后一颗柠檬糖，有人猜赢了吗？','ginkgo','允许反悔吗？','当然。']);
     if(v.shenSnow)items.push(['Snow','shen',v.shenSnow===1?'今天就爬到这儿。':'两个土豆，靠在一起。','winter','它们还在吗？','在我相册里。']);
-    if(n===31)items.push(['NewTerm','shen',v.shenEnding===1?'周三太短，借了个周四。':'欢迎来午间答疑角。',v.shenEnding===1?'shen-finale':'clubs-afternoon','第一排还有空吗？','给你留了。']);
+    if(!missed() && n===31)items.push(['NewTerm','shen',v.shenEnding===1?'周三太短，借了个周四。':'欢迎来午间答疑角。',v.shenEnding===1?'shen-finale':'clubs-afternoon','第一排还有空吗？','给你留了。']);
     if(v.chenBond)items.push(['Camera','chen','今天拍了一张很好笑的照片。答应了本人，只发风景。','east-gate-morning','当事人路过。','我可没说是谁。']);
     if(v.chenFirst)items.push(['Class','chen',v.chenFirst===1?'今天的合照，影子也算。':'我在照片背面找到了自己的名字。','avenue-afternoon','地平线合格吗？','明天继续上班。']);
     if(v.chenShot)items.push(['Ride','chen',v.chenShot===1?'今天小蠡湖把光借给了我们。':'有辆单车，正好骑进了十月。','lakeside-sunset','我拍的那张？','对呀，摄影师。']);
     if(v.chenPrint)items.push(['Show','chen','《摄影师在场》。展墙只有六十厘米，欢迎凑近看。','ginkgo','门票多少钱？','两块五，老顾客免票。']);
-    if(n===24)items.push(['Again','chen',v.chenEnding===1?'今年的合照，我站他旁边。':'今年的摄影师也在照片里。',v.chenEnding===1?'chen-finale':'clubs-afternoon','可以留吗？','当然，洗两份。']);
+    if(!missed() && n===24)items.push(['Again','chen',v.chenEnding===1?'今年的合照，我站他旁边。':'今年的摄影师也在照片里。',v.chenEnding===1?'chen-finale':'clubs-afternoon','可以留吗？','当然，洗两份。']);
     if(v.photoSpot)items.push(['Lake',october(),'今天的封面选了'+Lihu.places[v.photoSpot-1][0]+'。摄影师辛苦啦。','lakeside-sunset','模特也辛苦了。','下次换我拍你。']);
     if(v.xuSide)items.push(['Fold','xu','折起来只有一张纸，展开是我们走了一下午的路。','xu-foldout','下次画哪里？','从你宿舍到我宿舍。']);
     if(v.linSound)items.push(['Noise','lin',v.linSound===1?'单车铃响的时候，有人回头了。':'把翻书的声音留给十月。','osmanthus-path','还有空白的磁带吗？','留了一面，给你。']);
     if(v.xuLeaf || v.linMail)items.push(v.xuLeaf?['Nov','xu','十一月，没作业也见了四次面。','ginkgo','下次星期五见。','不用带相机！']:['Nov','lin','每到第三扇窗，我就想往旁边挪一个位置。','ginkgo','两人桌。','嗯，两人桌。']);
     if(v.xuWinter || v.linProof)items.push(v.xuWinter?['Jan','xu','放走两班车以后，冬天就短了一点。','winter','又等到春天了。','这回我先到。']:['Jan','lin','今年最后一天，稿子终于寄出去了。','winter','薄荷糖很好吃。','读者的稿费。']);
-    if(n===16 || n===17)items.push(route==='xu'?['End','xu',v.xuEnding===1?'合印本，一共两册。男朋友拿走了一册。':'我的摄影师涨价了。二十一块。',v.xuEnding===1?'xu-finale':'spring','接受预订吗？','你是终身会员。']:['End','lin',v.linEnding===1?'第一次约会。两个人，十二把椅子。':'约好了，一年一本。',v.linEnding===1?'lin-finale':'spring','明年还有吗？','座位留好了。']);
+    if(!missed() && (n===16 || n===17))items.push(route==='xu'?['End','xu',v.xuEnding===1?'合印本，一共两册。男朋友拿走了一册。':'我的摄影师涨价了。二十一块。',v.xuEnding===1?'xu-finale':'spring','接受预订吗？','你是终身会员。']:['End','lin',v.linEnding===1?'第一次约会。两个人，十二把椅子。':'约好了，一年一本。',v.linEnding===1?'lin-finale':'spring','明年还有吗？','座位留好了。']);
     return items.reverse();
   }
+  const memories={
+    tang:{First:['塔台看见了阿黑。','一盏等它回家的灯。'],Autumn:['藏在录音里的呼吸。','宿舍宵禁前最后一班。'],Fair:['等到最后一帧。','观众一号的签名。'],Winter:['踩出一串脚印。','雪地里的鼻音。']},
+    lu:{First:['长椅上多了一块箭头。','一起发现一颗星。'],Autumn:['飞机先得一分。','云像一块炸鸡。'],Fair:['用乒乓球变出月亮。','外套下面的小星空。'],Winter:['三盏排队的路灯。','给外公打电话。']},
+    qin:{First:['白瓷扣做的月亮。','摸得到的暗星。'],Autumn:['欠她一份小笼。','同手同脚走路。'],Fair:['七只练习用的燕子。','缝在一起的口袋。'],Winter:['试穿没缝完的外衣。','藏在袖子里的针脚。']}
+  };
   function notes(){
     const rows=[];
-    for (const id of ['xu','lin','chen','shen']) {
+    for (const id of ids.slice(1)) {
       const score=v[id+'Bond'];
       if(!score)continue;
-      const stage=v[id+'Ending']===1?'恋人':v[id+'Ending']===2?'挚友':score>=7?'心动':score>=5?'默契':score>=3?'熟悉':'初识';
+      const stage=v[id+'Ending']===3?'错过':v[id+'Ending']===1?'恋人':v[id+'Ending']===2?'挚友':score>=7?'心动':score>=5?'默契':score>=3?'熟悉':'初识';
       rows.push(`<h3>${avatar(id)}${person(id)}　·　${stage}</h3>`);
+      if(newcomers[id]){
+        const info=newcomers[id];
+        rows.push(info[1]+' · '+info[2]);
+        for(const [key,pair] of Object.entries(memories[id])){
+          if(v[id+key])rows.push(pair[v[id+key]-1]);
+        }
+        continue;
+      }
       if(id==='shen'){
         rows.push('她把吃蛋挞的时间涂成了粉色。');
         if(v.shenFirst)rows.push(v.shenFirst===1?'第一次当沈老师的学生。':'八页的餐巾纸小书。');
@@ -162,22 +199,25 @@ window.Campus = (() => {
     if(v.firstVisit){
       if(v.mapDate || v.firstVisit===1)items.push('周三 07:20 · 和知夏吃生煎');
       if(v.studyDate)items.push('周三 12:30 · 和予安吃蛋挞');
+      if(v.dubDate)items.push('周三 15:00 · 听唐梨的配音');
       if(v.photoDate)items.push('周三 16:50 · 梧桐道拍合照');
       if(v.bookDate && v.photoDate)items.push('周三 19:00 · 图书馆借书');
+      if(v.lakeDate && v.bookDate)items.push('周四 · 和星遥、秦涵试封底');
       if(v.linMemory)items.push('九月底 · 手工书交稿');
-      if(october()==='shen')items.push('十月 · 第一排听予安讲题');
+      if(newcomers[october()])items.push('十月 · 和'+person(october())+newcomers[october()][3]);
+      else if(october()==='shen')items.push('十月 · 第一排听予安讲题');
       else if(october())items.push('十月 · 和'+person(october())+'去小蠡湖');
       if(v.xuPromise)items.push('周六 · 睡醒了互打电话');
       if(v.linPromise)items.push('下一次 · 听她把书名念完');
       for(const [key,active,entries] of [
-        ['novemberDate',[10,11,21,28],['十一月 · 银杏树下','十一月 · 文学社信箱','十一月 · 摄影展','十一月 · 数学摊位']],
-        ['winterDate',[12,13,22,29],['一月 · 等校车','十二月 · 陪晚晴改稿','一月 · 车站拍照','一月 · 陪予安休息']],
-        ['springDate',[14,15,23,30],['开春 · 东门碰头','三月 · 朗读会','三月 · 双人照','三月 · 一起填课表']]
+        ['novemberDate',[10,11,21,28,35,42,49],['十一月 · 银杏树下','十一月 · 书友协会信箱','十一月 · 摄影展','十一月 · 数学摊位',...extraIds.map(id=>'十一月 · '+newcomers[id][4])]],
+        ['winterDate',[12,13,22,29,36,43,50],['一月 · 等校车','十二月 · 陪晚晴改稿','一月 · 车站拍照','一月 · 陪予安休息',...extraIds.map(id=>'一月 · '+newcomers[id][5])]],
+        ['springDate',[14,15,23,30,37,44,51],['开春 · 东门碰头','三月 · 朗读会','三月 · 双人照','三月 · 一起填课表',...extraIds.map(id=>'三月 · '+newcomers[id][6])]]
       ]){
         const index=v[key]?v[key]-1:active.indexOf(n);
         if(index>=0)items.push(entries[index]);
       }
-      if([16,17,24,31].includes(n))items.push('又到九月 · 迎新日');
+      if([16,17,24,31,38,45,52].includes(n))items.push('又到九月 · 迎新日');
       return items;
     }
     if(route==='chen'){
@@ -186,7 +226,7 @@ window.Campus = (() => {
       if(n>=21)items.push('十一月 · 摄影展布展');
       if(n>=22)items.push('冬日 · 校车站碰头');
       if(n>=23)items.push('春天 · 两个人的合照');
-      if(n===24)items.push('九月 · 摄影社招新');
+      if(!missed() && n===24)items.push('九月 · 摄影爱好者协会招新');
       return items;
     }
     if(n===4 || v.xuMemory || n===2 && bg==='road-night')items.push('次日 07:20 · 和知夏吃生煎');
@@ -198,7 +238,7 @@ window.Campus = (() => {
     if(v.linTake && (n>=10 || bg!=='classroom-afternoon'))items.push('16:20 · 桂花树下见');
     if(v.xuPromise)items.push('周六 · 睡醒了互打电话');
     if(v.linPromise)items.push('下一次 · 听她把书名念完');
-    if(n>=10)items.push(route==='xu'?'十一月 · 周五留给知夏':'十一月 · 文学社的信箱');
+    if(n>=10)items.push(route==='xu'?'十一月 · 周五留给知夏':'十一月 · 书友协会的信箱');
     if(n>=12)items.push(route==='xu'?'一月 · 等一班校车':'十二月 · 陪晚晴改稿');
     if(n>=14)items.push(route==='xu'?'开春 · 在东门碰头':'开春 · 湖边朗读会');
     if(n>=16)items.push('又到九月 · 迎新日');
@@ -276,7 +316,7 @@ window.Campus = (() => {
     // Pre-campus saves have no scene marker. Recover it from the loaded script.
     const file=data.currentScene.sceneUrl.split('/').pop().split('.')[0];
     n=Number(v.campusScene) || Math.max(0,scenes.indexOf(file));
-    route=n>=25?'shen':n>=18?'chen':n>1?(n%2?'lin':'xu'):'';
+    route=n>=18?ids[3+Math.floor((n-18)/7)]:n>1?(n%2?'lin':'xu'):'';
     bg=stage.bgName.split('/').pop().split('.')[0];
     const active=g.isEnterGame&&!g.showTitle&&!g.showMenuPanel&&!g.showBacklog&&!g.showExtra&&!g.showFlowchart&&!g.showGlobalDialog&&!g.showPanicOverlay;
     Air.update({scene:scenes[n],line:data.currentSentenceId,bg:stage.bgName,active,volume:o.volumeMain*o.seVolume/10000});

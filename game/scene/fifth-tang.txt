@@ -1,0 +1,68 @@
+setVar:campusScene=37;
+bgm:spring.mp3 -volume=47;
+changeBg:lakeside-sunset.webp -next;
+:第五章　左声道的告白  ·  唐梨
+changeFigure:tang-li-smile.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-smile.webp -eyesClose=tang-li-smile-blink.webp -next;
+:三月，小蠡湖边。唐梨把一副有线耳机拆开，照例把右耳递给我。
+唐梨:《夜航员阿黑》，最终话。首映场观众一名，迟到两分钟，罚你把片尾看完。
+:黑猫的纸飞机绕过月亮，越过整座校园，最后停在教室的窗台。
+jumpLabel:lamp -when=tangFirst==2;
+:塔台里有人说，「看见你了，飞得很稳」。听见自己的声音，我下意识去摘耳机。
+唐梨:别动。下一句很重要。
+jumpLabel:land;
+label:lamp;
+:窗边那盏小台灯闪了两下。桌上趴着一个睡得正熟的人，手还按在开关上。
+我:这回我看清了。它一直等这盏灯。
+label:land;
+:画面黑了。耳机里一点声音都没有。
+我:是不是导出的时候把人声关了？
+changeFigure:tang-li-shy.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-shy.webp -eyesClose=tang-li-shy-blink.webp -next;
+唐梨:没有。最后一句在左边。
+:她摘下自己的耳塞，轻轻放进我手里。
+jumpLabel:near -when=tangBond>8;
+jumpLabel:ask;
+label:near;
+我:这次还要我配吗？
+唐梨:不用。这条我录了一百多次。最后还是用了第一条。
+:录音开头，她深吸了一口气。远处一个女生喊，「唐梨！你点的奶茶到了！」
+label:ask;
+唐梨:「右声道，我喜欢你。」
+:录音停了。身边的人很小声地又说了一遍。这一次没有隔着耳机。
+changeFigure:none -next;
+choose:告诉她，我也喜欢她:love|认真说出我想做朋友:friend|摘下耳机，把那句喜欢当成台词:hesitate;
+label:hesitate;
+:她还在等我回答。如果现在走开，这段话也许再没有机会说完。
+choose:留下来，认真告诉她我喜欢她:love|说清楚我想做朋友:friend|还是没有回答，错过这一次:miss;
+label:miss;
+setVar:tangEnding=3;
+我:这一条配得真好。就用这版吧。
+唐梨:你觉得我刚才在配谁？
+:我把耳机线绕回她手里。绕到第三圈，她把手抽了回去。
+唐梨:知道了。那我把片尾那段剪掉。
+:她当着我的面按下删除。波形往左缩了一小截。
+changeFigure:none -next;
+changeBg:road-night.webp -next;
+:第五章完  ·  静音的右边
+changeScene:epilogue-tang.txt;
+label:love;
+setVar:tangEnding=1;
+changeBg:tang-finale.webp -next;
+unlockCg:tang-finale.webp -name=左声道的告白;
+我:我喜欢你，唐梨。左边右边都听得见吗？
+唐梨:右边没听清。往我这边坐一点，再说一次。
+:她笑着把耳机递了过来。这次我们没再被线绊住。
+唐梨:还有个问题。下集你想看什么？
+我:不是最终话吗？
+唐梨:本篇完结。现在开始连载约会篇。
+jumpLabel:finish;
+label:friend;
+setVar:tangEnding=2;
+changeFigure:tang-li-smile.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-smile.webp -eyesClose=tang-li-smile-blink.webp -next;
+我:我还是更想当你的搭档。以后你拍的片子，我都想来配。
+唐梨:那先让我一个人坐会儿吧。这一段我没写过台本。
+:隔了两个星期，她发来一张新的分镜。塔台里，一个人正手忙脚乱地修耳机。
+唐梨:「右声道老师，下一季接不接？」
+我:接。片酬还要虾条。
+changeFigure:none -next;
+label:finish;
+changeScene:epilogue-tang.txt;

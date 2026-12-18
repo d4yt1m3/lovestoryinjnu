@@ -1,0 +1,44 @@
+setVar:campusScene=48;
+bgm:october.mp3 -volume=46;
+changeBg:osmanthus-path.webp -next;
+:第二章　转身的半径  ·  秦涵
+changeFigure:qin-han-smile.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-smile.webp -eyesClose=qin-han-smile-blink.webp -next;
+:十月，秦涵在桂花树下铺了张旧床单。她把鞋脱在边上，光穿着袜子，在上面转了半圈。
+秦涵:看见了吗？
+我:看见了。挺好看的。
+秦涵:我问你衣摆是不是绊到右脚了。
+我:……再来一次？
+:她拿团扇敲敲自己的额头。然后又转了一次。这次我蹲下来，瞧见布边有一小段压进鞋跟的位置。
+秦涵:我把这圈缘边拆了两回了。再拆一次，晚上就不用睡了。
+我:那先别拆。平常走路的时候，你也这么小心吗？
+秦涵:平常我赶早八，能追上前面骑车的。
+choose:站在前面喊她来拿早饭:one|把手机递给她，让她拍我走路:two;
+label:one;
+setVar:qinAutumn=1;
+setVar:qinBond=qinBond + 2;
+我:最后一份小笼！没人要我就吃了！
+:她提起衣摆，一步跨到我面前。团扇啪地一声拍在我手心。
+秦涵:哪有小笼？
+我:你看，没踩到。
+秦涵:但你欠我一份小笼。
+jumpLabel:both;
+label:two;
+setVar:qinAutumn=2;
+setVar:qinBond=qinBond + 1;
+我:看我。我一知道有人拍，右手右脚就会一起往前走。
+:她举着手机，笑得镜头一路滑到树顶。
+秦涵:等等，这么有意思的走法，给我也教教。
+label:both;
+changeFigure:qin-han-smile.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-smile.webp -eyesClose=qin-han-smile-blink.webp -next;
+:她没再盯着裙摆。走到床单边缘，利落地转过身。一朵桂花掉进袖子里。
+秦涵:我第一回穿汉服出门，在楼底下徘徊了二十分钟。总觉得得走得特别好看，才对得起这身衣裳。
+我:后来怎么出去的？
+changeFigure:qin-han-shy.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-shy.webp -eyesClose=qin-han-shy-blink.webp -next;
+秦涵:有人给我打电话，说外卖再不拿就凉了。
+:她把床单的一角递给我。我们隔着一大片白布对折，往前走两步，再对折。
+秦涵:最后一下我来吧。
+:她没动。我的鞋尖已经碰到她的袜子了。
+changeFigure:none -next;
+:第二章完  ·  转身的半径
+setVar:autumnDate=7;
+changeScene:invite-third.txt;

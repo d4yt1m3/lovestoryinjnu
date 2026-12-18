@@ -17,7 +17,7 @@ replace(choose, fallback, `const first = props.options[0]?.text;
       first === '从桥边折起' ? window.October.Fold :
       first === '单车铃声' ? window.October.Sound :
       ['叶柄朝下，做一把伞','把信投进昨天'].includes(first) ? window.Seasons.Craft :
-      ['收好知夏的明信片','收好晚晴的明信片','收好映禾的明信片','收好予安的明信片'].includes(first) ? window.Seasons.End : null;
+      ['收好知夏的明信片','收好晚晴的明信片','收好映禾的明信片','收好予安的明信片','收好唐梨的明信片','收好星遥的明信片','收好秦涵的明信片'].includes(first) ? window.Seasons.End : null;
     if (widget) {
       return _jsx('div', {...rootProps, children: _jsx(widget, {route, options:props.options, finish: index => {
         props.playSe.click();
@@ -50,7 +50,10 @@ const files = [...modules.map(f=>'assets/'+f), 'index.html',
   ...fs.readdirSync('game').filter(f=>/\.(css|js)$/.test(f)).map(f=>'game/'+f),
   ...fs.readdirSync('game/scene').map(f=>'game/scene/'+f)];
 for (const file of files.sort()) hash.update(file).update(fs.readFileSync('dist/'+file));
+hash.update(fs.readFileSync('dist/game/config.txt'));
 const version = hash.digest('hex').slice(0,12);
+replace('assets/index-D9DupsMp.js','Nfe("./game/config.txt")',
+  `Nfe("./game/config.txt?v=${version}")`);
 for (const name of modules) {
   const path = 'dist/assets/'+name;
   const source = fs.readFileSync(path,'utf8');

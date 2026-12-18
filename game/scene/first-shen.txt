@@ -52,4 +52,4 @@ changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-y
 沈予安:嗯。我也想知道，你有没有哪一格是粉色的。
 changeFigure:none -next;
 :午休结束前，我往自己的课表上涂了第一小块粉色。周三，十二点半。我拍了张照发给她。
-changeScene:first-chen.txt;
+changeScene:first-tang.txt;

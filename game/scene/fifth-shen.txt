@@ -51,7 +51,20 @@ label:close;
 label:answer;
 changeFigure:none -next;
 :我摘下笔帽。她伸手按住纸，指尖有点粉色，像是已经偷偷试过好多遍。
-choose:我想和你谈恋爱，予安:love|我想一直做你的好朋友:friend;
+choose:我想和你谈恋爱，予安:love|我想一直做你的好朋友:friend|盖上笔帽，等课表排满了再说:hesitate;
+label:hesitate;
+:她还在等我回答。如果现在走开，这段话也许再没有机会说完。
+choose:留下来，认真告诉她我喜欢她:love|说清楚我想做朋友:friend|还是没有回答，错过这一次:miss;
+label:miss;
+setVar:shenEnding=3;
+我:等这学期的安排都定了再说吧。
+沈予安:那周三呢？我看过了，我们都没课。
+我:也许还有别的事。
+:她轻轻说了声好。那支粉色的笔，在纸上方停了一下，落回了笔袋。
+changeFigure:none -next;
+changeBg:road-night.webp -next;
+:第五章完  ·  空课
+changeScene:epilogue-shen.txt;
 label:love;
 setVar:shenEnding=1;
 我:予安，我喜欢你。我想以后可以直接说，我去找女朋友吃午饭了。

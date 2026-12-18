@@ -23,8 +23,23 @@ jumpLabel:shenDone;
 label:shenCall;
 沈予安:我今晚把书包锁进柜子里了。你陪我去拿，还是陪我去玩？
 label:shenDone;
+jumpLabel:tangCall -when=tangBond>5;
+jumpLabel:tangDone;
+label:tangCall;
+唐梨:我想录一条学校的冬天。缺个踩雪的。
+label:tangDone;
+jumpLabel:luCall -when=luBond>5;
+jumpLabel:luDone;
+label:luCall;
+陆星遥:预报说今晚要放晴，万一是真的呢？
+label:luDone;
+jumpLabel:qinCall -when=qinBond>5;
+jumpLabel:qinDone;
+label:qinCall;
+秦涵:手好冷，打的结拆了三次。你有空吗？
+label:qinDone;
 :我把笔尖落在其中一个圈里。
-choose:陪知夏等放假前的校车:xu|找晚晴改完最后一稿:lin|陪映禾去车站拍照:chen|和予安偷一个晚自习:shen;
+choose:陪知夏等放假前的校车:xu|找晚晴改完最后一稿:lin|陪映禾去车站拍照:chen|和予安偷一个晚自习:shen|和唐梨去找消失的声音:tang|陪星遥等冬夜放晴:lu|给秦涵送一杯热茶:qin;
 label:xu;
 setVar:xuBond=xuBond + 1;
 jumpLabel:xuReady -when=novemberDate==1;
@@ -60,3 +75,21 @@ setVar:shenBond=1;
 label:introduced;
 setVar:shenBond=shenBond + 1;
 changeScene:fourth-shen.txt;
+label:tang;
+jumpLabel:tangKnown -when=tangBond>0;
+setVar:tangBond=1;
+label:tangKnown;
+setVar:tangBond=tangBond + 1;
+changeScene:fourth-tang.txt;
+label:lu;
+jumpLabel:luKnown -when=luBond>0;
+setVar:luBond=1;
+label:luKnown;
+setVar:luBond=luBond + 1;
+changeScene:fourth-lu.txt;
+label:qin;
+jumpLabel:qinKnown -when=qinBond>0;
+setVar:qinBond=1;
+label:qinKnown;
+setVar:qinBond=qinBond + 1;
+changeScene:fourth-qin.txt;

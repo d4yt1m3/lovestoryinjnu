@@ -1,0 +1,40 @@
+setVar:campusScene=43;
+bgm:winter.mp3 -volume=46;
+changeBg:winter.webp -next;
+:第四章　云隙  ·  陆星遥
+changeFigure:lu-xingyao-smile.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-smile.webp -eyesClose=lu-xingyao-smile-blink.webp -next;
+:一月，晚上九点零五分。星遥把天气软件从手机里划走，第七次宣布，今晚没戏了。
+我:你上一次这么说的时候，手里还有半个烤梨。
+陆星遥:再给它十分钟。
+:她把冻得发白的手指缩进袖口。我问她，这么冷的天，非得今天看吗？
+:她翻开一本巴掌大的观测簿。第一页是小学三年级，歪歪扭扭一行字，「今天和外公看到三颗排队的星星」。
+陆星遥:他现在搬去南边住了。每年今天，我们都会打电话，看谁先找到那三颗。
+我:他那边天气怎么样？
+陆星遥:晴得不得了。刚才还发来一张照片，拍得糊成三个煎蛋。
+choose:借她的笔写下今晚的记录:one|和她一起给外公打电话:two;
+label:one;
+setVar:luWinter=1;
+setVar:luBond=luBond + 2;
+我:「今天和陆星遥看见三盏排队的路灯。第二盏接触不良。」
+:她歪过头读了一遍。笑着在底下补了一行，「旁边的人穿得不够多」。
+jumpLabel:both;
+label:two;
+setVar:luWinter=2;
+setVar:luBond=luBond + 1;
+陆星遥:喂，外公。今天我这边请了个场外援助。
+:听筒里传来一阵笑声。老爷子没问天气，先问我有没有吃上他寄来的橘子。
+我:还没。有人打算独吞。
+陆星遥:我给你留了最大的那个！
+label:both;
+changeFigure:none -next;
+changeBg:road-night.webp -next;
+:九点二十六，风推开了一小块云。三颗亮星排成一条短短的斜线。
+changeFigure:lu-xingyao-shy.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-shy.webp -eyesClose=lu-xingyao-shy-blink.webp -next;
+:我俩同时伸手。她的指尖在我手背碰了一下，没缩回去。
+陆星遥:今年我赢了。
+我:不是外公先看到的吗？
+陆星遥:他说今天我这边多一个人。算我赢。
+changeFigure:none -next;
+:第四章完  ·  云隙
+setVar:winterDate=6;
+changeScene:invite-fifth.txt;

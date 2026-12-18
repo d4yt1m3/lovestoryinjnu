@@ -2,7 +2,7 @@ setVar:campusScene=11;
 bgm:october.mp3 -volume=45;
 changeBg:ginkgo.webp -next;
 :第三章　寄往昨天的信  ·  林晚晴
-:十一月，我在图书馆前的银杏树下被文学社扣下了。
+:十一月，我在图书馆前的银杏树下被书友协会扣下了。
 changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
 林晚晴:这位同学，借一下你的手。
 :我伸出右手。她往我手心里放了一截透明胶带。

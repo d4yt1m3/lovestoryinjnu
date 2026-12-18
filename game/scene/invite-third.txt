@@ -2,7 +2,7 @@ changeFigure:none -next;
 setVar:campusScene=1;
 setVar:sharedMonth=2;
 changeBg:ginkgo.webp -next;
-:十一月，五人群收到一条招募消息。「周五活动，急招一名机动志愿者。」
+:十一月，八人群收到一条招募消息。「周五活动，急招一名机动志愿者。」
 jumpLabel:xuCall -when=xuBond>4;
 jumpLabel:xuDone;
 label:xuCall;
@@ -23,8 +23,23 @@ jumpLabel:shenDone;
 label:shenCall;
 沈予安:有个问题，问了三个同学，还是最想听你的答案。下午来银杏树下吗？
 label:shenDone;
+jumpLabel:tangCall -when=tangBond>4;
+jumpLabel:tangDone;
+label:tangCall;
+唐梨:今天片尾有个彩蛋。别急着走。
+label:tangDone;
+jumpLabel:luCall -when=luBond>4;
+jumpLabel:luDone;
+label:luCall;
+陆星遥:今晚云多，来陪我看点别的吧。
+label:luDone;
+jumpLabel:qinCall -when=qinBond>4;
+jumpLabel:qinDone;
+label:qinCall;
+秦涵:今天我摆摊，只收故事，不收钱。
+label:qinDone;
 :报名表的最后一栏是「想去的摊位」。
-choose:帮知夏捡银杏叶:xu|陪晚晴在信箱旁值班:lin|去给映禾的摄影展选片:chen|陪予安摆数学小摊:shen;
+choose:帮知夏捡银杏叶:xu|陪晚晴在信箱旁值班:lin|去给映禾的摄影展选片:chen|陪予安摆数学小摊:shen|看唐梨的首映:tang|陪星遥守观测摊:lu|和秦涵逛汉风社摊位:qin;
 label:xu;
 setVar:xuBond=xuBond + 1;
 jumpLabel:xuReady -when=autumnDate==1;
@@ -59,3 +74,21 @@ setVar:shenBond=1;
 label:introduced;
 setVar:shenBond=shenBond + 1;
 changeScene:third-shen.txt;
+label:tang;
+jumpLabel:tangKnown -when=tangBond>0;
+setVar:tangBond=1;
+label:tangKnown;
+setVar:tangBond=tangBond + 1;
+changeScene:third-tang.txt;
+label:lu;
+jumpLabel:luKnown -when=luBond>0;
+setVar:luBond=1;
+label:luKnown;
+setVar:luBond=luBond + 1;
+changeScene:third-lu.txt;
+label:qin;
+jumpLabel:qinKnown -when=qinBond>0;
+setVar:qinBond=1;
+label:qinKnown;
+setVar:qinBond=qinBond + 1;
+changeScene:third-qin.txt;

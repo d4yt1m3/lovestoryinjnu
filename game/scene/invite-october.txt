@@ -23,8 +23,23 @@ jumpLabel:shenDone;
 label:shenCall;
 沈予安:学长，我今天要举手了。第一排靠门，给你留了个位置。
 label:shenDone;
+jumpLabel:tangCall -when=tangBond>3;
+jumpLabel:tangDone;
+label:tangCall;
+唐梨:耳机分你一边，今天有新番。
+label:tangDone;
+jumpLabel:luCall -when=luBond>3;
+jumpLabel:luDone;
+label:luCall;
+陆星遥:太阳下山前来，晚霞也归你。
+label:luDone;
+jumpLabel:qinCall -when=qinBond>3;
+jumpLabel:qinDone;
+label:qinCall;
+秦涵:风刚刚好，能借你一双手吗？
+label:qinDone;
 :我打开通讯录。这个月，想约谁一起出去？
-choose:给知夏的折页拍封面:xu|带上借的书去找晚晴:lin|去小蠡湖找映禾学摄影:chen|去听予安讲一道题:shen;
+choose:给知夏的折页拍封面:xu|带上借的书去找晚晴:lin|去小蠡湖找映禾学摄影:chen|去听予安讲一道题:shen|帮唐梨录片头:tang|和星遥等第一颗星:lu|陪秦涵去试衣摆:qin;
 label:xu;
 setVar:xuBond=xuBond + 1;
 changeScene:walk-xu.txt;
@@ -40,3 +55,21 @@ setVar:shenBond=1;
 label:introduced;
 setVar:shenBond=shenBond + 1;
 changeScene:october-shen.txt;
+label:tang;
+jumpLabel:tangKnown -when=tangBond>0;
+setVar:tangBond=1;
+label:tangKnown;
+setVar:tangBond=tangBond + 1;
+changeScene:october-tang.txt;
+label:lu;
+jumpLabel:luKnown -when=luBond>0;
+setVar:luBond=1;
+label:luKnown;
+setVar:luBond=luBond + 1;
+changeScene:october-lu.txt;
+label:qin;
+jumpLabel:qinKnown -when=qinBond>0;
+setVar:qinBond=1;
+label:qinKnown;
+setVar:qinBond=qinBond + 1;
+changeScene:october-qin.txt;

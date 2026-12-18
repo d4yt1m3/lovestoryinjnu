@@ -24,9 +24,24 @@ jumpLabel:shenDone;
 label:shenCall;
 沈予安:新课表印好了。这次有一格，我想等你来了再填。
 label:shenDone;
+jumpLabel:tangCall -when=tangBond>6;
+jumpLabel:tangDone;
+label:tangCall;
+唐梨:今天我不带台本，你也不许提前想好。
+label:tangDone;
+jumpLabel:luCall -when=luBond>6;
+jumpLabel:luDone;
+label:luCall;
+陆星遥:我找到一颗星，只想指给你看。
+label:luDone;
+jumpLabel:qinCall -when=qinBond>6;
+jumpLabel:qinDone;
+label:qinCall;
+秦涵:我想穿你第一次见我时的那件衣服，来见你。
+label:qinDone;
 :这一次，我想认真想一想，那个「她」是谁。
-:接下来进入她的结局篇。见面以后，仍然可以选择恋人或挚友。
-choose:回东门见许知夏:xu|去听林晚晴的朗读会:lin|和陈映禾拍双人照:chen|去教室见沈予安:shen;
+:接下来进入结局篇。你可以表白、做朋友，也可能错过她。
+choose:回东门见许知夏:xu|去听林晚晴的朗读会:lin|和陈映禾拍双人照:chen|去教室见沈予安:shen|去湖边见唐梨:tang|赴陆星遥的春夜之约:lu|去桥上找秦涵:qin;
 label:xu;
 setVar:xuBond=xuBond + 1;
 jumpLabel:xuReady -when=winterDate==1;
@@ -99,3 +114,24 @@ label:introduced;
 setVar:shenBond=shenBond + 1;
 setVar:springDate=4;
 changeScene:fifth-shen.txt;
+label:tang;
+jumpLabel:tangKnown -when=tangBond>0;
+setVar:tangBond=1;
+label:tangKnown;
+setVar:tangBond=tangBond + 1;
+setVar:springDate=5;
+changeScene:fifth-tang.txt;
+label:lu;
+jumpLabel:luKnown -when=luBond>0;
+setVar:luBond=1;
+label:luKnown;
+setVar:luBond=luBond + 1;
+setVar:springDate=6;
+changeScene:fifth-lu.txt;
+label:qin;
+jumpLabel:qinKnown -when=qinBond>0;
+setVar:qinBond=1;
+label:qinKnown;
+setVar:qinBond=qinBond + 1;
+setVar:springDate=7;
+changeScene:fifth-qin.txt;

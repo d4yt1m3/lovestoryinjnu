@@ -50,7 +50,7 @@ window.October = (() => {
     }
     return h('section',{className:'october oct-sound',role:'dialog','aria-label':'声音明信片'},
       h('div',{className:'oct-sheet'},
-        h('header',null,'等一朵桂花',h('small',null,'文学社　/　声音明信片')),
+        h('header',null,'等一朵桂花',h('small',null,'书友协会　/　声音明信片')),
         h('p',null,failed?'当前无法试听，仍可选择片段。':'点一下试听，挑一段做开头。'),
         options.map((o,i)=>h('button',{key:i,className:'oct-track','aria-pressed':track===i,onClick:()=>play(i)},
           h('b',null,playing===i?'Ⅱ':'▶'),o.text,

@@ -3,7 +3,7 @@ setVar:xuBond=0;
 setVar:linBond=0;
 bgm:september.mp3 -volume=55;
 changeBg:east-gate-morning.webp -next;
-:升上大二的第一天，我在江南大学东门领到了一件红马甲，和一项据说绝不会出错的任务。
+:大二开学第一天，我跟着人工智能与计算机学院的志愿者来到江南大学东门，领到了一件红马甲，和一项据说绝不会出错的任务。
 :举着箭头，指向新生报到处。
 changeFigure:xu-zhixia-smile.webp -enter=enter-from-right-v2 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
 ？？？:学长，你是不是也迷路了？
@@ -32,15 +32,15 @@ setVar:rabbitStyle=2;
 label:club;
 changeFigure:none -next;
 changeBg:clubs-afternoon.webp -next;
-:下午交完班，我在摄影社摊位旁边看见了一根晾衣绳。上面夹着几十张写满字的卡片。
+:下午交完班，我在摄影爱好者协会摊位旁边看见了一根晾衣绳。上面夹着几十张写满字的卡片。
 changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
-？？？:同学，挑一张吧。文学社今天收集开学第一句话。
+？？？:同学，挑一张吧。书友协会今天收集开学第一句话。
 我:「学长，你是不是也迷路了？」这句能用吗？
 ？？？:能。你已经是今天第三个被她问路的学长了。
 我:……真的？
 setVar:linBond=1;
 changeFigure:lin-wanqing-smile-blink.webp -duration=165 -next;
-林晚晴:骗你的。我叫林晚晴，大三。你看背面。
+林晚晴:骗你的。我叫林晚晴，人文学院大三。你看背面。
 :卡片背后，一只戴歪帽子的兔子举着箭头。箭头指向一间教室的门牌号。
 changeFigure:none -next;
 :晾衣绳的另一头，一只手拨开两张卡片。一副圆眼镜从缝里探出来。
@@ -50,9 +50,9 @@ changeFigure:chen-yinghe-smile.webp -enter=enter-from-right-v2 -animationFlag=on
 我:能把箭头转过来吗？
 ？？？:可以。不过那样你的手腕就得去校医院了。
 setVar:chenBond=1;
-陈映禾:我叫陈映禾，摄影社的。也是大二。这张我能留吗？不往外发。
+陈映禾:我叫陈映禾，摄影爱好者协会的。也是大二。这张我能留吗？不往外发。
 我:留吧。也给我一张？以后拿它提醒自己。
-陈映禾:行，等会儿来摊位拿。看见那块写着「摄影社」的牌子了吗？
+陈映禾:行，等会儿来摊位拿。看见那块写着「摄影爱好者协会」的牌子了吗？
 我:看见了。
 changeFigure:chen-yinghe-smile-blink.webp -duration=165 -next;
 陈映禾:我刚刚扶正了。你就别碰了啊。
@@ -75,10 +75,41 @@ changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen
 我:那这个粉色的呢？
 changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-shy.webp -eyesClose=shen-yuan-shy-blink.webp -next;
 ？？？:……周三中午。去二楼买刚出炉的蛋挞。
-林晚晴:这是沈予安，理学院的新生。来借打印机的，顺手帮我们排了页码。
+林晚晴:这是沈予安，数学与数据科学学院的新生。来借打印机的，顺手帮我们排了页码。
 沈予安:我刚发现第八页和第九页在闹别扭。学长，你等会儿有空吗？
+changeFigure:none -next;
+setVar:tangBond=1;
+:讲台底下忽然传来一声低沉的「全体船员，准备迫降」。
+:紧接着，一个奶声奶气的声音说，「船长，我还没写完暑假作业。」
+我:教室里能看动画片？
+changeFigure:tang-li-smile.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-smile.webp -eyesClose=tang-li-smile-blink.webp -next;
+:一个橘红色的脑袋从讲台后面冒了出来。她摘下一边耳机，看看我，又看看手里的录音笔。
+林晚晴:介绍一下，唐梨，大三，共振动漫社的。刚才那艘船上五个人，加上船，都是她配的。
+我:船也能配？
+changeFigure:tang-li-shy.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-shy.webp -eyesClose=tang-li-shy-blink.webp -next;
+唐梨:……咯吱。
+:我的手机振了一下。手工书的群里多了一条消息。
+唐梨:「劳驾刚进来的学弟，能帮我把讲台旁边那台风扇关掉吗？我的飞船听起来像台拖拉机。」
+我:学姐，咱俩就隔一米。
+唐梨:「所以我没发语音。」
+changeFigure:none -next;
+setVar:luBond=1;
+setVar:qinBond=1;
+:后门被人拿胳膊肘顶开。先进来的是一把团扇，然后是一张比脸还大的蓝色圆盘。
+changeFigure:lu-xingyao-smile.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-smile.webp -eyesClose=lu-xingyao-smile-blink.webp -next;
+？？？:打听一下，谁手里有个特别大的箭头？
+我:……已经传到别的学院去了？
+陆星遥:我叫陆星遥，大二，天见天文协会的。今晚想借你的箭头指一下北。
+changeFigure:qin-han-smile.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-smile.webp -eyesClose=qin-han-smile-blink.webp -next;
+？？？:他早上拿着那个，指了三个北。
+陆星遥:真的？那你能不能把这位学姐也借给我？
+秦涵:汉风社，秦涵。大三。借我可以，得先帮我把这个解开。
+:我这才发现，团扇的穗子和星图的挂绳缠在了一起。
+秦涵:我俩在楼梯口迎面一撞。从二楼到四楼，她非说这叫双星系统。
+陆星遥:公转了两层，感情很稳定。
+林晚晴:正好。星遥的夜空图放封底，秦涵带的布包书脊。都来签个名吧。
 changeFigure:none -next;
 :窗外的树影爬上了黑板。知夏约我去湖边补画最后一景，晚晴学姐在给书穿线。手机一响，映禾说照片也快印好了。
 我:离锁门还有一小时。我先去哪儿搭把手？
 :这次只决定迎新日的去向。之后的邀约都可以重新选。
-choose:带上彩铅，去湖边找知夏:xu.txt|留下来，陪晚晴把书订好:lin.txt|回摄影社，找映禾拿照片:chen.txt|和予安去检查页码:shen.txt;
+choose:带上彩铅，去湖边找知夏:xu.txt|留下来，陪晚晴把书订好:lin.txt|回摄影摊位找映禾拿照片:chen.txt|和予安去检查页码:shen.txt|帮唐梨录飞船的声音:tang.txt|借星遥的星图找北:lu.txt|帮秦涵解开扇穗:qin.txt;

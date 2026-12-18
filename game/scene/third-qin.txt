@@ -1,0 +1,44 @@
+setVar:campusScene=49;
+bgm:october.mp3 -volume=46;
+changeBg:ginkgo.webp -next;
+:第三章　一寸旧布  ·  秦涵
+changeFigure:qin-han-smile.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-smile.webp -eyesClose=qin-han-smile-blink.webp -next;
+:汉风社的摊位前挂着一排空绣绷。牌子上写着「拿一寸旧布，换一个故事」。
+我:带来了。高中校服口袋，拉链坏了，拆下来一直没扔。
+秦涵:为什么偏偏留口袋？
+我:最后一天同桌给我写了句话。洗了三年，还剩一个字。
+:她把布按在阳光下。模模糊糊一个「顺」。
+秦涵:一路顺风？万事顺意？
+我:他叫我放学顺路帮他带瓶汽水。
+:秦涵把脸藏到绣绷后面。半天才伸出手，问我要不要换。
+choose:换一片她练针脚的布:one|和她把两个旧口袋拼成一对:two;
+label:one;
+setVar:qinFair=1;
+setVar:qinBond=qinBond + 1;
+秦涵:这块最丑。你看背面，打了八个结。
+我:正面呢？
+:七只大小不一的燕子在布上挤成一排。最后一只的翅膀，跟我书包上的一模一样。
+秦涵:嗯。那天说随手缝的，骗你的。
+jumpLabel:both;
+label:two;
+setVar:qinFair=2;
+setVar:qinBond=qinBond + 2;
+秦涵:我也有一块。从第一件做坏的衣裳上拆的。
+:两只口袋一大一小。她把我的那只叠在自己的上面，拿粉片画了道弧。
+秦涵:这样缝，两边的手都能伸进去。
+我:那拿东西的时候，怎么分谁的？
+changeFigure:qin-han-shy.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-shy.webp -eyesClose=qin-han-shy-blink.webp -next;
+秦涵:撞上了再商量。
+label:both;
+changeFigure:none -next;
+:收摊时下了一阵小雨。我们躲在檐下，听雨点打在塑料棚顶。
+changeFigure:qin-han-smile.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-smile.webp -eyesClose=qin-han-smile-blink.webp -next;
+秦涵:你那个同桌，现在还联系吗？
+我:上个月刚一起吃过饭。怎么了？
+秦涵:没什么。就觉得，一瓶汽水能记这么久，真好。
+:她低头在布头上写了几个字，折好放进我口袋。
+:「下次顺路，帮我带一杯热茶。」
+changeFigure:none -next;
+:第三章完  ·  一寸旧布
+setVar:novemberDate=7;
+changeScene:invite-fourth.txt;
