@@ -172,7 +172,9 @@ window.Campus = (() => {
     if(!root.isConnected)document.getElementById('root').append(root);
     const {stage,data,gui:g,options:o,pixi}=api.read();
     v=stage.GameVar;
-    n=Number(v.campusScene);
+    // Pre-campus saves have no scene marker. Recover it from the loaded script.
+    const file=data.currentScene.sceneUrl.split('/').pop().split('.')[0];
+    n=Number(v.campusScene) || Math.max(0,scenes.indexOf(file));
     route=n>1?(n%2?'lin':'xu'):'';
     bg=stage.bgName.split('/').pop().split('.')[0];
     const active=g.isEnterGame&&!g.showTitle&&!g.showMenuPanel&&!g.showBacklog&&!g.showExtra&&!g.showFlowchart&&!g.showGlobalDialog&&!g.showPanicOverlay;
