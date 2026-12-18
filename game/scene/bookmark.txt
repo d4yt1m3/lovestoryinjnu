@@ -54,4 +54,4 @@ changeFigure:lin-wanqing-smile.webp -next;
 林晚晴:嗯。明天我还想跟你从这一页接着看。
 changeFigure:none -next;
 :第一章完  ·  还差一行
-end;
+changeScene:walk-lin.txt;

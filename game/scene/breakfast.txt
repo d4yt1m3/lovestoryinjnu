@@ -64,4 +64,4 @@ changeFigure:xu-zhixia-shy.webp -next;
 许知夏:想带你绕个远路。还有一只猫，你今天没见到。
 changeFigure:none -next;
 :第一章完  ·  明天七点十五
-end;
+changeScene:walk-xu.txt;
