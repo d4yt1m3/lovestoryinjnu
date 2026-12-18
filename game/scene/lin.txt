@@ -1,11 +1,13 @@
-changeFigure:lin-wanqing-smile.webp -next;
+setVar:campusScene=3;
+changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
+setTransform:{"position":{"x":-40,"y":12}} -target=fig-center -duration=360 -next;
 林晚晴:帮我按一下这里。对，再靠近一点。
 :我按住书脊。她绕过我的手指打了个结，剪下来的线头轻轻落在手背上。
 我:学姐，你自己写的第一句话呢？
 林晚晴:在书里夹着。你可以找找。
 :我从她那本烫金封皮的书里抽出一张卡。卡片底下露出了真正的书名。
 我:《关于我被年下学弟告白这件事》……第二卷？
-changeFigure:lin-wanqing-shy.webp -next;
+changeFigure:lin-wanqing-shy.webp -duration=165 -animationFlag=on -eyesOpen=lin-wanqing-shy.webp -eyesClose=lin-wanqing-shy-blink.webp -next;
 林晚晴:……请你看卡片。
 :上面是很清秀的一行小字。「如果他问我借这本书，就能再见一次了。」
 我:那我能借吗？
@@ -13,7 +15,8 @@ changeFigure:lin-wanqing-shy.webp -next;
 changeFigure:none -next;
 changeBg:road-night.webp -next;
 :走到路灯下，我正琢磨怎么把话接回来，身旁的人忽然停了下来。
-changeFigure:lin-wanqing-smile.webp -next;
+changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
+setVar:bookDate=1;
 林晚晴:明晚七点，图书馆门口。我把第一卷带给你。
 我:那第二卷呢？
 林晚晴:等你看完第一卷，我们就有第三次见面的理由了。

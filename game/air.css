@@ -1,0 +1,63 @@
+#lihu-air {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 2560px;
+  height: 1440px;
+  overflow: hidden;
+  z-index: 5;
+  animation: air-in 1s ease-out;
+}
+#lihu-air[data-mode="morning"] {
+  background: radial-gradient(ellipse at 10% 0%, #fff7c751, transparent 62%), linear-gradient(transparent 65%, #eaffff24);
+}
+#lihu-air[data-mode="day"], #lihu-air[data-mode="flowers"] {
+  background: radial-gradient(ellipse at 84% 0%, #fff3b333, transparent 55%);
+  animation: air-breeze 6s ease-in-out infinite alternate;
+}
+#lihu-air[data-mode="lake"] {
+  background: linear-gradient(165deg, #ffc66929, transparent 58%, #7d40852b);
+}
+#lihu-air[data-mode="night"] {
+  background: linear-gradient(#252f662e, transparent 50%, #14135224);
+}
+#lihu-air[data-mode="call"] {
+  background: linear-gradient(155deg, #101946da, #282b60ba 68%, #121432e6);
+}
+#lihu-air[data-mode="rain"] {
+  background: linear-gradient(#17244354, #45577f21);
+}
+#lihu-air i {
+  position: absolute;
+  top: -8%;
+  animation: air-flower linear infinite;
+  width: 9px;
+  height: 9px;
+  border-radius: 60% 30%;
+  background: #ffe59b;
+  box-shadow: 5px 4px #ffca64, 0 7px #ffedbc, -4px 3px #f9d075;
+}
+#lihu-air[data-mode="rain"] i {
+  width: 2px;
+  height: 66px;
+  border-radius: 50%;
+  background: linear-gradient(transparent, #e5f2ff9e);
+  box-shadow: none;
+  animation-name: air-rain;
+}
+@keyframes air-rain {
+  from { transform: rotate(12deg); }
+  to { transform: translate(-365px, 1720px) rotate(12deg); }
+}
+@keyframes air-flower {
+  0% { transform: translate(0, 0) rotate(0); }
+  36% { transform: translate(318px, 577px) rotate(210deg) scaleX(.38); }
+  67% { transform: translate(219px, 1080px) rotate(450deg); }
+  100% { transform: translate(510px, 1660px) rotate(720deg) scaleX(.45); }
+}
+@keyframes air-in { from { opacity: 0; } }
+@keyframes air-breeze { from { opacity: .26; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  #lihu-air[data-mode] { animation: none; }
+  #lihu-air i { display: none; }
+}

@@ -1,13 +1,33 @@
+setVar:campusScene=9;
+jumpLabel:joined -when=linBond>0;
+setVar:linBond=3;
+label:joined;
 bgm:october.mp3 -volume=48;
 changeBg:road-night.webp -next;
 :第二章　桂花落下的时候  ·  林晚晴
 :星期六，晚上七点差几秒。图书馆门口。
 :我把笔记本举起来，夹在里面的银杏叶露出半截。晚晴学姐低头看了一眼表。
-changeFigure:lin-wanqing-smile.webp -next;
+changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
 林晚晴:现在是六点五十九分五十七秒。你还有三秒钟可以反悔。
 :我合上本子，把它塞回包底。
 我:不好意思，今天也忘带了。
 林晚晴:好遗憾。
+jumpLabel:early -when=linMemory==1;
+jumpLabel:margin -when=linMemory==2;
+jumpLabel:recorder;
+label:early;
+我:今天也是六点三十一来的？
+林晚晴:今天没有。今天特意在路上多绕了一圈。
+我:那你几点到的？
+林晚晴:……六点三十。原来那条是近路。
+jumpLabel:recorder;
+label:margin;
+:她从包里抽出第一卷，翻到第十七页。我写的「图书馆门口，晚上七点」前面，多了两个字。
+我:「每周」？
+林晚晴:嗯。原来那句，好像只能用一次。
+我:铅笔借我一下。
+:我在她的「同意」下面，又写了一个「同意」。
+label:recorder;
 :她从包里拿出一只小录音机，熟练地按下了停止键。
 我:……你刚刚在录什么？
 林晚晴:文学社这个月征集声音明信片。题目是「十月的江南」，限时一分钟。
@@ -26,7 +46,7 @@ changeBg:osmanthus-path.webp -next;
 :我们把摊开的笔记本放在长椅上，屏住呼吸。
 :十秒。二十秒。三十秒。
 :「支付宝到账，三元。」
-changeFigure:lin-wanqing-smile.webp -next;
+changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
 林晚晴:……卖烤肠的车推过去了。
 我:要不先买两根？
 林晚晴:好。你去，我继续蹲守。
@@ -64,12 +84,13 @@ changeFigure:none -next;
 changeBg:classroom-afternoon.webp -next;
 :周四，文学社借来的空教室。电脑上摊着十七条音轨，最长的四分半，最短的不到一秒。
 :我剪掉了汽车喇叭、外卖电话和我自己的三个喷嚏。学姐把椅子拖近了一点。
-changeFigure:lin-wanqing-smile.webp -next;
+changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
 林晚晴:还缺一个开头。你想先听见什么？
 bgm:none;
 choose:单车铃声:bell|翻书声:page;
 label:bell;
 setVar:linSound=1;
+setVar:linBond=linBond + 1;
 我:留单车铃吧。人还没走到，先听见两声铃响。
 林晚晴:那时候你骑着车，从我旁边过去了。
 我:我怎么没看见你？
@@ -78,6 +99,7 @@ setVar:linSound=1;
 jumpLabel:edit;
 label:page;
 setVar:linSound=2;
+setVar:linBond=linBond + 2;
 我:从翻书开始吧。像有人坐下来，准备把这一页念给你听。
 林晚晴:你再听听，翻了几页？
 我:两页？
@@ -94,22 +116,27 @@ bgm:october.mp3 -volume=42;
 :她翻开那本烫金封皮的书。里面夹了一张稿纸，最下面一行被铅笔涂得乌黑。
 林晚晴:这句我试了十一遍。每次录完，听着都像在参加朗诵比赛。
 我:给我听听？
+changeFigure:lin-wanqing-shy.webp -duration=165 -animationFlag=on -eyesOpen=lin-wanqing-shy.webp -eyesClose=lin-wanqing-shy-blink.webp -next;
 林晚晴:你看着我，我更念不出来。
 choose:背过身，陪她把最后一行读完:back|把录音机关了，听她单独说:off;
 label:back;
 setVar:linTake=1;
+setVar:linBond=linBond + 1;
 :我把椅子转了半圈。没过两秒，身后也传来椅脚摩擦地面的声音。
 :我们背靠着背，中间隔着两层薄薄的衣料。
 我:我数到三。你要是卡住，我就接。
 林晚晴:你又不知道下面写了什么。
 我:那我就接「阅金经」。
+changeFigure:lin-wanqing-smile-blink.webp -duration=165 -next;
 :她笑得肩膀发抖。我也跟着抖。等两个人都停下来，她轻轻吸了一口气。
+changeFigure:lin-wanqing-smile.webp -duration=165 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
 林晚晴:「还有，走在前面的那个人。你明天……」
 我:「要不要也在这儿停一下？」
 :她没有纠正我。过了一会儿，后背传来很轻的一下，像是她点了点头。
 jumpLabel:post;
 label:off;
 setVar:linTake=2;
+setVar:linBond=linBond + 2;
 :我按掉录音机，把它反扣在桌上。
 我:现在只有一个听众了。
 林晚晴:那我可以换个说法吗？
@@ -119,6 +146,7 @@ setVar:linTake=2;
 我:能。你几点下课？
 林晚晴:四点二十。
 :她把那一行划掉，在边上写了个小小的「约好了」。
+changeFigure:lin-wanqing-smile.webp -duration=165 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
 林晚晴:这句不用交给社里了。
 label:post;
 :交稿前，我们把那八秒钟留了下来。学姐给作品取了个名字，叫《等一朵桂花》。
@@ -126,10 +154,11 @@ changeFigure:none -next;
 changeBg:osmanthus-path.webp -next;
 :第二天下午四点二十，我站在树下。四点二十一，树后有人忍不住打了个喷嚏。
 我:这位同学，你几点到的？
-changeFigure:lin-wanqing-shy.webp -next;
+changeFigure:lin-wanqing-shy.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-shy.webp -eyesClose=lin-wanqing-shy-blink.webp -next;
 林晚晴:不许看表。
 我:也不许看还书机？
 林晚晴:尤其不许。
+setTransform:{"position":{"x":-65,"y":12}} -target=fig-center -duration=360 -next;
 :她把一张明信片塞给我。正面画着一棵歪歪斜斜的桂花树，树底下只有半张长椅。
 林晚晴:另一半在我这儿。晚上展出的时候，你要把它带来。
 changeFigure:none -next;
@@ -172,5 +201,19 @@ bgm:october.mp3 -volume=45;
 changeBg:road-night.webp -next;
 :第二卷借阅卡上，归还日期那栏已经被她划掉了。
 :下面换了个新栏目，叫「下次一起读到第几页」。
+jumpLabel:readAloud -when=linBond>6;
+jumpLabel:credits;
+label:readAloud;
+:我刚写了个「一」，她就把笔按住了。
+林晚晴:从封面开始吧。
+我:……你确定要我在这儿把书名念出来？
+林晚晴:小声一点。像刚才听耳机那样。
+:她侧过脸来，耳朵尖红得很明显。
+我:《关于我被年下学弟——》
+林晚晴:好了。后面两个字，留到下次。
+我:那下次还得带书吗？
+setVar:linPromise=1;
+林晚晴:不用。那两个字，你应该会背了吧。
+label:credits;
 :第二章完  ·  第六十秒
 end;

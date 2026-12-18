@@ -1,10 +1,14 @@
+setVar:campusScene=8;
+jumpLabel:joined -when=xuBond>0;
+setVar:xuBond=3;
+label:joined;
 bgm:october.mp3 -volume=50;
 changeBg:osmanthus-path.webp -next;
 :第二章　桂花落下的时候  ·  许知夏
 :第一个周五，下午两点。小蠡湖边的长椅上，坐着一个正在跟纸打架的人。
 :她把纸往左折了一道。摊开。往右折了一道。又摊开。
 我:许老师，我买了两杯桂花乌龙。手腾得出来吗？
-changeFigure:xu-zhixia-smile.webp -next;
+changeFigure:xu-zhixia-smile.webp -enter=enter-from-right-v2 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
 许知夏:腾得出来！你把吸管插好，往我嘴边送一下。
 :我照做了。她咬着吸管吸了一大口，腾出左手，飞快地把一叠纸塞进了包里。
 我:……原来手是空的。
@@ -42,32 +46,56 @@ label:windows;
 我:上回白帮你数了。
 许知夏:没白数。我记得你数到十二，就把手里的伞往我这边挪了一点。
 label:problem;
+jumpLabel:sleeve -when=xuMemory==1;
+jumpLabel:autograph -when=xuMemory==2;
+jumpLabel:trace;
+label:sleeve;
+:地图的起点贴着两只眼熟的兔子。我把校园卡抽出来，往旁边一摆。
+我:怎么都背对着我？
+许知夏:你把卡套立起来试试。
+:卡套里的两只正对着纸上的两只。连耳朵尖上那点印歪的红都对得上。
+许知夏:你看，吃了一个月早饭，终于肯出门了。
+jumpLabel:trace;
+label:autograph;
+:地图左下角贴了一小截描图纸。两个名字，中间一个描得很重的加号。
+我:这字我怎么越看越像自己写的？
+许知夏:就是你写的。我趴在窗户上，从迎新地图上描下来的。
+我:叫我再签一次不就好了？
+许知夏:再签你肯定会好好写。那天你紧张，最后一笔都跑到我名字里了。
+label:trace;
 :我沿着路线走了一遍。从东门到教室，途中路过两次食堂，三次同一棵树。
 我:这条路，我早八要走多久？
 许知夏:如果橘白肯让你摸一下的话……四十分钟？
 我:那它要是不肯呢？
+changeFigure:xu-zhixia-smile-blink.webp -duration=165 -next;
 许知夏:得等它肯呀。
 :我笑了一声。她也跟着笑，手上却把画纸慢慢卷了起来。
+changeFigure:xu-zhixia-smile.webp -duration=165 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
 许知夏:给你看个东西。
 :她把班群里的试印稿翻给我看。有人的地图能折成立体的图书馆，有人把校车站点做成了刮刮卡。
 许知夏:今天早上我请室友试走了一遍。她问我，干吗不直接从中间穿过去。
+changeFigure:xu-zhixia-shy.webp -duration=165 -animationFlag=on -eyesOpen=xu-zhixia-shy.webp -eyesClose=xu-zhixia-shy-blink.webp -next;
 许知夏:我连她都说服不了。要不，趁还有一周，把绕远的地方都擦掉吧。
 :她从笔袋里拿出一块橡皮。上面沾着蓝色的铅笔灰。
 choose:把我的早八路线画到背面:shortcut|请她当一次导游，陪我走完:tour;
 label:shortcut;
 setVar:xuPlan=1;
+setVar:xuBond=xuBond + 1;
 我:正面给你。背面借我用用。
 :我拿尺子连了两条直线。东门、教学楼、食堂，三点之间的距离被我压到了最短。
 许知夏:……你也觉得这条好？
 我:赶早八走这面。下午没课的时候，翻过来。
 :她盯着那两条直线，忽然把我的尺子抽走了。
+changeFigure:xu-zhixia-smile.webp -duration=165 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
 许知夏:不对，你这条从湖里过去了。
 我:人工智能专业，偶尔也需要一点人工纠错。
 :她握着我的笔，把那条路往岸上牵。两个人的笔迹在桥口接到了一起。
 jumpLabel:evening;
 label:tour;
 setVar:xuPlan=2;
+setVar:xuBond=xuBond + 2;
 我:今天下午我没课。导游，带路吧。
+changeFigure:xu-zhixia-smile.webp -duration=165 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
 许知夏:事先声明，全程四十分钟起步，中途不能投诉。
 :第一棵树下有只猫睡在自行车筐里。第二次经过的时候，车主来了，正蹲在一边等猫睡醒。
 :第三次路过，车主已经坐到草地上，跟猫一起晒起了太阳。
@@ -91,7 +119,7 @@ changeBg:classroom-afternoon.webp -next;
 许知夏:学长，最后一页我还想留一点地方。明天你早点来，好不好？
 changeBg:clubs-afternoon.webp -next;
 :第二个周五，书展开始前半小时。长桌上整整齐齐摆着二十本折页，旁边单独躺着一本没折的。
-changeFigure:xu-zhixia-smile.webp -next;
+changeFigure:xu-zhixia-smile.webp -enter=enter-from-right-v2 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
 许知夏:这本是原稿。咱俩各折一头，折到中间，会有一个小机关。
 jumpLabel:flip -when=xuPlan==1;
 :背面印着一辆鸡蛋轮子的自行车。车筐里的橘白被她画得很圆，底下是我那天随口说过的一句话。
@@ -124,12 +152,14 @@ label:meet;
 :两边的纸在中间碰上了。两只兔子鼻尖挨着鼻尖，她的小指也刚好勾住了我的。
 :隔壁摊位有人喊了一声「借一下胶带」。她吓得一缩，整本折页啪地弹开了。
 changeBg:osmanthus-path.webp -next;
-changeFigure:xu-zhixia-shy.webp -next;
+changeFigure:xu-zhixia-shy.webp -enter=enter-from-right-v2 -animationFlag=on -eyesOpen=xu-zhixia-shy.webp -eyesClose=xu-zhixia-shy-blink.webp -next;
 许知夏:……机关失灵了。
 我:我觉得挺灵的。
 :我把胶带递给隔壁，空出来的手又放回了桌上。
 choose:把小指重新勾回去:pinky|掌心朝上，等她来试一次:wait;
 label:pinky;
+setVar:xuHand=1;
+setVar:xuBond=xuBond + 1;
 我:这回我按住。你看还弹不弹。
 :她试着抽了一下手。我正要松开，她却把小指勾得更紧了一点。
 许知夏:这样不方便找零钱诶。
@@ -137,6 +167,8 @@ label:pinky;
 许知夏:……你就不能让我找个话题嘛。
 jumpLabel:close;
 label:wait;
+setVar:xuHand=2;
+setVar:xuBond=xuBond + 2;
 :我没催她。她假装忙着把二十本书从左边搬到右边，又从右边搬回来。
 :搬到最后一本，她把手轻轻放进我的掌心。
 许知夏:试用期到闭展。可以吗？
@@ -160,6 +192,19 @@ label:ink;
 许知夏:那你到底让不让我加嘛。
 label:home;
 :我伸出手。她的指尖碰了碰我的手心。这次谁也没急着松开。
+jumpLabel:alarm -when=xuBond>6;
+jumpLabel:original;
+label:alarm;
+:快到宿舍的时候，知夏让我把手机拿出来，打开闹钟。
+许知夏:明早七点十五那一个，关掉吧。
+我:明天不一起吃了？
+许知夏:明天周六，睡到自然醒。谁先醒，谁就打电话叫另一个。
+我:万一我六点就醒了呢？
+许知夏:那我就接呀。
+:她晃了晃我们牵着的手。
+setVar:xuPromise=1;
+许知夏:反正我想听听，你刚睡醒的时候怎么叫我。
+label:original;
 :到宿舍才发现，原稿背面还有一行字。
 :「下周五，不用带相机。你来就好。」
 :第二章完  ·  一张纸的距离
