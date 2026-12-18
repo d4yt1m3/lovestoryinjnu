@@ -34,7 +34,7 @@ if __name__ == "__main__":
         (preview / "start.txt").write_text(
             "changeBg:osmanthus-path.webp -next;\n"
             "setVar:photoSpot=0;\n"
-            "choose:许知夏　·　一张纸的距离:october-xu.txt|林晚晴　·　第六十秒:october-lin.txt;\n",
+            "choose:许知夏　·　一张纸的距离:october-xu.txt|林晚晴　·　第六十秒:october-lin.txt|陈映禾　·　快门借你一下:october-chen.txt;\n",
             encoding="utf-8",
         )
     port = int(os.environ.get("PORT", "4179" if args.october else "4173"))

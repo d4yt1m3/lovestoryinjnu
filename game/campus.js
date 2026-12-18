@@ -1,11 +1,11 @@
 // A conversation belongs to a save. Like the photo journal, the field guide spans routes.
 window.Campus = (() => {
-  const scenes = ['', 'start','xu','lin','breakfast','bookmark','walk-xu','walk-lin','october-xu','october-lin','third-xu','third-lin','fourth-xu','fourth-lin','fifth-xu','fifth-lin','epilogue-xu','epilogue-lin'];
+  const scenes = ['', 'start','xu','lin','breakfast','bookmark','walk-xu','walk-lin','october-xu','october-lin','third-xu','third-lin','fourth-xu','fourth-lin','fifth-xu','fifth-lin','epilogue-xu','epilogue-lin','chen','first-chen','october-chen','third-chen','fourth-chen','fifth-chen','epilogue-chen'];
   const cats = [
     ['门卫','东门 · 清晨','新生一来就翻肚皮。今天已经送走了三批家长。','#667586',18,57],
     ['锅贴','梧桐道 · 早饭前后','橘白，左耳缺一小角。听见纸袋响就走在你前面。','#e19a58',76,55],
     ['墨点','教学楼 · 午后','总在窗台听课。老师一点名，它就替最后一排答到。','#514a58',15,59],
-    ['小满','小蠡湖 · 日落','喜欢蹲在湖边学天鹅洗脸，爪子却一点也不肯沾水。','#fff4df',82,56],
+    ['小满','小蠡湖 · 日落','喜欢蹲在湖边学天鹅洗脸，爪子却一点也不肯沾水。','#fff4df',8,55],
     ['路灯','回宿舍的路 · 夜里','每盏灯下都要停一下。走到岔路口，它会回头等人。','#a58272',22,58],
     ['桂圆','桂花小径 · 十月','自行车筐是它的午睡专座。醒了还要再赖五分钟。','#d58a40',78,58]
   ];
@@ -35,7 +35,7 @@ window.Campus = (() => {
   const save=(k,value)=>{api.save(k,value); v={...v,[k]:value}};
   const img=name=>'./game/background/'+name+'.webp';
   const button=(action,label,cls='')=>`<button type="button" class="${cls}" data-action="${action}">${label}</button>`;
-  const person=id=>Lihu.people[id].name;
+  const person=id=>id==='chen'?'陈映禾':Lihu.people[id].name;
   const avatar=id=>`<i class="face ${id}"></i>`;
   const photo=(name,title)=>button('photo:'+name,`<img src="${img(name)}" alt="${title}">`,'picture');
   const has=i=>!!(found & (1<<i));
@@ -47,6 +47,17 @@ window.Campus = (() => {
     if(v.linBond) add('Book','lin','给你的那张卡片，别扔。','背面还有字？','嗯，留给你写的。','夹进书里了。','那下次见面，我要检查。','clubs-afternoon');
     if(v.xuMemory || n===4 || n===2 && bg==='road-night') add('Bun','xu','七点二十，食堂门口见！','闹钟设好了。','我设了三个，分你一个。','豆浆要甜的吗？','要！今天可以多甜一点。');
     if(n===5 || v.bookDate) add('Leaf','lin','明晚七点，图书馆。记得带上那张卡片。','会提前到。','那我也得提前一点了。','可以借多久？','等我想好下一次见面的理由。');
+    if(v.chenBond)add('Arrow','chen','底片归我，肖像权归你。','能不能给我修一下？','修好了。箭头扶正了。','给照片起个名？','《反方向的你》。','east-gate-morning');
+    if(route==='chen'){
+      if(n>=19)add('Tree','chen','四点五十，梧桐道。别忘了带眼睛。','两只都带来了。','很好，比我的镜头多一只。','眼镜算吗？','那我今天有四只。');
+      if(n>=20)add('Focus','chen','今天借你相机。手腕带记得套上。','你拍什么？','我拍你学拍照的样子。','摔坏了怎么办？','你站在原地，我过去。');
+      if(n>=21)add('Gallery','chen','摄影展给我留了六十厘米。','挂得下几张？','如果挂证件照，能挂一个年级。','需要帮手吗？','需要一双能把照片贴平的手。');
+      if(n>=22)add('Cold','chen','从外面进屋，眼镜又起雾了。','我来接你。','你站住，我循声靠近。','镜头还好吗？','放心，裹得比我暖。');
+      if(n>=23)add('Timer','chen','帮我算算，十秒钟能跑多远？','从三脚架跑到我身边。','那你先站好。','走过来也够了。','我试了。还多出五秒。');
+      if(n===24)add('Frame','chen',v.chenEnding===1?'男朋友，今年的迎新照想怎么拍？':'搭档，今年的招新照归你啦。','你也要入镜。','这次我站中间。','先把箭头拿来。','不许再指反啦。');
+      if(count()===cats.length)add('CatChen','chen','终于集齐六位模特了！','拍张大合照？','行。你负责说服它们。','选谁做封面？','锅贴。它是唯一没动的。');
+      return list;
+    }
     if(n>=6){
       const p=Lihu.people[route];
       add('Walk',route,p.line,p.replies[0],p.answers[0],p.replies[1],p.answers[1],'lihu-walk');
@@ -73,6 +84,14 @@ window.Campus = (() => {
     if(v.linBond) items.push(['Club','lin','今天收到了三句一模一样的开场白。第三句，决定装订起来。','clubs-afternoon','第三句有什么特别？','第三个人问了两遍。']);
     if(v.xuMemory) items.push(['Card','xu',v.xuMemory===1?'两张校园卡，今天开始面对面吃早饭。':'今天的签名是交换来的。加号描了两遍，应该够明显了。','breakfast','明早还来吗？','七点十五，不许迟到。']);
     if(v.linMemory) items.push(['Page','lin',v.linMemory===1?'有人把秋天往前挪了一页。':'书里多了一行铅笔字，舍不得擦了。','bookmark','续借一学期。','记得本人来办。']);
+    if(v.chenBond)items.push(['Camera','chen','今天拍了一张很好笑的照片。答应了本人，只发风景。','east-gate-morning','当事人路过。','我可没说是谁。']);
+    if(route==='chen'){
+      if(v.chenFirst)items.push(['Class','chen',v.chenFirst===1?'今天的合照，影子也算。':'我在照片背面找到了自己的名字。','avenue-afternoon','地平线合格吗？','明天继续上班。']);
+      if(v.chenShot)items.push(['Ride','chen',v.chenShot===1?'今天小蠡湖把光借给了我们。':'有辆单车，正好骑进了十月。','lakeside-sunset','我拍的那张？','对呀，摄影师。']);
+      if(v.chenPrint)items.push(['Show','chen','《摄影师在场》。展墙只有六十厘米，欢迎凑近看。','ginkgo','门票多少钱？','两块五，老顾客免票。']);
+      if(n===24)items.push(['Again','chen',v.chenEnding===1?'今年的合照，我站他旁边。':'今年的摄影师也在照片里。',v.chenEnding===1?'chen-finale':'clubs-afternoon','可以留吗？','当然，洗两份。']);
+      return items.reverse();
+    }
     if(v.photoSpot)items.push(['Lake',route,'今天的封面选了'+Lihu.places[v.photoSpot-1][0]+'。摄影师辛苦啦。','lakeside-sunset','模特也辛苦了。','下次换我拍你。']);
     if(v.xuSide)items.push(['Fold','xu','折起来只有一张纸，展开是我们走了一下午的路。','xu-foldout','下次画哪里？','从你宿舍到我宿舍。']);
     if(v.linSound)items.push(['Noise','lin',v.linSound===1?'单车铃响的时候，有人回头了。':'把翻书的声音留给十月。','osmanthus-path','还有空白的磁带吗？','留了一面，给你。']);
@@ -83,11 +102,19 @@ window.Campus = (() => {
   }
   function notes(){
     const rows=[];
-    for (const id of ['xu','lin']) {
+    for (const id of ['xu','lin','chen']) {
       const score=v[id+'Bond'];
       if(!score)continue;
       const stage=v[id+'Ending']===1?'恋人':v[id+'Ending']===2?'挚友':score>=7?'心动':score>=5?'默契':score>=3?'熟悉':'初识';
       rows.push(`<h3>${avatar(id)}${person(id)}　·　${stage}</h3>`);
+      if(id==='chen'){
+        rows.push('一张举反了箭头的迎新照。');
+        if(v.chenFirst)rows.push(v.chenFirst===1?'两道影子也进了合照。':'合照背面，给摄影师留了签名的位置。');
+        if(v.chenShot)rows.push(v.chenShot===1?'留住了湖面的一束光。':'按下快门，单车正好经过。');
+        if(v.chenPrint)rows.push(v.chenPrint===1?'亲手写下照片说明。':'留给观众一张空相纸。');
+        if(v.chenWinter)rows.push(v.chenWinter===1?'冬天交换的围巾。':'分着喝完一壶姜茶。');
+        continue;
+      }
       if(id==='xu'){
         if(v.rabbitStyle)rows.push(v.rabbitStyle===1?'地图上，穿红马甲的兔子身边多了一只小兔子。':'她说一长一短的兔耳朵才像我。');
         if(v.xuMemory)rows.push(v.xuMemory===1?'两张卡套，面对面的两只兔子。':'迎新地图上，我的签名旁多了个加号。');
@@ -111,6 +138,15 @@ window.Campus = (() => {
   }
   function calendar(){
     const items=['九月 · 东门迎新值班'];
+    if(route==='chen'){
+      if(n>18||bg==='lakeside-sunset')items.push('周三 16:50 · 梧桐道');
+      if(n>=20)items.push('十月 · 小蠡湖外拍');
+      if(n>=21)items.push('十一月 · 摄影展布展');
+      if(n>=22)items.push('冬日 · 校车站碰头');
+      if(n>=23)items.push('春天 · 两个人的合照');
+      if(n===24)items.push('九月 · 摄影社招新');
+      return items;
+    }
     if(n===4 || v.xuMemory || n===2 && bg==='road-night')items.push('次日 07:20 · 和知夏吃生煎');
     if(n===5 || v.linMemory || v.bookDate)items.push('次日 19:00 · 图书馆门口借书');
     if(n>=6)items.push('十月周五 · 和'+person(route)+'去小蠡湖');
@@ -136,7 +172,7 @@ window.Campus = (() => {
     if(page==='朋友圈')return posts().map(([id,who,line,pic,comment,answer])=>
       `<article><h3>${avatar(who)}${person(who)}</h3><p>${line}</p>${photo(pic,line)}<div>`+
       button('like:'+id,v['like'+id]?'♥ 已赞':'♡ 赞')+ (v['comment'+id]?`<p>我　${comment}</p><p>${person(who)}　${answer}</p>`:button('comment:'+id,'评论 · '+comment))+'</div></article>').join('')||'还没有动态';
-    if(page==='相册')return '<div class="album">'+Lihu.read().map(({x,y,site},i)=>
+    if(page==='相册')return '<div class="album">'+(v.chenShot?button('negative',Viewfinder.photo(v.chenShot-1)+(v.chenShot===1?'十月 · 湖光':'十月 · 单车')):'')+Lihu.read().map(({x,y,site},i)=>
       button('print:'+i,`<span><img style="left:${50-x*2.5}%;top:${50-y*2.5}%" src="${img('lihu-walk')}"></span>${Lihu.places[site][0]}`)).join('')+
       [...new Set([bg,...posts().map(p=>p[3])])].map(pic=>photo(pic,'校园留影')).join('')+'</div>';
     if(page==='日历')return calendar().map((s,i)=>button('mark:'+i,(v['mark'+i]?'✓　':'○　')+s,'entry')).join('');
@@ -159,7 +195,7 @@ window.Campus = (() => {
       return;
     }
     root.innerHTML=`<div class="veil"><section role="dialog" aria-label="校园手机">
-      <nav><strong>${n>=16?'九月':n>=14?'三月':n===13?'十二月':n===12?'一月':n>=10?'十一月':n>=6?'十月':'九月'}　${Air.label}</strong>`+
+      <nav><strong>${n>=18?['九月','九月','十月','十一月','一月','三月','九月'][n-18]:n>=16?'九月':n>=14?'三月':n===13?'十二月':n===12?'一月':n>=10?'十一月':n>=6?'十月':'九月'}　${Air.label}</strong>`+
       tabs.map(t=>button(t,t+((t==='消息'&&unread)||(t==='朋友圈'&&fresh)||(t==='日历'&&reminder)?'<b></b>':''),t===page?'current':'')).join('')+
       button('sound','环境音　'+(Air.enabled?'开':'关'),'sound')+'</nav><main><header>'+
       (detail>=0?button('猫咪图鉴','‹ 图鉴'):page)+button('close','收起 ×')+'</header><div class="stream">'+content()+'</div></main></section></div>'+zoom;
@@ -182,6 +218,7 @@ window.Campus = (() => {
       }
       if(has(+id))detail=+id;else notice=cats[id][1];
     }else if(op==='sound')Air.toggle();
+    else if(op==='negative')zoom=button('close',Viewfinder.photo(v.chenShot-1),'zoom');
     else if(op==='photo')zoom=button('close',`<img src="${img(id)}" alt="收起照片">`,'zoom');
     else if(op==='print'){
       const p=Lihu.read()[id];
@@ -197,7 +234,7 @@ window.Campus = (() => {
     // Pre-campus saves have no scene marker. Recover it from the loaded script.
     const file=data.currentScene.sceneUrl.split('/').pop().split('.')[0];
     n=Number(v.campusScene) || Math.max(0,scenes.indexOf(file));
-    route=n>1?(n%2?'lin':'xu'):'';
+    route=n>=18?'chen':n>1?(n%2?'lin':'xu'):'';
     bg=stage.bgName.split('/').pop().split('.')[0];
     const active=g.isEnterGame&&!g.showTitle&&!g.showMenuPanel&&!g.showBacklog&&!g.showExtra&&!g.showFlowchart&&!g.showGlobalDialog&&!g.showPanicOverlay;
     Air.update({scene:scenes[n],line:data.currentSentenceId,bg:stage.bgName,active,volume:o.volumeMain*o.seVolume/10000});

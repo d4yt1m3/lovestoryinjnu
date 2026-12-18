@@ -13,10 +13,11 @@ const fallback = 'return (_jsx("div", { ...rootProps';
 replace(choose, fallback, `const first = props.options[0]?.text;
     const route = first === '知夏的相机' ? 'xu' : first === '晚晴的相机' ? 'lin' : null;
     const widget = route ? window.Lihu.Walk :
+      first === '拍下湖面的光' ? window.Viewfinder :
       first === '从桥边折起' ? window.October.Fold :
       first === '单车铃声' ? window.October.Sound :
       ['叶柄朝下，做一把伞','把信投进昨天'].includes(first) ? window.Seasons.Craft :
-      ['收好知夏的明信片','收好晚晴的明信片'].includes(first) ? window.Seasons.End : null;
+      ['收好知夏的明信片','收好晚晴的明信片','收好映禾的明信片'].includes(first) ? window.Seasons.End : null;
     if (widget) {
       return _jsx('div', {...rootProps, children: _jsx(widget, {route, options:props.options, finish: index => {
         props.playSe.click();
@@ -28,9 +29,9 @@ const title = screens + 'title/default/index.js';
 replace(title, "renderButton('exit',", "_jsx(window.Lihu.Shelf, {}, 'journal'), _jsx(window.Seasons.Letters, {}, 'letters'), renderButton('exit',");
 
 // Bridge the pinned runtime's save-aware stage to the campus overlays.
-replace('index.html','</head>', ['air','seasons','campus'].map(name =>
+replace('index.html','</head>', ['air','seasons','viewfinder','campus'].map(name =>
   '<link rel="stylesheet" href="./game/'+name+'.css">').join('') +
-  ['air','blink','seasons','campus'].map(name=>'<script src="./game/'+name+'.js"></script>').join('')+'</head>');
+  ['air','blink','seasons','viewfinder','campus'].map(name=>'<script src="./game/'+name+'.js"></script>').join('')+'</head>');
 replace('assets/index-D9DupsMp.js','function P4(){',`function P4(){
   window.Campus.connect({
     ending:id=>Re.getViewStageState().GameVar[id+"Ending"],

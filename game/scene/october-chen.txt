@@ -1,0 +1,84 @@
+setVar:campusScene=20;
+jumpLabel:joined -when=chenBond>0;
+setVar:chenBond=3;
+label:joined;
+bgm:october.mp3 -volume=48;
+changeBg:osmanthus-path.webp -next;
+:第二章　快门借你一下  ·  陈映禾
+:十月，我的相册里有了一个叫「陈映禾」的文件夹。打开，全是我自己。
+:唯一一张勉强算得上她的，是我俩吃面时倒映在汤勺上的两张脸。
+:我把截图发过去。对面沉默了三分钟。
+陈映禾:你把文件夹名改成「陈映禾拍的」就解决了。
+我:谢谢。请问你有兴趣来我们专业带课吗？
+陈映禾:有。下午五点，小蠡湖边，上机课。
+changeFigure:none -next;
+changeBg:lakeside-sunset.webp -next;
+changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
+:陈老师穿过一排垂柳，先把相机带套在我脖子上，然后把我按在长椅上。
+陈映禾:这是快门。浅浅按一下，对焦。再往下按，拍照。
+我:我要拍什么？
+陈映禾:你觉得值得记住的东西。等会儿我回来检查。
+我:等等，你去哪儿？
+陈映禾:你上课的时候，老师一直盯着你写代码，你还敲得出来吗？
+:她往旁边退开一步。我试着跟她转了转镜头。
+changeFigure:chen-yinghe-shy.webp -duration=165 -animationFlag=on -eyesOpen=chen-yinghe-shy.webp -eyesClose=chen-yinghe-shy-blink.webp -next;
+陈映禾:喂。教具不包括老师。
+jumpLabel:shadow -when=chenFirst==1;
+jumpLabel:sign -when=chenFirst==2;
+我:我知道。拍你之前得先问你。
+jumpLabel:exercise;
+label:shadow;
+我:那天的影子能再借我一次吗？
+:她抬起手晃了晃。长椅上，我的影子多了一对会跳舞的兔耳朵。
+jumpLabel:exercise;
+label:sign;
+我:那拍完你得签个名。上回你画的眼镜小人，我还留着呢。
+陈映禾:好呀。今天给你升级一下，画全身的。
+label:exercise;
+changeFigure:none -next;
+:我把镜头转回湖面。桥那头，一个穿黄外套的女生正骑着车过来。太阳落到树梢，湖水一下子亮了。
+choose:拍下湖面的光:light|等骑车的人经过:bike;
+label:light;
+setVar:chenShot=1;
+setVar:chenBond=chenBond + 2;
+:车轮从身后碾过。我等风再吹起一点，按下快门。柳叶底下，一条金色的小路从对岸一直铺到脚边。
+changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
+陈映禾:你拍出来的，比我坐在这儿看到的还长。
+我:刚才想，要是真有这么一条路，咱俩就能走过去了。
+陈映禾:走过去干吗？
+我:看看从那边往回走，会不会也有一条。
+:映禾把屏幕调暗了一格。那条路变窄，刚够两个人并排走。
+陈映禾:洗出来吧。洗两张。一人一张。
+jumpLabel:lesson;
+label:bike;
+setVar:chenShot=2;
+setVar:chenBond=chenBond + 1;
+:那个女生从左边骑了过来。风把她的马尾辫吹得笔直，我按下快门。
+changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
+陈映禾:你等一下，我去问她！
+changeFigure:none -next;
+:陈映禾一路小跑，追上了在桥头停车的女生。没一会儿，两个人一起折了回来。
+女生:哇，能发我一张吗？这辆车是我妈上大学的时候骑的。她一直说，车筐比我的脸都大。
+我:那我们也能留一张吗？
+女生:好啊。要不要我再骑一趟？这次我可以把手松开！
+changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
+我:不用不用！
+陈映禾:不用不用！
+:那女生走的时候，笑得车铃都在响。
+label:lesson;
+:映禾在长椅另一头坐下，拿过相机，又把刚才那一张看了一遍。
+陈映禾:那会儿你在想什么？
+我:在想老师到底走了没有。
+陈映禾:哦。老师一直在你后面。
+我:说好的不盯着呢？
+changeFigure:chen-yinghe-shy.webp -duration=165 -animationFlag=on -eyesOpen=chen-yinghe-shy.webp -eyesClose=chen-yinghe-shy-blink.webp -next;
+陈映禾:你刚才看取景器的时候，左眼也没闭。我在看你怎么做到的。
+:她往我这边靠了靠，让我再演示一遍。我举起相机，右眼贴着取景器。
+我:右边这只负责看湖。
+陈映禾:左边呢？
+我:看你有没有走。
+:她伸手把镜头盖扣了上去。右眼一黑，左边那个人，抿着嘴笑了。
+陈映禾:那你先别放下来。我想看看，你左眼里能不能照到我。
+changeFigure:none -next;
+:第二章完  ·  没闭上的左眼
+changeScene:third-chen.txt;

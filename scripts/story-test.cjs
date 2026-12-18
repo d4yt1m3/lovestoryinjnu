@@ -56,11 +56,16 @@ function play(file,pc,v,quick,steps=0){
     if(action==='unlockCg'&&target.includes('finale'))v.cg=target.split('-')[0];
     if(action==='end'){
       const route=file.slice(9,-4),ending=v[route+'Ending'];
-      assert(['xu','lin'].includes(route) && [1,2].includes(ending));
+      assert(['xu','lin','chen'].includes(route) && [1,2].includes(ending));
       assert.equal(v.cg,ending===1?route:undefined);
-      assert.equal(v.campusScene,route==='xu'?16:17);
-      assert.equal(!v[route+'Memory'],quick);
+      assert.equal(v.campusScene,{xu:16,lin:17,chen:24}[route]);
+      if(route==='chen'){
+        assert.equal(!v.chenFirst,quick);
+        assert(v.chenShot && v.chenPrint && v.chenWinter);
+      }else{
+        assert.equal(!v[route+'Memory'],quick);
       assert(v[route==='xu'?'xuLeaf':'linMail']&&v[route==='xu'?'xuWinter':'linProof']);
+      }
       const id=(quick?'october':'full')+' '+route+' '+ending;
       totals.set(id,(totals.get(id)||0)+1);
       return;
@@ -69,7 +74,7 @@ function play(file,pc,v,quick,steps=0){
   assert.fail('No ending in '+file);
 }
 play('start.txt',0,{},false);
-for(const id of ['xu','lin'])play('october-'+id+'.txt',0,{photoSpot:0},true);
+for(const id of ['xu','lin','chen'])play('october-'+id+'.txt',0,{photoSpot:0},true);
 assert.equal(visited.size,scenes.size);
-assert.equal(totals.size,8);
+assert.equal(totals.size,12);
 console.log(Object.fromEntries(totals));
