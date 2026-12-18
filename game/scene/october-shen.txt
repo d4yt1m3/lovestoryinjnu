@@ -1,0 +1,55 @@
+setVar:campusScene=27;
+bgm:october.mp3 -volume=46;
+changeBg:classroom-afternoon.webp -next;
+:第二章　不许说显然  ·  沈予安
+:十月，周四。教室后面挤得连过道都摆了凳子。第一排，只有我一个人。
+:还没上课。讲台上站着沈予安，手里捏着一截粉笔，朝我做了个口型。
+changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-smile.webp -eyesClose=shen-yuan-smile-blink.webp -next;
+沈予安:坐、中、间。
+我:正中间那个位置被人占了。
+:一本蓝色笔记本，一支笔，一张对折的纸条。上面写着「请留给一位特别爱点头的同学」。
+沈予安:现在知道是谁了吧？
+:我坐下来。她在黑板上写了五个数字，回头看我。又写了半行，回头看我。第三次，我赶紧把水杯放下。
+我:点着呢。喝水的时候也算。
+changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-shy.webp -eyesClose=shen-yuan-shy-blink.webp -next;
+沈予安:刚才那两次，是看老师来了没有。
+changeFigure:none -next;
+:上课铃响，老师问谁愿意讲昨天的思考题。我听见身后有人把笔盖按得咔咔响。
+:一只手从我身后举起来，越过肩膀，停在头顶。
+:她走上讲台。前面三步写得很快，写到第四步，忽然卡住了。
+沈予安:这里……这里显然……
+:后排有同学小声说，看不懂。她回头看了看我。
+choose:举手问她第三步怎么来的:ask|翻开纸条，画个点头的小人:draw;
+label:ask;
+setVar:shenTalk=1;
+setVar:shenBond=shenBond + 2;
+我:同学，能不能拿小一点的数试一遍？比如从一加到十。
+:她愣了一下，擦掉半块黑板，在上面写了两排方向相反的数字。
+沈予安:第一列，一加十。第二列，二加九。像不像一本小册子的页码？
+:我还没来得及点头，后排那个声音已经先我一步，「哦！所以最后还要除以二！」
+jumpLabel:after;
+label:draw;
+setVar:shenTalk=2;
+setVar:shenBond=shenBond + 1;
+:我把纸条竖起来。一只小乌龟趴在纸边，脖子长得离谱，脑袋往下点。
+:予安没憋住，笑了一下。她转过身，干脆把刚写的「显然」擦掉。
+沈予安:我第一次也没看懂。这样，我们把这一行倒过来，再写一遍。
+:她讲了整整五分钟。小乌龟跟着点了整整五分钟。
+label:after;
+changeBg:osmanthus-path.webp -next;
+changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-smile.webp -eyesClose=shen-yuan-smile-blink.webp -next;
+:下课以后，我在桂花树下找到她。她一只手拿着手机，一只手还在空中比画。
+沈予安:爸，我今天上去讲题了。嗯，没说错。有人听懂了。
+:她把电话递过来。
+我:……叔叔好？
+沈予安:我爸问我，怎么知道别人听懂了。你自己跟他说。
+我:叔叔，我坐第一排。我给您保证。
+:电话那头笑了半天，说那就好，那就好。末了又问了一句。
+予安爸爸:今天也是陪你吃蛋挞的那个啊？
+changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-shy.webp -eyesClose=shen-yuan-shy-blink.webp -next;
+:她一把捂住听筒。手机屏幕上，免提两个字亮得很。
+沈予安:……我回去就教他怎么发文字。
+changeFigure:none -next;
+:第二章完  ·  第一排正中间
+setVar:autumnDate=4;
+changeScene:invite-third.txt;

@@ -1,0 +1,40 @@
+setVar:campusScene=42;
+bgm:october.mp3 -volume=46;
+changeBg:ginkgo.webp -next;
+:第三章　坏天气营业中  ·  陆星遥
+changeFigure:lu-xingyao-smile.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-smile.webp -eyesClose=lu-xingyao-smile-blink.webp -next;
+:十一月，天见天文协会的体验摊位上，一张纸贴住了望远镜的镜头盖。
+:「本日特色　观云。」
+陆星遥:我说了会下雨。他们说我上个月也这么说，上个月没下。
+:有个小朋友举着盖章册，问能不能看看月亮。她蹲下来，和他一起仰头盯着厚厚的云。
+陆星遥:给我三分钟。你先去排个队。
+我:后面一个人都没有。
+陆星遥:所以你快帮我想办法呀。
+choose:拿手机灯照一颗乒乓球:one|把星图底下的灯打开:two;
+label:one;
+setVar:luFair=1;
+setVar:luBond=luBond + 1;
+我:来，太阳借你。
+:我把乒乓球举到小朋友面前。她拿着手机慢慢绕到侧面，球亮了一半。
+小朋友:月亮上怎么还有个「三星」？
+陆星遥:这是我们今天发现的第一处遗迹。
+jumpLabel:both;
+label:two;
+setVar:luFair=2;
+setVar:luBond=luBond + 2;
+我:借我一件外套。让他钻进来看。
+:我俩一人拉住一个袖口，把那片扎满针眼的布撑成了小帐篷。
+:里面先是安静，接着传来一句特别响的「妈妈快来」。
+label:both;
+changeFigure:lu-xingyao-smile.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-smile.webp -eyesClose=lu-xingyao-smile-blink.webp -next;
+:三分钟过去，队伍真排起来了。直到收摊，星遥才有空喝一口冷掉的奶茶。
+我:你怎么走哪儿都背这么多东西？
+陆星遥:第一次带人看星星，天也这样。我站在那儿一直道歉，后来谁都不敢说想回家。
+:她拧了两次都没拧上杯盖。我接过来，才发现她把盖子拿反了。
+changeFigure:lu-xingyao-shy.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-shy.webp -eyesClose=lu-xingyao-shy-blink.webp -next;
+陆星遥:今天好多了。今天我一回头，你就在那儿。
+:临走，她在我的手背盖了一颗歪星星。底下两个小字，「晴天」。
+changeFigure:none -next;
+:第三章完  ·  坏天气营业中
+setVar:novemberDate=6;
+changeScene:invite-fourth.txt;

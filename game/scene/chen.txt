@@ -1,7 +1,7 @@
 setVar:campusScene=18;
 bgm:september.mp3 -volume=52;
 changeBg:clubs-afternoon.webp -next;
-:摄影社收摊了。遮阳棚下只剩下一个纸箱，两只从纸箱后面伸出来的手，和一声闷响。
+:摄影爱好者协会收摊了。遮阳棚下只剩下一个纸箱，两只从纸箱后面伸出来的手，和一声闷响。
 changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
 陈映禾:完了。
 我:镜头磕了？
@@ -11,7 +11,7 @@ changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on 
 我:……我重新说。
 陈映禾:晚了。人工智能专业在人类情感这一项，扣两分。
 我:你怎么知道我是哪个学院的？
-陈映禾:你胸牌写着呢。还有，刚刚那句话，摄影社的标准答案也是这个。
+陈映禾:你胸牌写着呢。还有，刚刚那句话，摄影爱好者协会的标准答案也是这个。
 changeFigure:chen-yinghe-smile-blink.webp -duration=165 -next;
 :她终于没忍住，先笑了。
 changeFigure:chen-yinghe-smile.webp -duration=165 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
@@ -39,7 +39,7 @@ changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on 
 陈映禾:好。备注写「陈映禾同学明天下午有空吗」。
 :我刚点开手机，抬起头。她的耳朵已经红了，脸倒是还绷得住。
 changeFigure:chen-yinghe-shy.webp -duration=165 -animationFlag=on -eyesOpen=chen-yinghe-shy.webp -eyesClose=chen-yinghe-shy-blink.webp -next;
-陈映禾:明天周三，社里拍招新照。缺个人帮我把外套还有书包看一下。
+陈映禾:明天周三，协会里拍招新照。缺个人帮我把外套还有书包看一下。
 我:能给我个更有技术含量的职位吗？
 陈映禾:行。你站在地上，帮我判断地平线平不平。
 我:几点上班？
@@ -50,5 +50,6 @@ changeFigure:chen-yinghe-shy.webp -duration=165 -animationFlag=on -eyesOpen=chen
 changeFigure:none -next;
 :回去以后我才发现，她在照片背面写的是「明天可以一起吃晚饭吗」。
 :底下画了两个小方框。一个写「可以」，另一个写「可以，想吃面」。
-:序章完  ·  两块五的合照
-changeScene:first-chen.txt;
+setVar:firstVisit=3;
+setVar:chenBond=chenBond + 1;
+changeScene:invitations.txt;

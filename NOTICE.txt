@@ -2,7 +2,7 @@
 https://github.com/d4yt1m3/lovestoryinjnu
 
 本版本的自有代码、剧本和素材（包括立绘、背景和配乐）在权利人有权许可的范围内统一按 MIT 许可提供，详见 LICENSE。
-许知夏、林晚晴的立绘由 OpenAI ImageGen 生成。陈映禾的立绘、校园场景和三位女主的结局插画使用 GPT Image 2 制作。人物和情节均属虚构，本项目与江南大学官方无关。
+许知夏、林晚晴的立绘由 OpenAI ImageGen 生成。陈映禾、沈予安、唐梨、陆星遥、秦涵的立绘、校园场景、封面合影和七位女主的结局插画使用 GPT Image 2 制作。人物和情节均属虚构，本项目与江南大学官方无关。
 
 第三方组件
 WebGAL 4.7.0 使用 MPL-2.0，见 licenses/WebGAL-MPL-2.0.txt。

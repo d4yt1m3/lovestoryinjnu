@@ -1,0 +1,23 @@
+setVar:campusScene=39;
+changeBg:lakeside-sunset.webp -next;
+changeFigure:lu-xingyao-smile.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-smile.webp -eyesClose=lu-xingyao-smile-blink.webp -next;
+:星遥站在长椅上，让我把箭头举高一点。又高一点。
+我:再高我得去借双高跷。
+陆星遥:够了！现在转半圈，让我看看背面。
+:她拿粉笔在背面画了个小小的十字。
+陆星遥:这是我们现在站的地方。这棵树，这座桥，还有你看，那幢楼顶上有个缺口。
+我:你这是在找北？
+陆星遥:在画地平线。星图上没有楼，可星星偏偏要从楼背后出来。
+:她跳下来，把下巴搁在箭头的另一端。手里一轻，我俩差点一起打个趔趄。
+changeFigure:lu-xingyao-shy.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-shy.webp -eyesClose=lu-xingyao-shy-blink.webp -next;
+陆星遥:……刚才那下删掉。我们重新认识一下。
+我:好。同学，你怎么知道我会来这儿？
+陆星遥:不知道啊。为了借到你的路牌，我把三个迎新点都走了一遍。
+我:这么想要？
+陆星遥:嗯。前两块牌子都没人举，看着没这块有意思。
+:我愣了两秒。她转过身，把粉笔塞进我手心。
+陆星遥:周四傍晚带上它。画地平线还缺一个人。
+changeFigure:none -next;
+setVar:firstVisit=6;
+setVar:luBond=luBond + 1;
+changeScene:invitations.txt;

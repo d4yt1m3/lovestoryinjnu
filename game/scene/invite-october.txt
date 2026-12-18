@@ -1,0 +1,75 @@
+changeFigure:none -next;
+setVar:campusScene=1;
+setVar:sharedMonth=1;
+changeBg:osmanthus-path.webp -next;
+:十月，第一阵桂花香飘进宿舍。课表空出来的那一格，终于能拿来做点自己喜欢的事。
+jumpLabel:xuCall -when=xuBond>3;
+jumpLabel:xuDone;
+label:xuCall;
+许知夏:学长，折页上留了个空，刚好放得下一张你拍的照片。
+label:xuDone;
+jumpLabel:linCall -when=linBond>3;
+jumpLabel:linDone;
+label:linCall;
+林晚晴:刚才在书里发现一根猫毛。还书的时候，能不能连猫一起带来？
+label:linDone;
+jumpLabel:chenCall -when=chenBond>3;
+jumpLabel:chenDone;
+label:chenCall;
+陈映禾:我给你留了块满电的电池。今天允许你浪费三百次快门。
+label:chenDone;
+jumpLabel:shenCall -when=shenBond>3;
+jumpLabel:shenDone;
+label:shenCall;
+沈予安:学长，我今天要举手了。第一排靠门，给你留了个位置。
+label:shenDone;
+jumpLabel:tangCall -when=tangBond>3;
+jumpLabel:tangDone;
+label:tangCall;
+唐梨:耳机分你一边，今天有新番。
+label:tangDone;
+jumpLabel:luCall -when=luBond>3;
+jumpLabel:luDone;
+label:luCall;
+陆星遥:太阳下山前来，晚霞也归你。
+label:luDone;
+jumpLabel:qinCall -when=qinBond>3;
+jumpLabel:qinDone;
+label:qinCall;
+秦涵:风刚刚好，能借你一双手吗？
+label:qinDone;
+:我打开通讯录。这个月，想约谁一起出去？
+choose:给知夏的折页拍封面:xu|带上借的书去找晚晴:lin|去小蠡湖找映禾学摄影:chen|去听予安讲一道题:shen|帮唐梨录片头:tang|和星遥等第一颗星:lu|陪秦涵去试衣摆:qin;
+label:xu;
+setVar:xuBond=xuBond + 1;
+changeScene:walk-xu.txt;
+label:lin;
+setVar:linBond=linBond + 1;
+changeScene:walk-lin.txt;
+label:chen;
+setVar:chenBond=chenBond + 1;
+changeScene:october-chen.txt;
+label:shen;
+jumpLabel:introduced -when=shenBond>0;
+setVar:shenBond=1;
+label:introduced;
+setVar:shenBond=shenBond + 1;
+changeScene:october-shen.txt;
+label:tang;
+jumpLabel:tangKnown -when=tangBond>0;
+setVar:tangBond=1;
+label:tangKnown;
+setVar:tangBond=tangBond + 1;
+changeScene:october-tang.txt;
+label:lu;
+jumpLabel:luKnown -when=luBond>0;
+setVar:luBond=1;
+label:luKnown;
+setVar:luBond=luBond + 1;
+changeScene:october-lu.txt;
+label:qin;
+jumpLabel:qinKnown -when=qinBond>0;
+setVar:qinBond=1;
+label:qinKnown;
+setVar:qinBond=qinBond + 1;
+changeScene:october-qin.txt;

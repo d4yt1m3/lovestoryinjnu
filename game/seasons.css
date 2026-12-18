@@ -19,8 +19,8 @@
 .inscription p{text-align:right;margin:0}
 .afterword .reverse{background:#f7efdf;border:3px solid #bba380}
 .afterword strong{font:700 106px "Songti SC",serif}
-.mailbox{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:66px}
-.afterword .envelope{height:330px;align-items:flex-end}
-.envelope span{padding:22px 29px;font-size:39px;background:#fffaf0eb;border-top-right-radius:30px}
+.mailbox{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin-top:66px}
+.afterword .envelope{height:215px;align-items:flex-end}
+.envelope span{padding:16px 6px;font-size:28px;width:100%;background:#fffaf0eb;border-top-right-radius:30px}
 .envelope:disabled{background:repeating-linear-gradient(135deg,#eee7dd 0 26px,#e6ddd2 26px 29px);cursor:default;color:#786756}
 @media(prefers-reduced-motion:reduce){.stationery{transition:none}}

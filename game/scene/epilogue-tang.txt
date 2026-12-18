@@ -1,0 +1,35 @@
+setVar:campusScene=38;
+jumpLabel:missed -when=tangEnding==3;
+bgm:september.mp3 -volume=48;
+changeBg:clubs-afternoon.webp -next;
+:尾声　又到招新日  ·  唐梨
+changeFigure:tang-li-smile.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-smile.webp -eyesClose=tang-li-smile-blink.webp -next;
+jumpLabel:dating -when=tangEnding==1;
+唐梨:好，录音开始。请两位新同学演一下发动机。
+:一长一短两声嗡鸣响起。唐梨和我躲在笔记本后面，拼命忍笑。
+我:这条能用吗？
+唐梨:能。右声道老师，你可以升职当飞船了。
+jumpLabel:card;
+label:dating;
+唐梨:同学，要来试音吗？不用会配音，先从一艘飞船开始。
+:新生问她，为什么片尾的左声道和右声道中间有颗心。
+唐梨:因为这两个人谈恋爱了。导演坚持要加的。
+我:导演今天说话不打字了？
+唐梨:这种事我要自己说。
+label:card;
+changeFigure:none -next;
+:唐梨线完  ·  左声道的告白
+jumpLabel:sendCard;
+label:missed;
+bgm:winter.mp3 -volume=38;
+changeBg:clubs-afternoon.webp -next;
+:又一个九月  ·  静音的右边
+:共振动漫社的新片里，阿黑终于开着纸飞机回了家。
+:字幕慢慢往上滚。配音、剪辑、音效，每一栏都是唐梨。末尾留了一行空白，停了两秒。
+:我摘下左耳塞，把右边的音量调到最大。
+:这一回，连那句「收到」都没有了。
+:唐梨线完  ·  错过
+label:sendCard;
+choose:收好唐梨的明信片:finish;
+label:finish;
+end;

@@ -1,4 +1,5 @@
 setVar:campusScene=16;
+jumpLabel:missed -when=xuEnding==3;
 bgm:september.mp3 -volume=48;
 changeBg:east-gate-morning.webp -next;
 :尾声　又到九月  ·  许知夏
@@ -58,6 +59,17 @@ changeFigure:none -next;
 :好在还有一整箱，一整个九月。
 :许知夏线完  ·  署名请写两个人
 label:postcard;
+jumpLabel:sendCard;
+label:missed;
+bgm:winter.mp3 -volume=38;
+changeBg:clubs-afternoon.webp -next;
+:又一个九月  ·  没有寄出的那一半
+:新生领到的地图里，画着一只独自举牌子的兔子。有人问我是不是认识画画的人。
+我:认识。她画兔子，耳朵总是一长一短。
+:我低下头。两只耳朵已经一样长了。
+:我翻开那本一直随身带着的手账。她给我留的那一半，还是空的。
+:许知夏线完  ·  错过
+label:sendCard;
 choose:收好知夏的明信片:finish;
 label:finish;
 end;

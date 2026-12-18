@@ -1,0 +1,34 @@
+setVar:campusScene=45;
+jumpLabel:missed -when=luEnding==3;
+bgm:september.mp3 -volume=48;
+changeBg:clubs-afternoon.webp -next;
+:尾声　又到招新日  ·  陆星遥
+changeFigure:lu-xingyao-smile.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-smile.webp -eyesClose=lu-xingyao-smile-blink.webp -next;
+jumpLabel:dating -when=luEnding==1;
+陆星遥:帮我扶住这张图。对，举高一点。
+:她把一支红笔递给新生。没一会儿，图上多了好几座楼、一辆单车和一只胖猫。
+我:今年又多了这么多地标。
+陆星遥:嗯。每个人都有自己认得出来的那一块天空。
+jumpLabel:card;
+label:dating;
+陆星遥:你们想知道为什么今天招新看不到星星吗？
+新生:因为还没天黑？
+陆星遥:答对啦。晚上再来。不过今天这位助教要提前下班。
+:她把小黑板翻了个面。背后用粉笔写着「七点，和男朋友吃饭，晴雨照常」。
+label:card;
+changeFigure:none -next;
+:陆星遥线完  ·  天亮之前
+jumpLabel:sendCard;
+label:missed;
+bgm:winter.mp3 -volume=38;
+changeBg:clubs-afternoon.webp -next;
+:又一个九月  ·  无限延期
+:天见天文协会的新星图上，画着那棵树、那座桥，还有两个并排的小人。
+:星遥在群里发了一条观测通知。我点进她的头像，我们最后的聊天停在三月。
+:那天以后，无锡放晴过好多次。
+:我一直等她问我去不去。她再也没有问。
+:陆星遥线完  ·  错过
+label:sendCard;
+choose:收好星遥的明信片:finish;
+label:finish;
+end;

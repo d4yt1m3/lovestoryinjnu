@@ -1,0 +1,65 @@
+setVar:campusScene=29;
+bgm:winter.mp3 -volume=45;
+changeBg:winter.webp -next;
+:第四章　空白的四十五分钟  ·  沈予安
+:一月，校车站。沈予安两手插在口袋里，围着一盏路灯转了三圈。
+changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-smile.webp -eyesClose=shen-yuan-smile-blink.webp -next;
+我:等车？
+沈予安:等八点。七点一刻到八点，我要休息四十五分钟。
+我:现在几点？
+沈予安:七点十七。
+:她叹了一口气。
+沈予安:比我想象中长多了。
+jumpLabel:court -when=shenCup>0;
+我:今天不想看书？
+沈予安:想。下午刚弄懂一道题，本来只打算看五分钟。再抬头，楼下的雪已经被人踩完了。
+jumpLabel:snow;
+label:court;
+我:上次去看我打球，你坐了两个小时。
+沈予安:那次有事做。我在数你发球过网的次数。
+我:多少？
+沈予安:学长，今天是你自己问的。
+label:snow;
+:一辆校车开走。灯光一晃，我看见长椅底下藏着一块没人碰过的雪。
+我:还有一点。要不要？
+changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-shy.webp -eyesClose=shen-yuan-shy-blink.webp -next;
+沈予安:等我一下。
+:她蹲下来，特别小心地托起那一小捧雪，放在长椅上。然后，两个人就对着它发呆。
+沈予安:我不会堆雪人。
+我:我也只会堆两个球。这个量，勉强够一个半。
+choose:捏一只缩着脖子的小乌龟:turtle|把雪分开，堆两个很矮的人:pair;
+label:turtle;
+setVar:shenSnow=1;
+setVar:shenBond=shenBond + 2;
+:我拿树枝在雪上划出六边形。她用两颗小石子给它安了眼睛。
+沈予安:像我爸画的那个。
+我:今天就算爬到这儿也很好。
+:她停了一下，手指头把刚画好的格子描了一遍。
+沈予安:你连这句都记得啊。
+jumpLabel:time;
+label:pair;
+setVar:shenSnow=2;
+setVar:shenBond=shenBond + 1;
+:左边那个刚堆完就塌了。予安把右边那个往左挪了一点，让它靠着。
+我:现在看起来像两个土豆。
+沈予安:嘘。它们以为自己很好看。
+:她把一根松针弯过来，给两个土豆都添上了笑脸。
+label:time;
+changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-smile.webp -eyesClose=shen-yuan-smile-blink.webp -next;
+:她掏手机拍了照。我看见屏幕上挂着好几条未读，最上面一条是「予安，有空帮我看看这道题吗」。
+:她习惯性地打了个「好」，又一个字一个字地删掉。
+沈予安:我有时候怕，万一哪天我也不会，他们就不找我了。
+我:那我以后怎么办？
+沈予安:嗯？
+我:我这学期的高数早就结课了。下学期还想来找你，用什么借口？
+:她捏着手机，手指慢慢从屏幕上挪开。
+changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-shy.webp -eyesClose=shen-yuan-shy-blink.webp -next;
+沈予安:下次，你能不能直接说想见我？我听得懂的。
+:八点的闹钟响了。她没看题，先把闹钟往后拨了五分钟。
+沈予安:你刚才那句话，能不能现在就练一遍？
+我:予安，我想见你。
+沈予安:嗯。我也是。
+changeFigure:none -next;
+:第四章完  ·  再五分钟
+setVar:winterDate=4;
+changeScene:invite-fifth.txt;

@@ -1,7 +1,7 @@
 setVar:campusScene=19;
 bgm:september.mp3 -volume=50;
 changeBg:avenue-afternoon.webp -next;
-:第一章　少了一个人  ·  陈映禾
+:梧桐道  ·  少了一个人
 :周三下午四点四十九。我把打好勾的照片递给陈映禾。
 changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
 陈映禾:你怎么两个都勾了？
@@ -16,7 +16,7 @@ changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on 
 我:啊？
 陈映禾:后面那棵树。刚才从你脑袋上长出来的。
 changeFigure:none -next;
-:等摄影社的新生陆续到齐，她已经帮我试了十七次光。
+:等摄影爱好者协会的新生陆续到齐，她已经帮我试了十七次光。
 :十几个刚认识的人挤在长椅前。她把眼镜往上一推，喊「刚才谁说咱们社管饭来着」。所有人都笑了。
 :快门响了三声。大家围过来看，一张张点过去，选定了最后那张。我帮忙把它印了出来。
 changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
@@ -54,7 +54,7 @@ setVar:chenBond=chenBond + 1;
 changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
 :她把照片翻过来。十五个名字写完，她在最后一行写了「陈映禾」，又画了个戴眼镜的小圆脸。
 陈映禾:你也签。
-我:我又没入社。
+我:我又没入会。
 陈映禾:今天的地平线相当平。你有重大贡献。
 :她的名字旁边，还给我留了很宽的一块空地。
 label:noodles;
@@ -68,5 +68,9 @@ changeBg:road-night.webp -next;
 陈映禾:我刚刚看了五分钟。
 我:那要不要删？
 陈映禾:我在想，下次得找把大点的勺子。
+jumpLabel:evening -when=firstVisit>0;
 :第一章完  ·  十六个人
 changeScene:october-chen.txt;
+label:evening;
+:六点半，映禾去冲洗店取相纸。我拿着她塞给我的薄荷糖，拐上了通往图书馆的小路。
+changeScene:bookmark.txt;

@@ -1,0 +1,36 @@
+setVar:campusScene=40;
+changeBg:lakeside-sunset.webp -next;
+:周四傍晚，陆星遥在小蠡湖边支起两根晾衣杆。一块深蓝色的布挂在中间，风一吹，鼓成半面船帆。
+changeFigure:lu-xingyao-smile.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-smile.webp -eyesClose=lu-xingyao-smile-blink.webp -next;
+陆星遥:别站那儿。你把我的北极星挡住了。
+:我往左迈了一步。她手里亮起一支小手电。布上一个针眼透出光来，刚好落在我鼻尖。
+陆星遥:这回好了。北极星长腿了。
+我:拿这个做封底？
+陆星遥:嗯。书合上，白天也能看星星。就是还差点什么。
+:她递给我一张透明片。上面画着桥，香樟树，教学楼，一直延伸到一段空白的湖岸。
+陆星遥:我在学校里记了一年星星升起来的位置。可放到书里，人家一看，这不就是一排楼吗？
+我:那就给它留个能认出来的地方。
+choose:补上湖边那张长椅:bench|在楼顶画一颗刚探头的星:rise;
+label:bench;
+setVar:luFirst=1;
+setVar:luBond=luBond + 2;
+:我在长椅上画了个举着圆盘的小人。她接过笔，在旁边添了一根长长的箭头。
+我:人呢？
+陆星遥:坐着呢，牌子太大挡住了。
+:她把透明片对着夕阳转了半圈，又很认真地给我补了两只脚。
+jumpLabel:lake;
+label:rise;
+setVar:luFirst=2;
+setVar:luBond=luBond + 1;
+:我把星星画得比楼还大。她用笔尖戳了戳那个歪歪扭扭的五角星。
+陆星遥:这么大一颗，楼里得有人加班写报告了。
+我:第一发现人填你？
+陆星遥:联合发现。名字按身高排，我穿厚底鞋。
+label:lake;
+changeFigure:lu-xingyao-shy.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-shy.webp -eyesClose=lu-xingyao-shy-blink.webp -next;
+:她把透明片按在布上，忽然轻轻说了一句「原来是这样」。
+我:哪样？
+陆星遥:以前我都是把照片发给别人，画一个红圈让他们找。第一次有人跟我站在同一个地方看。
+changeFigure:none -next;
+:风把布掀了起来。秦涵从背后钻出来，头顶还沾着一根蓝线。
+changeScene:first-qin.txt;

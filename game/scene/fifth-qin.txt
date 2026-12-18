@@ -1,0 +1,71 @@
+setVar:campusScene=51;
+bgm:spring.mp3 -volume=47;
+changeBg:spring.webp -next;
+:第五章　燕子回来的时候  ·  秦涵
+changeFigure:qin-han-smile.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-smile.webp -eyesClose=qin-han-smile-blink.webp -next;
+:三月，曲水桥边。秦涵把团扇挡在脸前，只露出一双眼睛。
+秦涵:请问这位同学，有没有看见一只离家出走的燕子？
+:我转过身给她看书包。她伸出手，把那只小燕子旁边翘起的线头掖了回去。
+我:学姐，今天又是来修书包的？
+秦涵:嗯。还有一个东西想请你看看。
+:她把扇子放低。雪白的战国袍，宽袖露出一抹红。朱红腰封一角，两只米白的小燕子一前一后。
+秦涵:这一只，认得吗？
+我:跟我包上的一模一样。还是左边翅膀短一点。
+changeFigure:qin-han-shy.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-shy.webp -eyesClose=qin-han-shy-blink.webp -next;
+秦涵:那可不是我手艺差。故意的。
+jumpLabel:blue -when=qinFirst==2;
+我:月亮放哪儿了？
+秦涵:那颗白瓷扣还在书上。今天大白天的，月亮请假。
+jumpLabel:bird;
+label:blue;
+:我摸了一下书包内侧。一粒藏起来的小布扣，跟那片夜空上的暗星一样。
+秦涵:还真让你找到了。
+label:bird;
+jumpLabel:near -when=qinBond>8;
+jumpLabel:ask;
+label:near;
+秦涵:我试着绣过一对翅膀一样长的。绣完怎么看都不像你那只，拆了。
+我:拆了几次？
+秦涵:针线包里那一团白线，都是。
+label:ask;
+秦涵:本来想等你自己发现。可是快一年了，你每次见我都只问，这次要缝什么。
+我:那今天换个问题。为什么绣一对？
+秦涵:因为我想跟你凑一对。
+changeFigure:none -next;
+choose:告诉她，我也喜欢她:love|认真说出我想做朋友:friend|把那句心意当成玩笑，岔开话题:hesitate;
+label:hesitate;
+:她还在等我回答。如果现在走开，这段话也许再没有机会说完。
+choose:留下来，认真告诉她我喜欢她:love|说清楚我想做朋友:friend|还是没有回答，错过这一次:miss;
+label:miss;
+setVar:qinEnding=3;
+我:你这手艺，拿去摆摊肯定好卖。
+秦涵:你知道我刚才说的，跟手艺没关系吧？
+:我点了点头。她把团扇换到另一只手上，给我让出下桥的路。
+秦涵:那我就不再问了。
+:这一次她走在前面，没有像往常那样，停下来等我跟上。
+changeFigure:none -next;
+changeBg:road-night.webp -next;
+:第五章完  ·  燕子单飞
+changeScene:epilogue-qin.txt;
+label:love;
+setVar:qinEnding=1;
+changeBg:qin-finale.webp -next;
+unlockCg:qin-finale.webp -name=燕子回来的时候;
+我:那就凑一对吧。秦涵，我喜欢你。
+:她垂下团扇，笑得眼睛都弯了。
+秦涵:我准备了好久，想等你说完，特别端庄地答应一声。
+我:现在也来得及。
+秦涵:来不及啦。我现在想跑过来抱你。
+:我往前一步，替她省下了助跑的距离。
+jumpLabel:finish;
+label:friend;
+setVar:qinEnding=2;
+changeFigure:qin-han-smile.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-smile.webp -eyesClose=qin-han-smile-blink.webp -next;
+我:我很珍惜你这个朋友。可是要说喜欢，我没法给你一样的回答。
+:她站了一会儿，轻轻点头。
+秦涵:谢谢你认真答我。今天就走到这里吧。
+:五月再见面时，她在修一只撕破的帆布袋。我放下两杯热茶。她把针线包往中间推了推。
+秦涵:会缝扣子的那位，今天来上班吗？
+changeFigure:none -next;
+label:finish;
+changeScene:epilogue-qin.txt;

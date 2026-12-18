@@ -1,0 +1,35 @@
+setVar:campusScene=47;
+changeFigure:qin-han-smile.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-smile.webp -eyesClose=qin-han-smile-blink.webp -next;
+秦涵:两位天文学家，能不能关一下星星？再亮下去，我这根线要穿进自己手指了。
+:她穿着一身红白战国袍，白衣的交领间露出一线朱红。她挽起宽袖，在布角上缝了一只小燕子。细看才发现，翅膀是从一块旧衣料上剪下来的。
+我:这么好的料子，舍得剪？
+秦涵:是以前做衣服剩下的。那是我第一件自己做的汉服。左袖比右袖长一掌。第一次穿出门，扫走了隔壁桌三根薯条。
+我:那得赔吧。
+秦涵:赔了一整份。现在隔壁桌是我室友。
+:她解开随身的针线包，倒出两颗小扣子。一颗是白瓷的，另一颗是深蓝色的布扣。
+秦涵:挑个尾巴。你挑，我缝。
+choose:用白瓷扣做一轮月亮:moon|用蓝布扣藏一颗暗星:blue;
+label:moon;
+setVar:qinFirst=1;
+setVar:qinBond=qinBond + 1;
+我:月亮放这儿，燕子刚好能从旁边飞过去。
+秦涵:你这人挺会挑。白瓷扣就剩这一粒了。
+我:那换一颗？
+秦涵:不用。喜欢的东西放在盒子里，就只有翻箱倒柜的时候才看得见。
+jumpLabel:wind;
+label:blue;
+setVar:qinFirst=2;
+setVar:qinBond=qinBond + 2;
+我:拿这颗吧。平时看不见，摸一下才知道这里还有颗星。
+:她叫我伸手，扣子在我掌心轻轻滚了一下。
+秦涵:我妈以前就爱在我袖子里缝东西。考前摸一下，是一朵小红花。
+我:那今天这颗算什么？
+秦涵:算你观察得仔细。也奖一朵。
+label:wind;
+changeFigure:qin-han-shy.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-shy.webp -eyesClose=qin-han-shy-blink.webp -next;
+:一阵风掀起布角。我伸手压住，才发现她正低头给我的帆布包缝一只歪歪扭扭的小燕子。
+秦涵:别动。还有两针。
+我:怎么没给它缝眼睛？
+秦涵:等下次见面再点。现在点了，它就飞走了。
+changeFigure:none -next;
+changeScene:binding.txt;

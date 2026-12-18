@@ -1,0 +1,41 @@
+setVar:campusScene=50;
+bgm:winter.mp3 -volume=46;
+changeBg:winter.webp -next;
+:第四章　藏在袖子里的风  ·  秦涵
+changeFigure:qin-han-smile.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-smile.webp -eyesClose=qin-han-smile-blink.webp -next;
+:天冷以后，秦涵的针线包里多了一只暖手宝。她把它塞进我手里，自己捧着我买来的热茶。
+秦涵:今天能不能再麻烦你当一回衣架？
+我:我什么时候转的岗？
+:她把一件没缝完的外衣披在我肩上。右边袖子空荡荡的，左边缀满了纸条。
+秦涵:给我妈做的。她总说我穿这个好看，轮到她自己就说，年纪大了，穿出去怕别人笑。
+我:阿姨和我肩膀一样宽？
+秦涵:没有。你里面还穿了两件，误差很大。
+choose:让她拍一张我穿着的照片:one|请她把剩下的线教我缝完:two;
+label:one;
+setVar:qinWinter=1;
+setVar:qinBond=qinBond + 2;
+我:发给阿姨。先把最容易被笑话的那个名额占掉。
+:她刚拍完，手机就响了。
+秦涵妈妈:小涵，你那半截袖子怎么还没补上？人家站在外面不冷啊？
+changeFigure:qin-han-shy.webp -duration=220 -animationFlag=on -eyesOpen=qin-han-shy.webp -eyesClose=qin-han-shy-blink.webp -next;
+秦涵:……妈，你先看衣服。
+jumpLabel:both;
+label:two;
+setVar:qinWinter=2;
+setVar:qinBond=qinBond + 1;
+我:袖子里面那段我试试。反正外面看不见。
+秦涵:看不见就可以随便缝啊？
+:她握着我的手腕，带着我把线从两层布里穿过去。
+秦涵:贴着皮肤的地方，才要慢一点。
+label:both;
+changeFigure:none -next;
+:临放假前，她发来一段视频。家里客厅，一个穿着新衣服的女人端着一盘饺子，从镜头前走过去，又倒着走了回来。
+秦涵妈妈:拍着呢？把我转圈那段也拍上。
+:视频最后两秒，镜头一抖。秦涵的声音从画外传过来。
+秦涵:好看吧？我就知道。
+:过了一会儿，她又发了一句。
+秦涵:「这句是在问你。刚才忘了关录音。」
+changeFigure:none -next;
+:第四章完  ·  藏在袖子里的风
+setVar:winterDate=7;
+changeScene:invite-fifth.txt;

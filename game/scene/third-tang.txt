@@ -1,0 +1,41 @@
+setVar:campusScene=35;
+bgm:october.mp3 -volume=46;
+changeBg:classroom-afternoon.webp -next;
+:第三章　最后一排有两个人  ·  唐梨
+changeFigure:tang-li-smile.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-smile.webp -eyesClose=tang-li-smile-blink.webp -next;
+:十一月的共振动漫社放映会。唐梨把最后一排两张椅子贴在一块，往自己头上扣了顶帽子。
+唐梨:等会儿要是没人笑，你就假装咳嗽。
+我:那要是有人笑呢？
+唐梨:帮我记一下。第几分第几秒，笑了几个人。
+:灯灭了。黑猫驾驶纸飞机从月面弹起来，撞在自己刚插好的旗杆上。
+:前排爆出一阵笑声。我低头想记，手里的笔却被她一点点抽走。
+唐梨:不用了。刚才那声我应该能记很久。
+:片尾，胖猫站在空荡荡的停机坪上。
+choose:等到最后一帧:one|把第一张手写影票递给她:two;
+label:one;
+setVar:tangFair=1;
+setVar:tangBond=tangBond + 1;
+我:先别开灯。
+:字幕结束后，画面角落探出两只耳朵。黑猫朝银幕外面招了招手。
+唐梨:你看到了啊。上回放给室友看，她们都去拿外卖了。
+jumpLabel:both;
+label:two;
+setVar:tangFair=2;
+setVar:tangBond=tangBond + 2;
+我:我想签个名。票背面还有一块空地。
+changeFigure:tang-li-shy.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-shy.webp -eyesClose=tang-li-shy-blink.webp -next;
+唐梨:这上头已经有我的名字了。
+我:印的是导演。想请坐我旁边这位签。
+:她一笔一画写下「唐梨，观众一号」，又把笔递还给我。
+label:both;
+changeFigure:tang-li-smile.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-smile.webp -eyesClose=tang-li-smile-blink.webp -next;
+:掌声响起来。她躲在帽檐底下，一下一下，很用力地给自己鼓掌。
+唐梨:我原来打算今天放完，就把画板挂二手卖掉。
+我:现在呢？
+唐梨:刚才有个小姑娘问我，阿黑下一趟飞哪儿。
+:她用笔在我的掌心画了个圆，点上两只猫耳。
+唐梨:右声道，咱们得想个新地名了。
+changeFigure:none -next;
+:第三章完  ·  最后一排有两个人
+setVar:novemberDate=5;
+changeScene:invite-fourth.txt;

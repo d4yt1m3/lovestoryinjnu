@@ -2,7 +2,7 @@ setVar:campusScene=21;
 bgm:october.mp3 -volume=46;
 changeBg:ginkgo.webp -next;
 :第三章　摄影师在场  ·  陈映禾
-:十一月，摄影社借到了教学楼里的一面墙。每个人分到六十厘米，连墙上的插座也算面积。
+:十一月，摄影爱好者协会借到了教学楼里的一面墙。每个人分到六十厘米，连墙上的插座也算面积。
 changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
 陈映禾:我分到的是消防栓旁边那块。不错，红色，喜庆。
 我:选好挂哪张了吗？
@@ -79,4 +79,8 @@ changeBg:ginkgo.webp -next;
 :她把梯子一放，指着眼镜框里两粒亮晶晶的光点。
 陈映禾:上次在她们宿舍楼下拍的。玻璃门，能照到我。
 :第三章完  ·  两寸的陈映禾
+jumpLabel:nextSeason -when=firstVisit>0;
 changeScene:fourth-chen.txt;
+label:nextSeason;
+setVar:novemberDate=3;
+changeScene:invite-fourth.txt;

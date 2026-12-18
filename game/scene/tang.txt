@@ -1,0 +1,30 @@
+setVar:campusScene=32;
+changeBg:classroom-afternoon.webp -next;
+changeFigure:tang-li-smile.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-smile.webp -eyesClose=tang-li-smile-blink.webp -next;
+:我关掉风扇。头顶那声嗡嗡响消失以后，教室里还剩一声更细的嗡嗡响。
+我:投影仪？
+:唐梨摇头。嗡嗡声也跟着拐了个弯。
+我:……学姐，你在试飞？
+唐梨:嗯。别笑，我这条快过了。
+:她把录音笔伸过来，冲我做了个往下压的手势。我屏住呼吸。
+:嗡——咯吱。啪。
+:最后一声是我没拿稳，手里的红箭头砸在讲台上。
+changeFigure:tang-li-shy.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-shy.webp -eyesClose=tang-li-shy-blink.webp -next;
+我:对不起，我赔你一条。
+唐梨:你再摔一次。
+我:啊？
+唐梨:刚才正好落地。再来个右声道。
+:我俩蹲在讲台旁边，左一下右一下，直到路过的保洁阿姨敲了敲门。
+阿姨:小伙子，要修桌子我这儿有锤子。
+changeFigure:tang-li-smile.webp -duration=220 -animationFlag=on -eyesOpen=tang-li-smile.webp -eyesClose=tang-li-smile-blink.webp -next;
+:唐梨笑得差点连耳机都掉了。她把分镜本摊到我膝盖上，一只黑猫正驾驶纸飞机，歪歪扭扭地冲向月亮。
+唐梨:《夜航员阿黑》，第一话。你刚才摔出了本片第一笔特效预算。
+我:片尾能有我的名字吗？
+唐梨:能。想叫什么？
+我:就叫……右声道吧。
+:她在那只黑猫旁边写了三个字。又在自己名字底下添了个「左」。
+唐梨:明天下午三点，带耳朵来验收。缺一只都不行。
+changeFigure:none -next;
+setVar:firstVisit=5;
+setVar:tangBond=tangBond + 1;
+changeScene:invitations.txt;

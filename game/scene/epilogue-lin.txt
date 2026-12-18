@@ -1,14 +1,15 @@
 setVar:campusScene=17;
+jumpLabel:missed -when=linEnding==3;
 bgm:september.mp3 -volume=45;
 changeBg:clubs-afternoon.webp -next;
 :尾声　今天也收信  ·  林晚晴
-:又一年九月。我升上大三，晚晴成了每次路过招新摊位，都会被新生追问「学姐，你们社长呢」的大四学生。
+:又一年九月。我升上大三，晚晴成了每次路过招新摊位，都会被新生追问「学姐，在哪儿领卡片呀」的大四学生。
 :她指了指我身后一个忙着分卡片的男生。自己倒好，抱着两只眼熟的纸箱，径直走到我的志愿者岗亭里来。
 changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
 林晚晴:这位同学，借一下你的手。
 我:透明胶带在桌上。剪刀在抽屉里，一共三把。
 jumpLabel:lovers -when=linEnding==1;
-:她把一沓新印的社刊交给我。封面上画着一只骑车的兔子，车筐里坐着一只橘猫。
+:她把一沓新印的会刊交给我。封面上画着一只骑车的兔子，车筐里坐着一只橘猫。
 林晚晴:翻到第三页，帮我看看有没有印歪。
 :「本期特约作者」下面，赫然印着我的名字。
 我:等等。我就给你发了篇实验课周记。
@@ -50,12 +51,22 @@ changeBg:avenue-afternoon.webp -next;
 我:出第三卷了？上回去书店，店员还说作者休刊呢。
 changeFigure:lin-wanqing-shy.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-shy.webp -eyesClose=lin-wanqing-shy-blink.webp -next;
 林晚晴:我自己写的。只有一本。还有好几页没填。
+jumpLabel:rememberlinSound -when=linSound>0;
+:第一页是一张图书馆的借阅单，日期停在去年九月。背面贴着一片银杏叶。
+jumpLabel:resumelinSound;
+label:rememberlinSound;
 :第一页夹着我们在湖边的两张半截明信片。再往后是两张电影票、一支用到只剩笔头的铅笔，还有一小块糖纸。
+label:resumelinSound;
+jumpLabel:rememberlinMail -when=linMail>0;
+:再往后翻，是我给她写的第一张读者回信。
+jumpLabel:resumelinMail;
+label:rememberlinMail;
 jumpLabel:past -when=linMail==1;
 :那张寄给明天的卡片也在。最下面多了行小字，「作者没有逃跑。读者也没有。」
 jumpLabel:today;
 label:past;
 :窗框底下的两个小人，这回牵上了手。
+label:resumelinMail;
 label:today;
 :我翻到最后一页。收件人一栏空着，日期已经填好，正是今天。
 林晚晴:今年多了一只信箱。你想跟今天的我说什么？
@@ -71,6 +82,17 @@ changeFigure:none -next;
 :「同意。」
 :林晚晴线完  ·  今天也喜欢你
 label:card;
+jumpLabel:sendCard;
+label:missed;
+bgm:winter.mp3 -volume=38;
+changeBg:clubs-afternoon.webp -next;
+:又一个九月  ·  过期的借阅卡
+:书友协会的信箱还在。今年多了一张告示，「毕业年级的信件请自行带走」。
+:晚晴学姐托同学还给我一本小说。借阅卡上，她工工整整写了两个字，「已还」。
+:我在摊位旁边站着，把那六个字写完了。
+:信箱只有昨天和明天。我第一次发现，原来还差一个当时。
+:林晚晴线完  ·  错过
+label:sendCard;
 choose:收好晚晴的明信片:finish;
 label:finish;
 end;

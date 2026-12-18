@@ -2,7 +2,7 @@ setVar:campusScene=11;
 bgm:october.mp3 -volume=45;
 changeBg:ginkgo.webp -next;
 :第三章　寄往昨天的信  ·  林晚晴
-:十一月，我在图书馆前的银杏树下被文学社扣下了。
+:十一月，我在图书馆前的银杏树下被书友协会扣下了。
 changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
 林晚晴:这位同学，借一下你的手。
 :我伸出右手。她往我手心里放了一截透明胶带。
@@ -56,7 +56,9 @@ changeFigure:lin-wanqing-smile.webp -duration=165 -animationFlag=on -eyesOpen=li
 林晚晴:嗯。你帮我看看，能不能跟寄信的人商量一下，再宽限几天。
 :「林晚晴，等到明年银杏黄的时候，你的小说总该写完了吧。」
 :落款旁边画着一扇窗。窗框上趴着一个小人，一头长发垂到楼下。
+jumpLabel:unseen -when=autumnDate==1;
 jumpLabel:window -when=photoSpot==4;
+label:unseen;
 林晚晴:去年秋天，我总坐在图书馆左起第三扇窗边。写一会儿，发一会儿呆。
 jumpLabel:finish;
 label:window;
@@ -114,4 +116,8 @@ changeFigure:none -next;
 林晚晴:……怎么啦？
 我:我饿了。还有，明天记得带上那几张空白纸。
 :第三章完  ·  头一位读者
+jumpLabel:nextSeason -when=firstVisit>0;
 changeScene:fourth-lin.txt;
+label:nextSeason;
+setVar:novemberDate=2;
+changeScene:invite-fourth.txt;

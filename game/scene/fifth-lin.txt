@@ -2,7 +2,7 @@ setVar:campusScene=15;
 bgm:spring.mp3 -volume=45;
 changeBg:spring.webp -next;
 :第五章　读者来信  ·  林晚晴
-:三月，文学社在湖边的长椅旁摆了十二把折叠椅，办了一场只要带一本书就能参加的朗读会。
+:三月，书友协会在湖边的长椅旁摆了十二把折叠椅，办了一场只要带一本书就能参加的朗读会。
 :春季刊刚从印厂送来，最上面一本被人抢了先。她拿到手，哗啦一下翻到目录。
 changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
 林晚晴:二十七页。排在《蠡湖捞眼镜记》后面。
@@ -76,7 +76,20 @@ changeFigure:lin-wanqing-shy.webp -duration=165 -animationFlag=on -eyesOpen=lin-
 林晚晴:……看见了，先答应一声。
 :她把书竖起来，挡在我们中间。
 林晚晴:我不偷看。你慢慢写。
-choose:写下「晚晴，我喜欢你」:love|写下「想一直做你的朋友」:friend;
+choose:写下「晚晴，我喜欢你」:love|写下「想一直做你的朋友」:friend|把空白回信夹回书里，先走一步:hesitate;
+label:hesitate;
+:她还在等我回答。如果现在走开，这段话也许再没有机会说完。
+choose:留下来，认真告诉她我喜欢她:love|说清楚我想做朋友:friend|还是没有回答，错过这一次:miss;
+label:miss;
+setVar:linEnding=3;
+我:我带回去写。写好了给你。
+林晚晴:那你说个日期吧。我好记下来。
+:我说，等不忙了。她握着铅笔等了几秒，没落笔。
+:后来那张卡换过三个书包。每次翻到，我都觉得应该写得再好一点。
+changeFigure:none -next;
+changeBg:road-night.webp -next;
+:第五章完  ·  过期的借阅卡
+changeScene:epilogue-lin.txt;
 label:love;
 setVar:linEnding=1;
 :我写完那六个字，把卡片从书的上方递过去。
@@ -110,7 +123,7 @@ label:extra;
 label:date;
 我:明天四点二十，去约会吗？
 林晚晴:今天还来得及。你看，太阳都没下山。
-:那天我们的第一次约会，从一起去还文学社借的十二把折叠椅开始。
+:那天我们的第一次约会，从一起去还书友协会借的十二把折叠椅开始。
 jumpLabel:endChapter;
 label:friend;
 setVar:linEnding=2;

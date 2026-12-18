@@ -1,0 +1,62 @@
+setVar:campusScene=44;
+bgm:spring.mp3 -volume=47;
+changeBg:road-night.webp -next;
+:第五章　天亮之前  ·  陆星遥
+changeFigure:lu-xingyao-smile.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-smile.webp -eyesClose=lu-xingyao-smile-blink.webp -next;
+:三月，凌晨四点五十。陆星遥第一次约我看星星落下去。
+:她手上捏着两张长途车票那么大的纸。我接过一张，正面印着一排排小方格，背面全是日期。
+陆星遥:这学年所有约你出来的日子。空着的是我想问你，又没问的。
+我:这儿怎么连着空了一礼拜？
+陆星遥:那周你在赶作业。我发个表情，你过两天才回一个句号。
+我:……程序跑通了。我本来想发一排感叹号。
+jumpLabel:seated -when=luFirst==1;
+:最底下有颗比楼还大的五角星。她给它起了名字，叫「联合发现」。
+jumpLabel:map;
+label:seated;
+:方格底下画了张长椅。那个被箭头挡住的小人，这回总算露出了脸。
+label:map;
+changeFigure:lu-xingyao-shy.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-shy.webp -eyesClose=lu-xingyao-shy-blink.webp -next;
+陆星遥:我这人有个毛病。每次想见你，就查天气。查完天气，怕天阴，又不敢叫你。
+jumpLabel:near -when=luBond>8;
+jumpLabel:ask;
+label:near;
+陆星遥:后来我翻了一遍记录。印象最深的几次，连一颗星都没看到。
+我:那你在看什么？
+:她把星图翻过来。光滑的背面映着两张靠得很近的脸。
+label:ask;
+陆星遥:所以这回不问天气了。我喜欢你。以后阴天，能不能也约你出来？
+changeFigure:none -next;
+choose:告诉她，我也喜欢她:love|认真说出我想做朋友:friend|低头查天气，把回答拖到下一个晴天:hesitate;
+label:hesitate;
+:她还在等我回答。如果现在走开，这段话也许再没有机会说完。
+choose:留下来，认真告诉她我喜欢她:love|说清楚我想做朋友:friend|还是没有回答，错过这一次:miss;
+label:miss;
+setVar:luEnding=3;
+我:等下个晴天，我们再说这个吧。
+陆星遥:你刚才有听见吗？我说，阴天也想见你。
+:我看着手机上连成一排的雨伞，不知道该怎么把话接下去。
+:她把票根从中间撕开。留给我那一半，正好没有日期。
+changeFigure:none -next;
+changeBg:road-night.webp -next;
+:第五章完  ·  无限延期
+changeScene:epilogue-lu.txt;
+label:love;
+setVar:luEnding=1;
+changeBg:lu-finale.webp -next;
+unlockCg:lu-finale.webp -name=天亮之前;
+我:可以。还有，我也喜欢你。以后查天气这件事，一人一天。
+:她指向湖面上方最后一颗亮星，手指头轻轻发抖。
+陆星遥:你看，再过几分钟，它就要看不见了。
+我:你什么时候注意到它的？
+陆星遥:刚才。你说「可以」以后。我才敢把眼睛从你脸上挪开。
+jumpLabel:finish;
+label:friend;
+setVar:luEnding=2;
+changeFigure:lu-xingyao-smile.webp -duration=220 -animationFlag=on -eyesOpen=lu-xingyao-smile.webp -eyesClose=lu-xingyao-smile-blink.webp -next;
+我:我想当你的朋友。那种你发来一句「快看」，就会跑去阳台找星星的朋友。
+:她把两张纸叠好，慢慢吐出一口气。
+陆星遥:那先别给我发消息。我想把这些空格自己填完。
+:五月，手机忽然振了一下。「快看西边」。我跑到阳台。晚霞把半个校园都染红了。
+changeFigure:none -next;
+label:finish;
+changeScene:epilogue-lu.txt;

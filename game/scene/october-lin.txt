@@ -30,7 +30,7 @@ label:margin;
 label:recorder;
 :她从包里拿出一只小录音机，熟练地按下了停止键。
 我:……你刚刚在录什么？
-林晚晴:文学社这个月征集声音明信片。题目是「十月的江南」，限时一分钟。
+林晚晴:书友协会这个月征集声音明信片。题目是「十月的江南」，限时一分钟。
 林晚晴:我原本想录七点整的图书馆门口。现在有个忘带东西的人，声音特别清楚。
 我:申请重录。
 林晚晴:批准。明天下午，来给我当收音师。
@@ -82,7 +82,7 @@ label:window;
 label:plan;
 changeFigure:none -next;
 changeBg:classroom-afternoon.webp -next;
-:周四，文学社借来的空教室。电脑上摊着十七条音轨，最长的四分半，最短的不到一秒。
+:周四，书友协会借来的空教室。电脑上摊着十七条音轨，最长的四分半，最短的不到一秒。
 :我剪掉了汽车喇叭、外卖电话和我自己的三个喷嚏。学姐把椅子拖近了一点。
 changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
 林晚晴:还缺一个开头。你想先听见什么？
@@ -147,7 +147,7 @@ setVar:linBond=linBond + 2;
 林晚晴:四点二十。
 :她把那一行划掉，在边上写了个小小的「约好了」。
 changeFigure:lin-wanqing-smile.webp -duration=165 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
-林晚晴:这句不用交给社里了。
+林晚晴:这句不用交给协会里了。
 label:post;
 :交稿前，我们把那八秒钟留了下来。学姐给作品取了个名字，叫《等一朵桂花》。
 changeFigure:none -next;
@@ -216,4 +216,8 @@ setVar:linPromise=1;
 林晚晴:不用。那两个字，你应该会背了吧。
 label:credits;
 :第二章完  ·  第六十秒
+jumpLabel:nextSeason -when=firstVisit>0;
 changeScene:third-lin.txt;
+label:nextSeason;
+setVar:autumnDate=2;
+changeScene:invite-third.txt;

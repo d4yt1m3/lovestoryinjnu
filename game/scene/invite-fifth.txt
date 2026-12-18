@@ -1,0 +1,137 @@
+changeFigure:none -next;
+setVar:campusScene=1;
+setVar:sharedMonth=4;
+changeBg:road-night.webp -next;
+:开学前一晚，我把那本手工书从头翻到尾。兔子耳朵里掉出一张纸，字是我自己写的。
+:「下一次见到她，别又只说一句好久不见。」
+jumpLabel:xuCall -when=xuBond>6;
+jumpLabel:xuDone;
+label:xuCall;
+许知夏:明天到站前给我打电话哦。我得算好时间，不能让你先看见我。
+label:xuDone;
+jumpLabel:linCall -when=linBond>6;
+jumpLabel:linDone;
+label:linCall;
+林晚晴:我在第一排留了两个座。一个给我妈，还有一个……你知道的。
+label:linDone;
+jumpLabel:chenCall -when=chenBond>6;
+jumpLabel:chenDone;
+label:chenCall;
+陈映禾:春天的第一张，我想跟你一起拍。明天相机归我，地点你挑。
+label:chenDone;
+jumpLabel:shenCall -when=shenBond>6;
+jumpLabel:shenDone;
+label:shenCall;
+沈予安:新课表印好了。这次有一格，我想等你来了再填。
+label:shenDone;
+jumpLabel:tangCall -when=tangBond>6;
+jumpLabel:tangDone;
+label:tangCall;
+唐梨:今天我不带台本，你也不许提前想好。
+label:tangDone;
+jumpLabel:luCall -when=luBond>6;
+jumpLabel:luDone;
+label:luCall;
+陆星遥:我找到一颗星，只想指给你看。
+label:luDone;
+jumpLabel:qinCall -when=qinBond>6;
+jumpLabel:qinDone;
+label:qinCall;
+秦涵:我想穿你第一次见我时的那件衣服，来见你。
+label:qinDone;
+:这一次，我想认真想一想，那个「她」是谁。
+:接下来进入结局篇。你可以表白、做朋友，也可能错过她。
+choose:回东门见许知夏:xu|去听林晚晴的朗读会:lin|和陈映禾拍双人照:chen|去教室见沈予安:shen|去湖边见唐梨:tang|赴陆星遥的春夜之约:lu|去桥上找秦涵:qin;
+label:xu;
+setVar:xuBond=xuBond + 1;
+jumpLabel:xuReady -when=winterDate==1;
+我:知夏，开学一起把周五的照片装订成手账吧？
+许知夏:先对一下暗号。你一月在群里一口气发了几个大拇指？
+我:六个。那天你躲在楼梯口哭，我在机房改程序改到两点，实在想不出怎么安慰你。
+许知夏:六个就很好。你看，我都画下来了。
+:她拍来一张画好的内页。旁边歪歪扭扭的纸食堂还空着一张桌子。
+我:那半页留给我。咱们各写各的半边。还有，明天十点到东门。
+许知夏:收到。现在去找一张够大的纸！
+label:xuReady;
+jumpLabel:xuClose -when=xuBond>8;
+许知夏:其实放假的时候，我练过好几次怎么跟你打招呼。
+我:练出来了吗？
+许知夏:没有。所以你见到我的时候，要先开口哦。
+jumpLabel:xuMeet;
+label:xuClose;
+:她发来一段两秒的语音。第一秒是吸气，第二秒是我的名字。
+许知夏:明天接站用的。这样叫，能听出来是我吧？
+我:第一秒就听出来了。
+label:xuMeet;
+setVar:springDate=1;
+changeScene:fifth-xu.txt;
+label:lin;
+setVar:linBond=linBond + 1;
+jumpLabel:linReady -when=winterDate==2;
+我:学姐，寒假发给我的那篇小说，我校完了。整篇只有一个地方想改。
+林晚晴:我就知道。最后那两碗馄饨？
+我:作者简介。把「业余写作」改成「我最喜欢的作家」。
+林晚晴:……这条批注，我可以截给我妈看吗？
+:她又发来一张车票。那个让小女孩在馄饨店等到打烊的妈妈，这次要来听女儿读小说。
+label:linReady;
+jumpLabel:linClose -when=linBond>8;
+林晚晴:好久没听你把一大段话念完了。明天，换你坐着听我念吧。
+我:那我坐近一点。
+jumpLabel:linMeet;
+label:linClose;
+林晚晴:明天万一我念不下去，你能不能帮我接半句？
+我:「每周五下午四点二十……」
+林晚晴:我都没发页码。
+我:你念第一句的时候，我就记住了。
+label:linMeet;
+setVar:springDate=2;
+changeScene:fifth-lin.txt;
+label:chen;
+setVar:chenBond=chenBond + 1;
+jumpLabel:chenReady -when=winterDate==3;
+我:这次换我来定拍照的地方吧。小蠡湖，桥边。
+陈映禾:等一下，我查查档期。
+:她发来的日历空空荡荡，只有开学那天画着两个小人。
+我:你怎么就知道我会约你？
+陈映禾:我不知道。每天都把它往后挪一格。今天终于不用挪了。
+label:chenReady;
+jumpLabel:chenClose -when=chenBond>8;
+陈映禾:到时候万一我笑得特别僵，你就提醒我一件事。
+我:地平线？
+陈映禾:……好了。现在就开始笑了。
+jumpLabel:chenMeet;
+label:chenClose;
+陈映禾:刚检查了一下存储卡，还剩两张。
+我:我带一张备用的。
+陈映禾:别。拍完咱俩就可以什么也不干，坐在湖边晒太阳了。
+label:chenMeet;
+setVar:springDate=3;
+changeScene:fifth-chen.txt;
+label:shen;
+jumpLabel:introduced -when=shenBond>0;
+setVar:shenBond=1;
+label:introduced;
+setVar:shenBond=shenBond + 1;
+setVar:springDate=4;
+changeScene:fifth-shen.txt;
+label:tang;
+jumpLabel:tangKnown -when=tangBond>0;
+setVar:tangBond=1;
+label:tangKnown;
+setVar:tangBond=tangBond + 1;
+setVar:springDate=5;
+changeScene:fifth-tang.txt;
+label:lu;
+jumpLabel:luKnown -when=luBond>0;
+setVar:luBond=1;
+label:luKnown;
+setVar:luBond=luBond + 1;
+setVar:springDate=6;
+changeScene:fifth-lu.txt;
+label:qin;
+jumpLabel:qinKnown -when=qinBond>0;
+setVar:qinBond=1;
+label:qinKnown;
+setVar:qinBond=qinBond + 1;
+setVar:springDate=7;
+changeScene:fifth-qin.txt;

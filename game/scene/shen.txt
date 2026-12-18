@@ -1,0 +1,29 @@
+setVar:campusScene=25;
+changeBg:classroom-afternoon.webp -next;
+changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-smile.webp -eyesClose=shen-yuan-smile-blink.webp -next;
+:沈予安倒着坐在椅子上，把一张纸举到窗前。阳光从纸背后透过来，两只兔子的鼻尖碰在一起。
+沈予安:看。合上以后，它俩都在第八页，第九页只剩一条尾巴。
+我:想把它们分开？
+沈予安:不太舍得。可是晚晴学姐在第九页写了「他们终于见面了」。
+:她递给我一支铅笔，又把自己的本子翻到背面。
+:一页密密麻麻的式子。底下有只很小的乌龟，旁边写着「今天就算爬到这儿也很好」。
+我:你给自己写的？
+沈予安:我爸。他来送我的时候，偷偷画的。我今天本来想把这页写完。
+我:那我负责折，你接着算？
+沈予安:不行，我现在满脑子都在想怎么让两只兔子见面。
+:我们在桌上铺了一排纸。我把其中一张转了半圈，纸上两只兔子终于分到了两边。
+沈予安:对了！学长，你再合一下。
+我:还有什么问题？
+changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-shy.webp -eyesClose=shen-yuan-shy-blink.webp -next;
+沈予安:……你把我的辫子订进去了。
+:我用尺子撬开那枚订书钉。她低着头，笑得桌子都在抖。
+我:这节手工课能及格吗？
+沈予安:有补考。明天十二点半，带上这张纸来找我。
+我:去二楼？
+沈予安:嗯。那一格我只涂了一半粉色。
+我:另一半呢？
+沈予安:等你说来，我再涂。
+changeFigure:none -next;
+setVar:firstVisit=4;
+setVar:shenBond=shenBond + 1;
+changeScene:invitations.txt;

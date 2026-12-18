@@ -32,6 +32,12 @@ changeFigure:xu-zhixia-smile.webp -enter=enter-from-right-v2 -animationFlag=on -
 :旁边那页是我的。我拍下了歪掉的食堂，还在窗前摆了一台纸糊的笔记本电脑。
 许知夏:这是给谁加的座？
 我:给那天改到两点的我。坐这桌，一抬头就能看见你。
+jumpLabel:rememberxuWinter -when=xuWinter>0;
+许知夏:这个位置永远给你留着。你下次改到两点，记得叫我起床。
+我:叫你干嘛？
+许知夏:给你发七个大拇指。
+jumpLabel:resumexuWinter;
+label:rememberxuWinter;
 jumpLabel:window -when=xuWinter==1;
 :她按了一下纸上的喇叭。恰好，我的手机里响起一阵呼呼的风。
 许知夏:一月十四号，风好大，红薯好甜，学长好……
@@ -42,6 +48,7 @@ label:window;
 :她在电脑背面添了一只长着兔耳朵的蜗牛。
 我:「明天见」？寒假过得怎么样？
 许知夏:过得很好。它从一月出发，今天总算爬到你旁边了。
+label:resumexuWinter;
 label:binding;
 :她拿出订书机。我帮她压住纸，咔哒两声，第一本就好了。
 :第二本落下去的时候，订书机只发出一声空响。
@@ -63,7 +70,20 @@ changeFigure:xu-zhixia-shy.webp -duration=165 -animationFlag=on -eyesOpen=xu-zhi
 :她把两本书并排放好，又把笔推到我面前。
 许知夏:我喜欢你。来，轮到你了。
 changeFigure:none -next;
-choose:告诉她，我也喜欢她:love|诚实地告诉她，我想做朋友:friend;
+choose:告诉她，我也喜欢她:love|诚实地告诉她，我想做朋友:friend|把纸条塞回去，假装没听清:hesitate;
+label:hesitate;
+:她还在等我回答。如果现在走开，这段话也许再没有机会说完。
+choose:留下来，认真告诉她我喜欢她:love|说清楚我想做朋友:friend|还是没有回答，错过这一次:miss;
+label:miss;
+setVar:xuEnding=3;
+我:要不先把书订完？打印店快关门了。
+:她举着笔，过了好一会儿，才把它扣上。
+许知夏:嗯。那你那一半，我就给你空着。
+:订书机咔哒响了两次。这一次她没把另一本递给我。
+changeFigure:none -next;
+changeBg:road-night.webp -next;
+:第五章完  ·  没有寄出的那一半
+changeScene:epilogue-xu.txt;
 label:love;
 setVar:xuEnding=1;
 我:我也喜欢你，许知夏。想跟你谈恋爱。
@@ -86,6 +106,11 @@ changeBg:east-gate-morning.webp -next;
 changeBg:xu-finale.webp -next;
 unlockCg:xu-finale.webp -name=热烈欢迎我喜欢的人;
 :她的手伸过来，握住了我的。校门口进进出出那么多人，这回她连头都没低。
+jumpLabel:rememberxuHand -when=xuHand>0;
+:她摇了摇我们牵在一起的手。
+许知夏:原来两个人一起走，真的不用看地图。
+jumpLabel:resumexuHand;
+label:rememberxuHand;
 jumpLabel:finger -when=xuHand==1;
 许知夏:我宣布，试用期结束。
 我:能问问试用结果吗？
@@ -94,6 +119,7 @@ jumpLabel:closer;
 label:finger;
 :她先勾住我的小指，接着一根一根，把剩下的手指也握好。
 许知夏:胶带呢？这次谁来借，我都不松手了。
+label:resumexuHand;
 label:closer;
 jumpLabel:bonus -when=xuBond>8;
 jumpLabel:inside;
@@ -115,6 +141,12 @@ label:inside;
 jumpLabel:next;
 label:friend;
 setVar:xuEnding=2;
+jumpLabel:friendHand -when=xuHand>0;
+我:知夏，我想和你做朋友。我最舍不得的是一起做这本书的日子。
+:她把那截纸仔细折好，放回笔袋里。
+许知夏:知道啦。让我慢慢习惯一下，好不好？
+jumpLabel:friendResume;
+label:friendHand;
 我:知夏，我想继续跟你做朋友。之前牵你手的时候，我也想过我们在一起会是什么样。
 我:可你刚才问我，我最想留住的，还是我俩趴在桌上把一本书做完的时候。
 :她把那截纸翻了个面，指尖压着纸角，一点点捋平。
@@ -123,6 +155,7 @@ changeFigure:xu-zhixia-shy.webp -enter=enter-from-right-v2 -animationFlag=on -ey
 我:对不起。那天牵手，我……
 许知夏:那天我很高兴。那一页我要留着，你不能赖账。
 :她把第二本书订好，递给了我。
+label:friendResume;
 许知夏:这几个周五我想自己过。等我想好下一本画什么，再来找你。
 我:好。我等你消息。
 changeFigure:none -next;

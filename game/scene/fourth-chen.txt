@@ -74,4 +74,8 @@ changeBg:road-night.webp -next;
 :聊天框顶上，「对方正在输入」一闪一闪。
 陈映禾:开学了再拍一张吧。就咱俩。
 :第四章完  ·  他今天说
+jumpLabel:nextSeason -when=firstVisit>0;
 changeScene:fifth-chen.txt;
+label:nextSeason;
+setVar:winterDate=3;
+changeScene:invite-fifth.txt;
