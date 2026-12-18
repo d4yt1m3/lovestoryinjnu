@@ -119,7 +119,7 @@ export function TitleScreen(props) {
         }, onMouseEnter: disabled ? undefined : props.playSe.enter, children: _jsx("span", { className: "Title_button_text", children: label }) }, key));
     return (_jsx("div", { ...rootProps, children: _jsx("div", { className: "Title_main", style: backgroundStyle, children: _jsxs("div", { className: "Title_buttonList", children: [renderButton('start', props.t('title.start.title'), props.onStart), props.enableContinue &&
                         renderButton('continue', props.t('title.continue.title'), props.onContinue, !props.canContinue), renderButton('options', props.t('title.options.title'), props.onOpenOptions), renderButton('load', props.t('title.load.title'), props.onOpenLoad), props.enableExtra &&
-                        renderButton('extra', props.t('title.extra.title'), props.onOpenExtra, !props.hasAppreciationItems), _jsx(window.Lihu.Shelf, {}, 'journal'), renderButton('exit', props.t('title.exit.title'), props.onExit)] }) }) }));
+                        renderButton('extra', props.t('title.extra.title'), props.onOpenExtra, !props.hasAppreciationItems), _jsx(window.Lihu.Shelf, {}, 'journal'), _jsx(window.Seasons.Letters, {}, 'letters'), renderButton('exit', props.t('title.exit.title'), props.onExit)] }) }) }));
 }
 export const TITLE_DEFAULT_VARIANT = {
     screen: 'title',

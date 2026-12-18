@@ -216,4 +216,4 @@ setVar:linPromise=1;
 林晚晴:不用。那两个字，你应该会背了吧。
 label:credits;
 :第二章完  ·  第六十秒
-end;
+changeScene:third-lin.txt;

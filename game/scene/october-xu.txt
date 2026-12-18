@@ -208,4 +208,4 @@ label:original;
 :到宿舍才发现，原稿背面还有一行字。
 :「下周五，不用带相机。你来就好。」
 :第二章完  ·  一张纸的距离
-end;
+changeScene:third-xu.txt;

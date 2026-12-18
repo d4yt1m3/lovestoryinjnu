@@ -1,0 +1,136 @@
+setVar:campusScene=15;
+bgm:spring.mp3 -volume=45;
+changeBg:spring.webp -next;
+:第五章　读者来信  ·  林晚晴
+:三月，文学社在湖边的长椅旁摆了十二把折叠椅，办了一场只要带一本书就能参加的朗读会。
+:春季刊刚从印厂送来，最上面一本被人抢了先。她拿到手，哗啦一下翻到目录。
+changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
+林晚晴:二十七页。排在《蠡湖捞眼镜记》后面。
+我:上次我看清样，你这篇还在第二十五页。
+林晚晴:他后来又捞上来一副，临时多写了两页。
+:她把样刊按在怀里，隔着一排椅背，踮起脚往小路尽头看。
+我:几点的车？
+林晚晴:她说已经进东门了。刚还拍了张照片给我。
+:照片拍的是一只猫。第二张还是那只猫，换了个方向，露出了肚皮。
+我:要不要去接一下阿姨？
+林晚晴:不去。说好今天她来找我的。
+:嘴上这样说，她已经把书塞给了我。
+changeFigure:none -next;
+:没过一会儿，我就看见她挽着一个短头发的阿姨回来。两个人一人拎了一袋东西，走路都微微往左偏。
+晚晴妈妈:你就是陪晚晴改稿子的同学？
+jumpLabel:played -when=linProof==1;
+我:是我。我负责写批注。学姐说，今天想请个人念老板娘的台词。
+晚晴妈妈:那我来。我连她家调羹放哪儿都知道。
+jumpLabel:seat;
+label:played;
+我:是我。我还演过老板娘。后来改了几次，已经不像盛大排的叔叔了。
+晚晴妈妈:那可惜了。我还特意跟我女儿说，那个版本得给我留着。
+label:seat;
+:她从袋子里拿出两个饭盒，指指那排长椅。
+晚晴妈妈:你们先忙。给我留个位子，坐哪儿都行。
+:晚晴把书包从正中间的座位上抱起来，放到自己腿上。
+:树影一点一点挪过去。有人念诗，有人站起来宣布捞上来的第二副眼镜至今没人认领。
+:轮到《靠窗的那一桌》时，晚晴从我手里接过书，第一句就念错了。
+changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
+林晚晴:「每周五下午四点二十，我……」
+:她往下看了一眼。那行字明明是「会有个穿校服的女孩」。
+:前排的阿姨冲她招了招手，指指自己身边的空位。
+setTransform:{"position":{"x":-52,"y":8}} -target=fig-center -duration=340 -next;
+林晚晴:「我会去楼下那家馄饨店，找一张靠窗的桌子写作业。」
+:她索性挨着妈妈坐下来，把那篇写了整整一年的小说，从头到尾用「我」念了一遍。
+:读到最后一行，有只手伸进了她的外套口袋。
+晚晴妈妈:我得检查一下。今天没藏葱吧？
+changeFigure:lin-wanqing-smile-blink.webp -duration=165 -next;
+林晚晴:妈！
+:旁边几个人跟着笑起来。她飞快地用袖子擦了一下眼睛。
+changeFigure:none -next;
+:散场以后，两个饭盒才揭盖。一个装着还温热的煎馄饨，另一个满满当当，全是切好的葱花。
+晚晴妈妈:她现在爱吃了。回回还要多抓一把。
+:阿姨临走，问我要了一张空白的读者回信卡。她弯腰写了两行，把卡片折好，塞进女儿手里的书。
+changeBg:lakeside-sunset.webp -next;
+:送完阿姨，我们沿原路走回湖边。她把卡片展开，举到我眼前。
+:「晚晴，书我拿走一本。今晚超市盘点，正好念给那几个害我老是加班的人听。」
+changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
+林晚晴:完了。明天我家楼下谁都知道我洗过一口袋葱了。
+我:没事，隔壁学校暂时还不知道。
+林晚晴:谢谢你提醒。刚刚有两个人过来借刊物，说是来江大找同学玩的。
+:她在长椅上坐下，从书里取出第二张回信卡。
+林晚晴:还有一位读者，一直没交作业。
+jumpLabel:early -when=linMemory==1;
+jumpLabel:margin -when=linMemory==2;
+:我接过她递来的铅笔。笔杆上缠了圈金线，跟书签上那个歪歪扭扭的结一模一样。
+jumpLabel:letter;
+label:early;
+我:给我二十九分钟想一想？
+林晚晴:可以。我今天也是提前二十九分钟来的。正好扯平。
+jumpLabel:letter;
+label:margin;
+:她递给我一支很短的铅笔。短到不得不给它接上半截笔套。
+我:还用这支？
+林晚晴:嗯。它写过的那句「每周」，我们到现在都没缺过一次。
+label:letter;
+:我在称呼那一栏写「学姐」。写完觉得不对，擦掉，改成「晚晴」。
+changeFigure:lin-wanqing-shy.webp -duration=165 -animationFlag=on -eyesOpen=lin-wanqing-shy.webp -eyesClose=lin-wanqing-shy-blink.webp -next;
+林晚晴:嗯？
+我:我还没叫你。
+林晚晴:……看见了，先答应一声。
+:她把书竖起来，挡在我们中间。
+林晚晴:我不偷看。你慢慢写。
+choose:写下「晚晴，我喜欢你」:love|写下「想一直做你的朋友」:friend;
+label:love;
+setVar:linEnding=1;
+:我写完那六个字，把卡片从书的上方递过去。
+:过了一会儿，它又从书的下方递了回来。
+:「请作者本人朗读。」
+我:晚晴，我喜欢你。
+changeFigure:none -next;
+changeBg:lin-finale.webp -next;
+unlockCg:lin-finale.webp -name=请作者本人朗读;
+:书慢慢放下来。她两只手还紧紧抱着它，下巴抵在书脊上。
+林晚晴:我练了好久，想等你这句话说完，马上接一句特别漂亮的。
+我:然后呢？
+林晚晴:刚才你叫我名字的时候，忘光了。
+:她朝我挪了半个座位。
+林晚晴:我也喜欢你。你能不能……再叫我一声？
+我:晚晴。
+林晚晴:嗯。
+我:晚晴。
+林晚晴:我在呀。
+jumpLabel:extra -when=linBond>9;
+jumpLabel:date;
+label:extra;
+:她松开一只手，从书衣里抽出一张泛黄的小纸条。
+林晚晴:这个是九月那天写的。你只看到了正面。
+:「如果他问我借这本书，就能再见一次了。」背面还有一行，比正面小了一半。
+:「要是他不问，就追上去，说他有东西忘拿了。」
+我:我忘拿什么了？
+林晚晴:那时候还没有想好。
+:她把手放到我手心。
+林晚晴:现在想好了。
+label:date;
+我:明天四点二十，去约会吗？
+林晚晴:今天还来得及。你看，太阳都没下山。
+:那天我们的第一次约会，从一起去还文学社借的十二把折叠椅开始。
+jumpLabel:endChapter;
+label:friend;
+setVar:linEnding=2;
+:我把卡片递过去。她读了一会儿，拿起铅笔，把「一直」两个字圈了起来。
+changeFigure:lin-wanqing-smile.webp -duration=165 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
+林晚晴:这是个挺长的期限。以后我一年写一本，你看得过来吗？
+我:只要你别一年写十二个结尾。
+:她笑了一下，把书放在我们中间。湖面上，一条窄窄的金线渐渐散开。
+林晚晴:其实我今天也想过，会不会收到一封情书。
+我:晚晴，我……
+林晚晴:让我说完嘛。
+林晚晴:刚才我念到最后，你在第一排，跟我妈一人伸一只手，准备给我递纸巾。
+林晚晴:我就在想，等我老到走不动路了，写出什么好玩的东西，也想拿去敲这个人的门。
+:她郑重地在卡片背面写下「同意」。
+林晚晴:到时候可别装不在家。
+我:那你敲两下。再报一句暗号。
+林晚晴:可以调素琴。
+我:阅金经。
+changeFigure:none -next;
+:我们一人拎起两把折叠椅，沿着湖往回走。还剩八把，够我们再并肩跑两趟。
+label:endChapter;
+:第五章完  ·  靠窗的那一桌
+changeScene:epilogue-lin.txt;

@@ -1,11 +1,15 @@
 // Lighting follows the current background, including jumps and loaded saves.
 (() => {
   const names = {
+    ginkgo:'午后 · 银杏', frost:'冬日 · 小雪', spring:'春日 · 花信',
     morning: '早晨 · 晴', day: '午后 · 晴', room: '午后 · 室内',
     lake: '傍晚 · 湖风', night: '夜晚 · 晴', rain: '夜晚 · 小雨',
     flowers: '午后 · 微风', call: '深夜 · 静', quiet: '夜晚 · 静'
   };
   function weather(scene, bg) {
+    if (/winter/.test(bg)) return 'frost';
+    if (/ginkgo/.test(bg)) return 'ginkgo';
+    if (/spring|finale/.test(bg)) return 'spring';
     if (/lin-listen/.test(bg)) return 'quiet';
     if (/road-night/.test(bg)) return ['xu', 'lin'].includes(scene) ? 'rain' : 'night';
     if (/bookmark/.test(bg)) return 'night';
@@ -24,7 +28,7 @@
     layer.dataset.mode = mode;
     layer.replaceChildren();
     const rain = mode === 'rain';
-    const count = rain ? 98 : mode === 'flowers' ? 23 : 0;
+    const count = rain ? 98 : mode === 'frost' ? 62 : ['ginkgo','spring','flowers'].includes(mode) ? 23 : 0;
     for (let i = 0; i < count; i++) {
       const item = document.createElement('i');
       const duration = rain ? .8 + Math.random() * .48 : 8 + Math.random() * 9;
@@ -101,6 +105,7 @@
     const audible = active && enabled && !document.hidden && volume > 0;
     const now = context.currentTime;
     const [low, high, depth] = ({
+      ginkgo:[.125,.026,.047], frost:[.09,.009,.054], spring:[.16,.022,.089],
       lake: [.21, .023, .15], rain: [.165, .077, .017],
       flowers: [.14, .032, .065], morning: [.095, .018, .038],
       night: [.073, .009, .03], day: [.1, .021, .045]
@@ -109,7 +114,7 @@
     rustle.setTargetAtTime(high, now, .36);
     pulse.gain.setTargetAtTime(depth, now, .36);
     output.gain.setTargetAtTime(audible ? volume : 0, now, audible ? .24 : .04);
-    if (audible && ['morning', 'night', 'day'].includes(mode)) timer = setTimeout(chirp, 1600);
+    if (audible && ['morning', 'night', 'day', 'spring'].includes(mode)) timer = setTimeout(chirp, 1600);
   }
   document.addEventListener('pointerdown', unlock, true);
   document.addEventListener('keydown', unlock, true);

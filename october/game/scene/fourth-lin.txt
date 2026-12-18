@@ -1,0 +1,114 @@
+setVar:campusScene=13;
+bgm:winter.mp3 -volume=45;
+changeBg:winter.webp -next;
+:第四章　最后两碗馄饨  ·  林晚晴
+:十二月，无锡降温了。我把围巾往上拉了两寸，跟在晚晴学姐后面穿过一阵顶头风。
+changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
+林晚晴:你猜这次是第几个结尾？
+我:第十二个。上个星期你写了两个，上上个星期的那个，活了四十分钟。
+林晚晴:四十三分钟。吃完饭才划掉的。
+jumpLabel:today -when=linMail==2;
+:十一月那晚，她把画着两个小人的卡片塞进稿子里。从那以后，我们每周都先去吃饭，再到第三扇窗边动笔。
+jumpLabel:deadline;
+label:today;
+:她说到做到。领信那天的四点二十，她从我身边借过，往靠窗的位置一坐，再也没逃过一次。
+label:deadline;
+:今天那张桌子有人备考。我们只好抱着稿子，去找文学社的教室。
+我:春季刊什么时候截稿？
+林晚晴:元旦前。还有九天零五个小时。
+我:这回结尾写了什么？
+林晚晴:不准提前翻。今天请你从第一行看。
+changeFigure:none -next;
+changeBg:classroom-afternoon.webp -next;
+:我把手伸进袖口，翻开第一页。第一页上，多了个指甲盖大的油印子。
+:「每周五下午四点二十，会有个穿校服的女孩来店里写作业。」
+:「她要一碗小馄饨，清汤，不放葱。另一碗等她妈妈来了再下锅。」
+:「她妈妈在附近的超市上班。早的时候五点半，晚的时候，老板娘要把店里的灯关得只剩一盏。」
+:我翻到最后。店租到了，下个月这儿就要换成一家眼镜店。
+:老板娘把最后两碗放下。女孩对面，依旧只有她的书包。
+:「她端过第二碗，把两碗都吃掉了。」
+:稿子到这里戛然而止。
+changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
+林晚晴:怎么样？
+我:她妈妈呢？
+林晚晴:加班。还是要晚一点。
+我:今天就让她赶到一次，好不好？
+林晚晴:为什么？
+我:最后一次了啊。前面那么多回，读到这儿了，我总算能看她们一起吃顿饭了吧。
+:她用铅笔在桌面上轻轻敲了两下。
+林晚晴:可那天她就是没来。
+:从走廊里传来下课铃。门口挤进几个来借剪刀的同学，她站起来给他们找，半天都没回来坐。
+changeFigure:none -next;
+:我又从头看了一遍。那个女孩的书包上挂着一个长头发的小人，头发垂到了鞋尖。
+:和去年那张卡片上的，一模一样。
+changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
+我:学姐，你小时候也能一口气吃两碗吗？
+林晚晴:……小馄饨，一碗才十个。
+我:那家店在哪儿？
+林晚晴:我家楼下。现在配眼镜能打八折，报我妈的名字就行。
+:她坐回原位，从书包里摸出眼镜盒，啪嗒一声打开。里面塞着两颗薄荷糖。
+林晚晴:那天我还把我妈那碗的葱全挑了出来。第二天她问我好不好吃，我说难吃死了。
+我:她怎么说？
+林晚晴:她说，幸好没去。
+:一颗薄荷糖沿着桌面滚进我手心。
+林晚晴:我明明很想写这件事。可给别人看了前半篇，大家都说，最后要是妈妈能推门进来就好了。
+林晚晴:第六个结尾，我让她骑自行车来的。第九个，她打了辆车。
+我:我刚才也差点给她叫一辆。
+林晚晴:嗯。我还以为你会问我，后来那堆葱怎么样了。
+:我把稿子上刚写的「门口传来自行车铃」擦掉。橡皮蹭破了一小块纸。
+我:对不起。你拿给我看，我连你为什么要写都没问。
+林晚晴:我也没好好说。我刚才出去找剪刀，差点把稿子剪了。
+我:剪刀呢？
+林晚晴:没找到。
+:我们一起看向讲台。那几位同学把剪刀送回来了，足足三把。
+changeFigure:lin-wanqing-smile-blink.webp -duration=165 -next;
+林晚晴:……你先帮我收走。
+changeFigure:lin-wanqing-smile.webp -duration=165 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
+我:还有九天零四个小时。能再让我读一回吗？这次你也来。
+choose:两个人轮流念，把想停的地方圈出来:voice|交换稿纸，给对方留一页批注:ink;
+label:voice;
+setVar:linProof=1;
+setVar:linBond=linBond + 2;
+:她读女孩，我读老板娘。念到「小姑娘，你妈还来不来」时，我把声音压得又粗又低。
+林晚晴:我们家楼下的阿姨才三十出头。你这是把她读成谁了？
+我:食堂盛大排的叔叔。
+:她笑得没法接着念。我等了一会儿，听见一句轻轻的「来」。
+林晚晴:小时候我每次都说来。说完就把对面的书包抱回来，搁在腿上。
+我:到最后一天也这样？
+林晚晴:嗯。
+jumpLabel:finishDraft;
+label:ink;
+setVar:linProof=2;
+setVar:linBond=linBond + 1;
+:她把一摞草稿分成两半。我那一半的页边很快挤满了字。她那一半，只在末尾画了个方块。
+我:这是馄饨？
+林晚晴:……是书包。
+:她拿回去，给方块补了两根带子。
+林晚晴:我忽然想起来，那时候我一直把书包放在腿上。每逢有人推门，我就要给她让个座。
+我:可稿子里写的是，书包在对面。
+林晚晴:嗯。这里写错了。
+label:finishDraft;
+:她把最后一页平铺在桌上，换了一张纸。
+林晚晴:对了，你还没问我那堆葱呢。
+我:林晚晴同学，请问你把葱藏在哪儿了？
+林晚晴:我包了张餐巾纸，塞在校服口袋里。忘记拿出来，第二天跟衣服一起洗了。
+我:……那你妈妈发现了？
+林晚晴:她从洗衣机里捞了半天，跟我说了一句话。
+:她低下头。铅笔沙沙地走了两行，停了，又往下写。
+:「第二天早上，妈妈蹲在洗衣机前，一点点拣出碎纸屑。」
+:「她说，早知道你这么想我，下次我请个假呀。」
+:「我说，谁想你了。」
+:「我两只手都插在口袋里。校服还挂在阳台上，我插的是她的口袋。」
+changeFigure:none -next;
+changeBg:winter.webp -next;
+:元旦前一天，她在我旁边点了发送。走出教室，风大得眼睛都睁不开。
+changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
+林晚晴:能不能问你一句？你最后读到哪儿停了一下？
+我:口袋。
+:她把空着的那只手从大衣口袋里拿出来，冲我摊开。
+changeFigure:lin-wanqing-shy.webp -duration=165 -animationFlag=on -eyesOpen=lin-wanqing-shy.webp -eyesClose=lin-wanqing-shy-blink.webp -next;
+林晚晴:稿费还没发。先给你这个。
+:是那颗一直没舍得吃的薄荷糖。糖纸上，细细地写着「头一位读者」。
+林晚晴:开春以后，陪我去趟湖边好吗？我想把它念给一个人听。
+:第四章完  ·  不放葱
+changeScene:fifth-lin.txt;

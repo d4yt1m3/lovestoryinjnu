@@ -1,6 +1,6 @@
 // A conversation belongs to a save. Like the photo journal, the field guide spans routes.
 window.Campus = (() => {
-  const scenes = ['', 'start','xu','lin','breakfast','bookmark','walk-xu','walk-lin','october-xu','october-lin'];
+  const scenes = ['', 'start','xu','lin','breakfast','bookmark','walk-xu','walk-lin','october-xu','october-lin','third-xu','third-lin','fourth-xu','fourth-lin','fifth-xu','fifth-lin','epilogue-xu','epilogue-lin'];
   const cats = [
     ['门卫','东门 · 清晨','新生一来就翻肚皮。今天已经送走了三批家长。','#667586',18,57],
     ['锅贴','梧桐道 · 早饭前后','橘白，左耳缺一小角。听见纸袋响就走在你前面。','#e19a58',76,55],
@@ -51,12 +51,20 @@ window.Campus = (() => {
       const p=Lihu.people[route];
       add('Walk',route,p.line,p.replies[0],p.answers[0],p.replies[1],p.answers[1],'lihu-walk');
     }
-    if(v.xuHand && bg==='lakeside-sunset') add('Hand','xu','今天回去的路好短啊。','明天绕远一点？','要绕两圈。','刚才忘了看路。','好巧，我也是。');
-    if(v.linTake && bg!=='classroom-afternoon') add('Tape','lin',v.linTake===1?'那段录音，只发给你。':'关掉录音机之后的话，你还记得吗？','我会留着。','耳机也先放你那儿。','再录一次好吗？','等下次。只许你一个人听。');
+    if(v.xuHand && (n>=10 || bg==='lakeside-sunset')) add('Hand','xu','今天回去的路好短啊。','明天绕远一点？','要绕两圈。','刚才忘了看路。','好巧，我也是。');
+    if(v.linTake && (n>=10 || bg!=='classroom-afternoon')) add('Tape','lin',v.linTake===1?'那段录音，只发给你。':'关掉录音机之后的话，你还记得吗？','我会留着。','耳机也先放你那儿。','再录一次好吗？','等下次。只许你一个人听。');
     if(count()===cats.length && route) {
       if(route==='xu') add('CatXu',route,'六只都找到了！合照怎么还空了一格？','给第七只？','笨蛋，给我们俩呀。','我们也拍一张？','快靠过来，倒计时三秒！');
       else add('CatLin',route,'六只猫的故事都写完了，还缺个书名。','《和你散步》','嗯。作者一栏，写我们两个。','《等我的那盏灯》','其实那天，我也在灯下等你。');
     }
+    if(v.xuLeaf)add('Fan','xu',v.xuLeaf===1?'小兔子的伞漏雨了！':'今天的裙子，风一吹就跳舞。','我来补一笔。','记得带你的红笔。','明天再捡一片？','好，银杏树下见。','ginkgo');
+    if(v.linMail)add('Post','lin',v.linMail===1?'去年的我托我说一声，谢谢。':'明天的我想问，靠窗那个位置几点开放？','第三扇窗，一直给你留着。','好。那我带两杯热茶。','我也可以来吗？','椅子早就搬过来了。','ginkgo');
+    if(n>=12 && route==='xu')add('Term','xu','期末倒计时。你的程序跑完了吗？','进度条还在动。','我的模型也还站着！','我想先吃点东西。','给我带一份，记账上。');
+    if(n>=12 && route==='lin')add('Draft','lin','写馄饨的时候，肚子一直叫。','写之前先吃一碗。','这算采风吗？','我念给你听？','那我大概会饿两倍。');
+    if((n>14 || n===14 && bg!=='east-gate-morning') && route==='xu')add('Print','xu','今天要把那两本书都带上。','封面归你，扉页归我。','成交。','请问许老师肯签名吗？','那得看你拿什么来换。');
+    if(n>=15 && route==='lin')add('Read','lin','第一排有个座，给你的。','需要我带什么？','纸巾。两包。','能提前入场吗？','你来就开门。');
+    if(n===16)add('Year','xu',v.xuEnding===1?'男朋友，今天听谁指路？':'搭档，今天轮到我举牌了。','听许学姐的。','再叫一遍！','我负责拍照。','那我负责笑。','east-gate-morning');
+    if(n===17)add('Year','lin',v.linEnding===1?'猜猜今天信箱里会有几封情书？':'老朋友，信箱搭好了。','我写的算吗？','算。请亲自投递。','能寄到明年吗？','可以，我慢慢等。','clubs-afternoon');
     return list;
   }
   function posts(){
@@ -68,6 +76,9 @@ window.Campus = (() => {
     if(v.photoSpot)items.push(['Lake',route,'今天的封面选了'+Lihu.places[v.photoSpot-1][0]+'。摄影师辛苦啦。','lakeside-sunset','模特也辛苦了。','下次换我拍你。']);
     if(v.xuSide)items.push(['Fold','xu','折起来只有一张纸，展开是我们走了一下午的路。','xu-foldout','下次画哪里？','从你宿舍到我宿舍。']);
     if(v.linSound)items.push(['Noise','lin',v.linSound===1?'单车铃响的时候，有人回头了。':'把翻书的声音留给十月。','osmanthus-path','还有空白的磁带吗？','留了一面，给你。']);
+    if(n>=12)items.push(route==='xu'?['Nov','xu','十一月，没作业也见了四次面。','ginkgo','下次星期五见。','不用带相机！']:['Nov','lin','每到第三扇窗，我就想往旁边挪一个位置。','ginkgo','两人桌。','嗯，两人桌。']);
+    if(n>=14)items.push(route==='xu'?['Jan','xu','放走两班车以后，冬天就短了一点。','winter','又等到春天了。','这回我先到。']:['Jan','lin','今年最后一天，稿子终于寄出去了。','winter','薄荷糖很好吃。','读者的稿费。']);
+    if(n>=16)items.push(route==='xu'?['End','xu',v.xuEnding===1?'合印本，一共两册。男朋友拿走了一册。':'我的摄影师涨价了。二十一块。',v.xuEnding===1?'xu-finale':'spring','接受预订吗？','你是终身会员。']:['End','lin',v.linEnding===1?'第一次约会。两个人，十二把椅子。':'约好了，一年一本。',v.linEnding===1?'lin-finale':'spring','明年还有吗？','座位留好了。']);
     return items.reverse();
   }
   function notes(){
@@ -75,7 +86,7 @@ window.Campus = (() => {
     for (const id of ['xu','lin']) {
       const score=v[id+'Bond'];
       if(!score)continue;
-      const stage=score>=7?'心动':score>=5?'默契':score>=3?'熟悉':'初识';
+      const stage=v[id+'Ending']===1?'恋人':v[id+'Ending']===2?'挚友':score>=7?'心动':score>=5?'默契':score>=3?'熟悉':'初识';
       rows.push(`<h3>${avatar(id)}${person(id)}　·　${stage}</h3>`);
       if(id==='xu'){
         if(v.rabbitStyle)rows.push(v.rabbitStyle===1?'地图上，穿红马甲的兔子身边多了一只小兔子。':'她说一长一短的兔耳朵才像我。');
@@ -87,6 +98,13 @@ window.Campus = (() => {
         if(v.linSound)rows.push(v.linSound===1?'明信片的开头是单车铃。':'录下她翻书的声音。');
         if(v.linTake)rows.push(v.linTake===1?'背过身，陪她读完。':'关掉录音机，只留给我听。');
       }
+      if(id==='xu'){
+        if(v.xuLeaf)rows.push(v.xuLeaf===1?'一片银杏叶，两只兔子共用一把伞。':'捡了片银杏叶，给兔子做裙子。');
+        if(v.xuWinter)rows.push(v.xuWinter===1?'车窗上画了兔子。':'录下了等校车的声音。');
+      }else{
+        if(v.linMail)rows.push('第三扇窗边的座位，寄给'+(v.linMail===1?'昨天':'明天')+'的她。');
+        if(v.linProof)rows.push(v.linProof===1?'轮流念稿，在想停的地方画圈。':'交换稿纸，留下一整页批注。');
+      }
       if(route===id && v.photoSpot)rows.push('外拍 · '+Lihu.places[v.photoSpot-1][0]);
     }
     return rows;
@@ -96,12 +114,16 @@ window.Campus = (() => {
     if(n===4 || v.xuMemory || n===2 && bg==='road-night')items.push('次日 07:20 · 和知夏吃生煎');
     if(n===5 || v.linMemory || v.bookDate)items.push('次日 19:00 · 图书馆门口借书');
     if(n>=6)items.push('十月周五 · 和'+person(route)+'去小蠡湖');
-    if(n===8)items.push('下周五 · 手账编辑部见');
-    if(n===9)items.push('周六 19:00 · 图书馆还书');
-    if(n===9 && (bg==='osmanthus-path'||v.linSound))items.push('周日 · 收集桂花的声音');
-    if(v.linTake && bg!=='classroom-afternoon')items.push('16:20 · 桂花树下见');
+    if(n>=8 && route==='xu')items.push('下周五 · 手账编辑部见');
+    if(n>=9 && route==='lin')items.push('周六 19:00 · 图书馆还书');
+    if(n>=9 && route==='lin' && (bg==='osmanthus-path'||v.linSound))items.push('周日 · 收集桂花的声音');
+    if(v.linTake && (n>=10 || bg!=='classroom-afternoon'))items.push('16:20 · 桂花树下见');
     if(v.xuPromise)items.push('周六 · 睡醒了互打电话');
     if(v.linPromise)items.push('下一次 · 听她把书名念完');
+    if(n>=10)items.push(route==='xu'?'十一月 · 周五留给知夏':'十一月 · 文学社的信箱');
+    if(n>=12)items.push(route==='xu'?'一月 · 等一班校车':'十二月 · 陪晚晴改稿');
+    if(n>=14)items.push(route==='xu'?'开春 · 在东门碰头':'开春 · 湖边朗读会');
+    if(n>=16)items.push('又到九月 · 迎新日');
     return items;
   }
   const tabs=['消息','朋友圈','相册','日历','备忘录','猫咪图鉴'];
@@ -137,7 +159,7 @@ window.Campus = (() => {
       return;
     }
     root.innerHTML=`<div class="veil"><section role="dialog" aria-label="校园手机">
-      <nav><strong>${n>=6?'十月':'九月'}　${Air.label}</strong>`+
+      <nav><strong>${n>=16?'九月':n>=14?'三月':n===13?'十二月':n===12?'一月':n>=10?'十一月':n>=6?'十月':'九月'}　${Air.label}</strong>`+
       tabs.map(t=>button(t,t+((t==='消息'&&unread)||(t==='朋友圈'&&fresh)||(t==='日历'&&reminder)?'<b></b>':''),t===page?'current':'')).join('')+
       button('sound','环境音　'+(Air.enabled?'开':'关'),'sound')+'</nav><main><header>'+
       (detail>=0?button('猫咪图鉴','‹ 图鉴'):page)+button('close','收起 ×')+'</header><div class="stream">'+content()+'</div></main></section></div>'+zoom;
@@ -180,7 +202,7 @@ window.Campus = (() => {
     const active=g.isEnterGame&&!g.showTitle&&!g.showMenuPanel&&!g.showBacklog&&!g.showExtra&&!g.showFlowchart&&!g.showGlobalDialog&&!g.showPanicOverlay;
     Air.update({scene:scenes[n],line:data.currentSentenceId,bg:stage.bgName,active,volume:o.volumeMain*o.seVolume/10000});
     JnuBlink(pixi,stage.figureAssociatedAnimation,active&&!page);
-    const visible=active&&n&&g.showTextBox&&!stage.choose.length&&!document.querySelector('.Choose_item,.li-walk,.oct-track,.oct-edge');
+    const visible=active&&n&&g.showTextBox&&!stage.choose.length&&!document.querySelector('.Choose_item,.li-walk,.october');
     if(!visible){root.hidden=true;page=zoom=last='';detail=-1;return}
     root.hidden=false;
     const sig=[n,bg,data.currentSentenceId,stage.currentDialogKey].join('/');
@@ -207,5 +229,5 @@ window.Campus = (() => {
     },true);
     setInterval(tick,100);
   }
-  return {connect,reply:i=>save('replyWalk',i+1)};
+  return {connect,ending:id=>Number(api.ending(id)),reply:i=>save('replyWalk',i+1)};
 })();
