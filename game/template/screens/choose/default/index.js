@@ -79,6 +79,17 @@ export function ChooseScreen(props) {
     const { rootProps } = sdk.useScreenParts('choose', CHOOSE_PARTS, CHOOSE_DEFAULT_CSS);
     if (!props.visible)
         return null;
+    const first = props.options[0]?.text;
+    const route = first === '知夏的相机' ? 'xu' : first === '晚晴的相机' ? 'lin' : null;
+    const widget = route ? window.Lihu.Walk :
+      first === '从桥边折起' ? window.October.Fold :
+      first === '单车铃声' ? window.October.Sound : null;
+    if (widget) {
+      return _jsx('div', {...rootProps, children: _jsx(widget, {route, options:props.options, finish: index => {
+        props.playSe.click();
+        props.onSelect(props.options[index].id);
+      }}, first)});
+    }
     return (_jsx("div", { ...rootProps, children: _jsx("div", { className: "Choose_Main", style: { fontFamily: props.fontFamily }, children: props.options.map((option) => (_jsx("button", { type: "button", disabled: option.disabled, className: `Choose_item${option.disabled ? ' Choose_item_disabled' : ''}`, onClick: () => {
                     if (option.disabled)
                         return;

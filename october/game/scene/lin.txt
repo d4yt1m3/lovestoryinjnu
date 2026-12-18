@@ -1,0 +1,24 @@
+changeFigure:lin-wanqing-smile.webp -next;
+林晚晴:帮我按一下这里。对，再靠近一点。
+:我按住书脊。她绕过我的手指打了个结，剪下来的线头轻轻落在手背上。
+我:学姐，你自己写的第一句话呢？
+林晚晴:在书里夹着。你可以找找。
+:我从她那本烫金封皮的书里抽出一张卡。卡片底下露出了真正的书名。
+我:《关于我被年下学弟告白这件事》……第二卷？
+changeFigure:lin-wanqing-shy.webp -next;
+林晚晴:……请你看卡片。
+:上面是很清秀的一行小字。「如果他问我借这本书，就能再见一次了。」
+我:那我能借吗？
+林晚晴:这是第二卷，你看不懂的。
+changeFigure:none -next;
+changeBg:road-night.webp -next;
+:走到路灯下，我正琢磨怎么把话接回来，身旁的人忽然停了下来。
+changeFigure:lin-wanqing-smile.webp -next;
+林晚晴:明晚七点，图书馆门口。我把第一卷带给你。
+我:那第二卷呢？
+林晚晴:等你看完第一卷，我们就有第三次见面的理由了。
+changeFigure:none -next;
+:我翻开刚订好的手工书，在空白页上写下了今晚的最后一句话。
+我:希望这本小说，能连载得久一点。
+:序章完  ·  借书的期限
+changeScene:bookmark.txt;

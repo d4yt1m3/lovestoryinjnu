@@ -1,0 +1,3 @@
+changeBg:osmanthus-path.webp -next;
+setVar:photoSpot=0;
+choose:许知夏　·　一张纸的距离:october-xu.txt|林晚晴　·　第六十秒:october-lin.txt;

@@ -1,0 +1,41 @@
+.october {
+  position:absolute;inset:0;z-index:15;display:grid;place-items:center;
+  background:rgba(31,31,53,.55);backdrop-filter:blur(14px);
+  color:#493d39;font:48px/1.4 "资源圆体","PingFang SC",sans-serif;--tone:#9c4351;
+}
+.october * {box-sizing:border-box}
+.october .oct-sheet {width:1920px;border-radius:42px;padding:76px 94px;background:#fffaf0;box-shadow:0 28px 84px #26162e45}
+.october header,.october footer,.october button {display:flex;align-items:center;gap:38px}
+.october header {font:700 80px "Songti SC",serif;justify-content:space-between;color:var(--tone)}
+.october small {font:42px "资源圆体",sans-serif;color:#76635c;letter-spacing:3px}
+.october button {font:inherit;border:0;cursor:pointer;padding:24px 45px;color:var(--tone);background:none;border-radius:90px}
+.october button:focus-visible,.october button:enabled:hover {outline:6px solid #de9e56;outline-offset:6px}
+.october footer {height:128px;margin-top:56px}
+.october footer button:first-of-type {margin-left:auto}
+.october .oct-confirm,.october .oct-tab {background:var(--tone);color:white}
+.oct-strip {display:flex;margin-top:60px;height:620px;perspective:4800px}
+.october .oct-panel {flex:1;position:relative;border-radius:0;padding:0;transform-style:preserve-3d}
+.oct-front,.oct-back {position:absolute;inset:0;backface-visibility:hidden}
+.oct-front {background:url('./background/lihu-walk.webp') no-repeat;background-size:400% 100%;border-right:5px dashed #fff8e8}
+.oct-edge {z-index:1;transition:transform .65s ease-in-out;transform-origin:right center}
+.oct-edge:last-child {transform-origin:left center}
+.oct-edge.turned {transform:rotateY(180deg);pointer-events:none}
+.oct-edge.turned:last-child {transform:rotateY(-180deg)}
+.oct-tab {position:absolute;bottom:42px;left:10%;width:80%;padding:20px 0;text-align:center;border-radius:80px;backface-visibility:hidden}
+.oct-back {transform:rotateY(180deg);background:#f8e7c6;display:grid;place-items:center;border:3px solid #e0c996}
+.oct-back span {position:relative;font:60px monospace;letter-spacing:-5px}
+.oct-back span:before,.oct-back span:after {content:"";position:absolute;width:40px;height:100px;bottom:100%;left:30%;border:6px solid;border-bottom:none;border-radius:70% 70% 0 0;transform:rotate(-12deg)}
+.oct-back span:after {left:55%;transform:rotate(10deg)}
+.oct-sound {--tone:#554882}
+.oct-sound .oct-sheet {width:1560px;background:#fffdf7}
+.oct-sound .oct-track {width:100%;margin:32px 0;background:#eeeef5;border-radius:34px;border:5px solid transparent}
+.oct-track[aria-pressed=true] {border-color:var(--tone);background:#e9e4f7}
+.oct-track b {width:108px;height:108px;font-size:44px;display:grid;place-items:center;border-radius:50%;background:white}
+.oct-bars {height:110px;flex:1;display:flex;align-items:center;justify-content:space-between;opacity:.5}
+.oct-bars i {background:currentColor;width:7px;border-radius:6px}
+.oct-bars.running {opacity:1;clip-path:inset(0);animation:listen 2.8s linear}
+@keyframes listen {from{clip-path:inset(0 100% 0 0)}}
+@media(prefers-reduced-motion:reduce){.oct-edge {transition:none}.oct-bars.running {animation:none}}
+/* Keep the scaled stage fixed when a nested button receives focus. */
+html,body,#root {overflow:clip!important}
+.october {width:2560px;height:1440px;overflow:clip}

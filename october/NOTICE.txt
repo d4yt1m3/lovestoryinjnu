@@ -1,0 +1,11 @@
+恋在江南 · 迎新序章
+https://github.com/d4yt1m3/lovestoryinjnu
+
+本版本的自有代码、剧本和素材（包括立绘、背景和配乐）在权利人有权许可的范围内统一按 MIT 许可提供，详见 LICENSE。
+角色立绘与校园背景由 OpenAI ImageGen 生成，场景经过艺术化处理。人物和情节均属虚构，本项目与江南大学官方无关。
+
+第三方组件
+WebGAL 4.7.0 使用 MPL-2.0，见 licenses/WebGAL-MPL-2.0.txt。
+引擎源码 https://github.com/OpenWebGAL/WebGAL/tree/4.7.0
+原始发行包 https://github.com/OpenWebGAL/WebGAL/releases/tag/4.7.0
+入口页的修改可由项目源码中的 build.sh 重现。引擎自带字体、音效、模板及其他第三方资源保留各自许可。
