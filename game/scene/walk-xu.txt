@@ -3,12 +3,14 @@ changeBg:lakeside-sunset.webp -next;
 :我刚把群名改成「许老师和她的摄影助理」，就收到了一份外拍委托。
 choose:知夏的相机:swan|桥上见:bridge|亭边见:pavilion|馆前见:library|直接赴约:skip;
 label:swan;
+setVar:photoSpot=1;
 changeFigure:xu-zhixia-smile.webp -next;
 许知夏:我宣布，今天这两位湖主，一位叫生煎，一位叫豆浆。
 我:你是不是又没吃午饭？
 许知夏:不是啦。它俩每天都在一起，我就想给它们起一对每天都能见面的名字。
 jumpLabel:last;
 label:bridge;
+setVar:photoSpot=2;
 changeFigure:xu-zhixia-smile.webp -next;
 许知夏:拍完别走，站在曲水桥那边，往我这里看！
 :她把手里的速写本转过来。画里的桥弯了好几道，桥上的我还是戴着那顶歪帽子。
@@ -16,6 +18,7 @@ changeFigure:xu-zhixia-smile.webp -next;
 许知夏:你慢吞吞挑角度的时候。够我画两个你了。
 jumpLabel:last;
 label:pavilion;
+setVar:photoSpot=3;
 changeFigure:xu-zhixia-smile.webp -next;
 :史记亭边，知夏把我的照片放大，指着亭柱旁边的一点红。
 许知夏:我站在这儿跟你挥了半分钟的手，你都没看见。
@@ -23,12 +26,14 @@ changeFigure:xu-zhixia-smile.webp -next;
 许知夏:……下次我举块箭头，写上「许知夏在此」。
 jumpLabel:last;
 label:library;
+setVar:photoSpot=4;
 changeFigure:xu-zhixia-smile.webp -next;
 许知夏:图书馆的窗子好难画啊。你帮我数数，一层有几扇？
 :数到第十二扇，有人轻轻拽了拽我的袖口。
 许知夏:别数啦。我刚才试了一下，画两个人坐在前面，正好能挡住一半。
 jumpLabel:last;
 label:skip;
+setVar:photoSpot=0;
 changeFigure:xu-zhixia-smile.webp -next;
 许知夏:空手来得正好。帮我按住这页，风一吹就翻过去啦。
 label:last;
@@ -42,4 +47,4 @@ changeFigure:xu-zhixia-shy.webp -next;
 我:下下周五，我也没课。
 changeFigure:none -next;
 :十月插曲完  ·  两个周五
-end;
+changeScene:october-xu.txt;

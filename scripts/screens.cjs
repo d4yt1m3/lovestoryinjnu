@@ -6,16 +6,20 @@ function replace(file, needle, replacement) {
   if (source.split(needle).length !== 2) throw Error('Unexpected WebGAL template: ' + path);
   fs.writeFileSync(path, source.replace(needle, () => replacement));
 }
-replace('index.html','</head>', '<link rel="stylesheet" href="./game/walk.css"><script src="./game/walk.js"></script></head>');
+replace('index.html','</head>', '<link rel="stylesheet" href="./game/walk.css"><script src="./game/walk.js"></script><link rel="stylesheet" href="./game/october.css"><script src="./game/october.js"></script></head>');
 const screens = 'game/template/screens/';
 const choose = screens + 'choose/default/index.js';
 const fallback = 'return (_jsx("div", { ...rootProps';
-replace(choose, fallback, `if (props.options[0]?.text === '知夏的相机' || props.options[0]?.text === '晚晴的相机') {
-      const route = props.options[0].text === '知夏的相机' ? 'xu' : 'lin';
-      return _jsx('div', {...rootProps, children: _jsx(window.Lihu.Walk, {route, finish: index => {
+replace(choose, fallback, `const first = props.options[0]?.text;
+    const route = first === '知夏的相机' ? 'xu' : first === '晚晴的相机' ? 'lin' : null;
+    const widget = route ? window.Lihu.Walk :
+      first === '从桥边折起' ? window.October.Fold :
+      first === '单车铃声' ? window.October.Sound : null;
+    if (widget) {
+      return _jsx('div', {...rootProps, children: _jsx(widget, {route, options:props.options, finish: index => {
         props.playSe.click();
         props.onSelect(props.options[index].id);
-      }}, route)});
+      }}, first)});
     }
     ` + fallback);
 const title = screens + 'title/default/index.js';
