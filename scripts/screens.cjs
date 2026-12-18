@@ -36,3 +36,26 @@ replace('assets/index-D9DupsMp.js','function P4(){',`function P4(){
     save:(key,value)=>Re.setStageVarAndCommit({key,value}),
     pause:()=>{kx();qa()}
   });`);
+
+// WebGAL caches hashed bundles indefinitely. Version the entire module graph
+// together, including back-imports, so a release loads one engine instance.
+const crypto = require('node:crypto');
+const hash = crypto.createHash('sha256');
+const modules = fs.readdirSync('dist/assets').filter(f => f.endsWith('.js'));
+const files = [...modules.map(f=>'assets/'+f), 'index.html',
+  ...fs.readdirSync('game').filter(f=>/\.(css|js)$/.test(f)).map(f=>'game/'+f),
+  ...fs.readdirSync('game/scene').map(f=>'game/scene/'+f)];
+for (const file of files.sort()) hash.update(file).update(fs.readFileSync('dist/'+file));
+const version = hash.digest('hex').slice(0,12);
+for (const name of modules) {
+  const path = 'dist/assets/'+name;
+  const source = fs.readFileSync(path,'utf8');
+  const output = source.replace(/\.\/([\w.-]+\.js)(?=["'])/g,
+    (url, file) => modules.includes(file) ? url+'?v='+version : url);
+  fs.writeFileSync(path, output);
+}
+replace('assets/index-D9DupsMp.js','Vr.get(e).then(i=>{const o=i.data.toString()',
+  `Vr.get(e,{params:{v:"${version}"}}).then(i=>{const o=i.data.toString()`);
+const html = fs.readFileSync('dist/index.html','utf8');
+fs.writeFileSync('dist/index.html',html.replace(/(?:src|href)="\.\/(?:assets|game)\/[\w.-]+\.(?:js|css)"/g,
+  attr=>attr.slice(0,-1)+'?v='+version+'"'));
