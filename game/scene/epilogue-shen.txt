@@ -1,0 +1,32 @@
+setVar:campusScene=31;
+bgm:september.mp3 -volume=48;
+changeBg:clubs-afternoon.webp -next;
+:尾声　第一排  ·  沈予安
+:九月，理学院的迎新摊位。一个戴着红袖章的学姐正给新生分发自己做的入学小册子。
+changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-smile.webp -eyesClose=shen-yuan-smile-blink.webp -next;
+沈予安:最后一页有空课表。建议你们先拿粉色的笔，填一件特别想做的事。
+新生:学姐，我还不知道自己喜欢什么，怎么办？
+:予安弯下腰，在那张纸上画了只脑袋很大的小乌龟。
+沈予安:那就先空着。你慢慢想，它等得起。
+jumpLabel:dating -when=shenEnding==1;
+:我把午间答疑角的牌子挂好。她把一大盒泡芙搬到桌上，冲我使了个眼色。
+我:沈老师，能不能问个特别简单的问题？
+:人群里有人笑了。一个学弟把藏在背后的习题册拿了出来。
+沈予安:当然。你排第二个。第一位同学的问题我已经知道了。
+:她夹起一个泡芙放进我手心。
+沈予安:今天是奶油的。下一个！
+jumpLabel:card;
+label:dating;
+:我给她送来两个刚出炉的蛋挞。她空出一只手，很自然地牵住了我。
+新生:学姐，那你第一格填的是什么呀？
+changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-shy.webp -eyesClose=shen-yuan-shy-blink.webp -next;
+沈予安:大一的时候，填的是吃蛋挞。
+我:大二呢？
+沈予安:大二的已经来了。
+:她轻轻晃了一下我的手。小册子上，粉色的一格从周三一直连到周四。
+label:card;
+changeFigure:none -next;
+:沈予安线完  ·  慢慢想
+choose:收好予安的明信片:finish;
+label:finish;
+end;

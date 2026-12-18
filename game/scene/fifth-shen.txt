@@ -1,0 +1,88 @@
+setVar:campusScene=30;
+bgm:spring.mp3 -volume=47;
+changeBg:classroom-afternoon.webp -next;
+:第五章　星期三的粉色  ·  沈予安
+:开学第二周。我在走廊里站了快十分钟，听沈予安给两个同学讲题。
+:她没有看答案。讲到一半，先把粉笔递给了那个一直没出声的女生。
+沈予安:你试试。想不出来就画，画错了我给你擦。
+:等最后一个同学走出教室，我敲了敲门。
+changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-smile.webp -eyesClose=shen-yuan-smile-blink.webp -next;
+我:沈老师，还接待旁听生吗？
+沈予安:来晚了。今天的题都讲完了。
+我:还有一道。为什么有人约我十二点半见面，自己讲到十二点四十？
+:她瞪圆眼睛去看钟。我把手里的纸袋放到她面前。
+我:不过晚了十分钟，蛋挞倒是正好不烫嘴。
+jumpLabel:snow -when=shenSnow>0;
+沈予安:好久没这样坐下来跟你说话了。
+我:嗯。上次你给我发消息，问我有没有空。我回了个「怎么了」，你就说没事。
+沈予安:我想约你吃饭。可你一问，我发现我确实没什么事。
+我:那以后我改成问，想吃什么？
+:她笑起来，把两把椅子往中间挪了挪。
+jumpLabel:sheet;
+label:snow;
+jumpLabel:turtle -when=shenSnow==1;
+沈予安:给你看。我把车站那两个土豆印出来了。你看左边那个，靠得多舒服。
+我:要不你也试试？
+:她真的把头往我肩上轻轻一搁。刚好够我闻见一股蛋奶香。
+jumpLabel:sheet;
+label:turtle;
+沈予安:你堆的乌龟，我爸拿去做头像了。
+我:叔叔眼光真好。
+沈予安:嗯。他说你把它头捏得那么大，一看就装了很多知识。
+label:sheet;
+:她从笔记本里抽出两张新课表，左上角分别写着我俩的名字。
+我:我的课表，怎么你比我还清楚？
+沈予安:上学期你发过来那张，我照着画的。
+我:这学期我还没发吧？
+changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-shy.webp -eyesClose=shen-yuan-shy-blink.webp -next;
+沈予安:……所以你这张，是空白的。
+:她把一支粉色荧光笔推到我面前。
+沈予安:我原来总觉得休息得先把事情做完。可我每天都有新的东西想学，哪天才算做完呀。
+沈予安:这学期我想先排最想做的事。你呢？
+jumpLabel:close -when=shenBond>8;
+我:我先问一下，周三中午还有位置吗？
+沈予安:一直给你留着。去年的蛋挞券都快攒满一本了。
+jumpLabel:answer;
+label:close;
+:她翻到扉页。里面压着一叠纸袋剪下来的小票，从九月开始，几乎每个星期三都有一张。
+沈予安:我跟阿姨说，每次给我打两张。她问我，另一张是不是拿去报销。
+我:你怎么说？
+沈予安:我说，另一个人好像还没发现，我们已经约会好多次了。
+label:answer;
+changeFigure:none -next;
+:我摘下笔帽。她伸手按住纸，指尖有点粉色，像是已经偷偷试过好多遍。
+choose:我想和你谈恋爱，予安:love|我想一直做你的好朋友:friend;
+label:love;
+setVar:shenEnding=1;
+我:予安，我喜欢你。我想以后可以直接说，我去找女朋友吃午饭了。
+:她手一滑，粉色一直划到了星期四。
+沈予安:糟了。星期四中午你有课吗？
+我:没有。
+changeBg:shen-finale.webp -next;
+unlockCg:shen-finale.webp -name=星期三的粉色;
+:她换了一张纸，认认真真地涂满一格，添了颗很小的心，举到我面前。
+沈予安:那这张交给你。刚才多画了一天的那张，我自己留着。
+我:这算不算偷偷给自己加课？
+沈予安:算。学长，你看我这次举手举得够不够高？
+:我伸手过去。她把纸放下，张开五指，和我扣在一起。
+我:够了。后排都能看见。
+沈予安:那正好。省得我一个一个通知室友。
+jumpLabel:finish;
+label:friend;
+setVar:shenEnding=2;
+我:我想每个星期三都能来听你讲题。以好朋友的身份。你愿意吗？
+changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-smile.webp -eyesClose=shen-yuan-smile-blink.webp -next;
+:她慢慢盖好笔帽。
+沈予安:你等我想一下。这道题我只准备了另一种解法。
+:窗帘被风吹起来，又落下去。我把最后一只蛋挞推给她。
+沈予安:这周三不行。我想约室友出去玩。下周我来找你吧。
+我:好。下周吃什么？
+沈予安:换一家。听说隔壁的泡芙也很好吃。
+changeFigure:none -next;
+:下个星期三，她真的来了。还带来一张招募海报，四个大字，「欢迎提问」。
+沈予安:我想办个午间答疑角。你有没有兴趣来当第一个学生？
+我:我有个问题。泡芙呢？
+沈予安:很好。第一位同学已经勇敢地举起了手。
+label:finish;
+:第五章完  ·  先填喜欢的事
+changeScene:epilogue-shen.txt;

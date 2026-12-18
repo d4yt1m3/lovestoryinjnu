@@ -34,11 +34,13 @@ window.Seasons = (() => {
     ['林晚晴','恋人','lin-finale','这一次，借阅期限由我来填。','写到纸的背面，也还没写完。'],
     ['林晚晴','挚友','spring','靠窗的位子还空着。','新稿子到了，老规矩，你先读。'],
     ['陈映禾','恋人','chen-finale','自拍倒计时只剩一秒。','来得及，再靠近一点。'],
-    ['陈映禾','挚友','lakeside-sunset','下次换我给你看包。','地平线就交给你啦。']
+    ['陈映禾','挚友','lakeside-sunset','下次换我给你看包。','地平线就交给你啦。'],
+    ['沈予安','恋人','shen-finale','周三那一格画得太满，','喜欢你，写到了星期四。'],
+    ['沈予安','挚友','classroom-afternoon','有问题就举手。','第一排，永远给你留座。']
   ];
   const key=['LoveStoryInJNU','letters',1].join('.');
   function collected(){
-    try{return Number(localStorage.getItem(key))&63}catch{return 0}
+    try{return Number(localStorage.getItem(key))&((1<<cards.length)-1)}catch{return 0}
   }
   function Card({index,close,archive=false}){
     const [name,relation,pic,a,b]=cards[index];
@@ -58,8 +60,8 @@ window.Seasons = (() => {
         h('footer',null,error?'浏览器未允许保存明信片':archive?'江南来信':'故事完　·　已收进江南来信',btn('翻面',()=>flip(!reverse),'turn'),btn(archive?'返回':'回到标题',close,'oct-confirm'))));
   }
   function End({options,finish}){
-    const id=options[0].text.includes('映禾')?'chen':options[0].text.includes('知夏')?'xu':'lin';
-    const index=(id==='xu'?0:id==='lin'?2:4)+(window.Campus.ending(id)===2?1:0);
+    const id=options[0].text.includes('予安')?'shen':options[0].text.includes('映禾')?'chen':options[0].text.includes('知夏')?'xu':'lin';
+    const index=(id==='xu'?0:id==='lin'?2:id==='chen'?4:6)+(window.Campus.ending(id)===2?1:0);
     return h(Card,{index,close:()=>finish(0)});
   }
   function Letters(){

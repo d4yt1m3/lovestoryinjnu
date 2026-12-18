@@ -17,7 +17,7 @@ replace(choose, fallback, `const first = props.options[0]?.text;
       first === '从桥边折起' ? window.October.Fold :
       first === '单车铃声' ? window.October.Sound :
       ['叶柄朝下，做一把伞','把信投进昨天'].includes(first) ? window.Seasons.Craft :
-      ['收好知夏的明信片','收好晚晴的明信片','收好映禾的明信片'].includes(first) ? window.Seasons.End : null;
+      ['收好知夏的明信片','收好晚晴的明信片','收好映禾的明信片','收好予安的明信片'].includes(first) ? window.Seasons.End : null;
     if (widget) {
       return _jsx('div', {...rootProps, children: _jsx(widget, {route, options:props.options, finish: index => {
         props.playSe.click();

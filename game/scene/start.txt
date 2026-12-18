@@ -63,7 +63,22 @@ changeFigure:lin-wanqing-smile.webp -duration=165 -animationFlag=on -eyesOpen=li
 我:负责什么？
 林晚晴:把今天的故事写完。你看，最后一页还空着。
 changeFigure:none -next;
+setVar:shenBond=1;
+:最后一排传来一声很小的「哎」。一个扎着长辫子的女生从一堆打印纸里抬起头。
+changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-smile.webp -eyesClose=shen-yuan-smile-blink.webp -next;
+？？？:学长，能把第一页借我一下吗？
+我:还没写呢。
+？？？:那太好了，先别写。你那一页的背面是我下星期的课表。
+:我把纸翻过来。周一到周五，从早上八点一直排到晚上九点半。
+我:现在大一的课这么多？
+？？？:只有蓝色的是课。黄色是我想去听的课。绿色是去听黄色的课之前，要先弄懂的东西。
+我:那这个粉色的呢？
+changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-shy.webp -eyesClose=shen-yuan-shy-blink.webp -next;
+？？？:……周三中午。去二楼买刚出炉的蛋挞。
+林晚晴:这是沈予安，理学院的新生。来借打印机的，顺手帮我们排了页码。
+沈予安:我刚发现第八页和第九页在闹别扭。学长，你等会儿有空吗？
+changeFigure:none -next;
 :窗外的树影爬上了黑板。知夏约我去湖边补画最后一景，晚晴学姐在给书穿线。手机一响，映禾说照片也快印好了。
 我:离锁门还有一小时。我先去哪儿搭把手？
 :这次只决定迎新日的去向。之后的邀约都可以重新选。
-choose:带上彩铅，去湖边找知夏:xu.txt|留下来，陪晚晴把书订好:lin.txt|回摄影社，找映禾拿照片:chen.txt;
+choose:带上彩铅，去湖边找知夏:xu.txt|留下来，陪晚晴把书订好:lin.txt|回摄影社，找映禾拿照片:chen.txt|和予安去检查页码:shen.txt;

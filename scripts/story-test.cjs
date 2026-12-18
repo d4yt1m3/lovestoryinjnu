@@ -6,7 +6,7 @@ const totals = new Map();
 const visited = new Set();
 const rotations = new Set();
 const invitations = new Set();
-const routes=['xu','lin','chen'];
+const routes=['xu','lin','chen','shen'];
 for (const file of fs.readdirSync('game/scene')) {
   const lines = fs.readFileSync('game/scene/'+file,'utf8').trim().split(/\r?\n/);
   const labels = new Map();
@@ -69,18 +69,18 @@ function play(file,pc,v,quick,steps=0){
     if(action==='unlockCg'&&target.includes('finale'))v.cg=target.split('-')[0];
     if(action==='end'){
       const route=file.slice(9,-4),ending=v[route+'Ending'];
-      assert(['xu','lin','chen'].includes(route) && [1,2].includes(ending));
+      assert(routes.includes(route) && [1,2].includes(ending));
       assert.equal(v.cg,ending===1?route:undefined);
-      assert.equal(v.campusScene,{xu:16,lin:17,chen:24}[route]);
+      assert.equal(v.campusScene,{xu:16,lin:17,chen:24,shen:31}[route]);
       const dates=[v.autumnDate,v.novemberDate,v.winterDate];
-      const events=[['xuHand','linTake','chenShot'],['xuLeaf','linMail','chenPrint'],['xuWinter','linProof','chenWinter']];
+      const events=[['xuHand','linTake','chenShot','shenTalk'],['xuLeaf','linMail','chenPrint','shenCup'],['xuWinter','linProof','chenWinter','shenSnow']];
       if(quick){
         for(const event of events)assert(v[event[routes.indexOf(route)]]);
       }else{
-        assert(v.xuMemory && v.linMemory && v.chenFirst && v.workshop);
+        assert(v.xuMemory && v.linMemory && v.chenFirst && v.shenFirst && v.workshop);
         assert.equal(routes[v.springDate-1],route);
         for(let i=0;i<3;i++){
-          for(let j=0;j<3;j++)assert.equal(!!v[events[i][j]],dates[i]===j+1);
+          for(let j=0;j<routes.length;j++)assert.equal(!!v[events[i][j]],dates[i]===j+1);
         }
         rotations.add(''+v.firstVisit+v.workshop+v.autumnDate+v.novemberDate+v.winterDate+v.springDate+ending);
       }
@@ -94,7 +94,7 @@ function play(file,pc,v,quick,steps=0){
 play('start.txt',0,{},false);
 for(const id of ['xu','lin','chen'])play('october-'+id+'.txt',0,{photoSpot:0},true);
 assert.equal(visited.size,scenes.size);
-assert.equal(totals.size,12);
-assert.equal(invitations.size,12,'Every heroine can initiate a date in each season');
-assert.equal(rotations.size,3**6*2,'A prior choice blocked a later invitation or ending');
+assert.equal(totals.size,14);
+assert.equal(invitations.size,16,'Every heroine can initiate a date in each season');
+assert.equal(rotations.size,routes.length**6*2,'A prior choice blocked a later invitation or ending');
 console.log(Object.fromEntries(totals));

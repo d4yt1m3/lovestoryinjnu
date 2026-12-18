@@ -18,8 +18,13 @@ jumpLabel:chenDone;
 label:chenCall;
 陈映禾:我妈问我是不是交了个特别会讲笑话的朋友。你哪天有空，我想拍张证据。
 label:chenDone;
+jumpLabel:shenCall -when=shenBond>5;
+jumpLabel:shenDone;
+label:shenCall;
+沈予安:我今晚把书包锁进柜子里了。你陪我去拿，还是陪我去玩？
+label:shenDone;
 :我把笔尖落在其中一个圈里。
-choose:陪知夏等放假前的校车:xu|找晚晴改完最后一稿:lin|陪映禾去车站拍照:chen;
+choose:陪知夏等放假前的校车:xu|找晚晴改完最后一稿:lin|陪映禾去车站拍照:chen|和予安偷一个晚自习:shen;
 label:xu;
 setVar:xuBond=xuBond + 1;
 jumpLabel:xuReady -when=novemberDate==1;
@@ -49,3 +54,9 @@ jumpLabel:chenReady -when=novemberDate==3;
 :我用手机画了个火柴人。她说画得真好，转头就发给了她妈妈。
 label:chenReady;
 changeScene:fourth-chen.txt;
+label:shen;
+jumpLabel:introduced -when=shenBond>0;
+setVar:shenBond=1;
+label:introduced;
+setVar:shenBond=shenBond + 1;
+changeScene:fourth-shen.txt;

@@ -2,7 +2,7 @@ changeFigure:none -next;
 setVar:campusScene=1;
 setVar:sharedMonth=2;
 changeBg:ginkgo.webp -next;
-:十一月，四人群收到一条招募消息。「周五活动，急招一名机动志愿者。」
+:十一月，五人群收到一条招募消息。「周五活动，急招一名机动志愿者。」
 jumpLabel:xuCall -when=xuBond>4;
 jumpLabel:xuDone;
 label:xuCall;
@@ -18,8 +18,13 @@ jumpLabel:chenDone;
 label:chenCall;
 陈映禾:有几张舍不得删的照片。你过来的话，我可以让你看。但你不许笑。
 label:chenDone;
+jumpLabel:shenCall -when=shenBond>4;
+jumpLabel:shenDone;
+label:shenCall;
+沈予安:有个问题，问了三个同学，还是最想听你的答案。下午来银杏树下吗？
+label:shenDone;
 :报名表的最后一栏是「想去的摊位」。
-choose:帮知夏捡银杏叶:xu|陪晚晴在信箱旁值班:lin|去给映禾的摄影展选片:chen;
+choose:帮知夏捡银杏叶:xu|陪晚晴在信箱旁值班:lin|去给映禾的摄影展选片:chen|陪予安摆数学小摊:shen;
 label:xu;
 setVar:xuBond=xuBond + 1;
 jumpLabel:xuReady -when=autumnDate==1;
@@ -48,3 +53,9 @@ jumpLabel:chenReady -when=autumnDate==3;
 陈映禾:算。发原图，评委证得用。
 label:chenReady;
 changeScene:third-chen.txt;
+label:shen;
+jumpLabel:introduced -when=shenBond>0;
+setVar:shenBond=1;
+label:introduced;
+setVar:shenBond=shenBond + 1;
+changeScene:third-shen.txt;

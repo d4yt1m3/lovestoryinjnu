@@ -1,0 +1,56 @@
+setVar:campusScene=28;
+bgm:october.mp3 -volume=46;
+changeBg:ginkgo.webp -next;
+:第三章　最后一颗柠檬糖  ·  沈予安
+:银杏树下，别的摊位都在发糖。沈予安面前只有三个纸杯，一颗糖，还有张写着「欢迎反悔」的纸牌。
+changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-smile.webp -eyesClose=shen-yuan-smile-blink.webp -next;
+沈予安:来得正好。我出题，你赢了，最后一颗给你。
+我:其他的都被赢走了？
+沈予安:中午没吃饭。被我吃了。
+:她把糖藏在一只杯子底下，调换了好几次位置。我指着最左边那只。
+沈予安:我知道糖在哪儿。现在我一定会从你没选的两只里，给你揭开一只空杯。然后一定问你，要不要换。
+:她揭开中间那只。空的。
+沈予安:换吗？
+choose:换到右边那只:swap|守着左边这只:stay;
+label:swap;
+setVar:shenCup=1;
+setVar:shenBond=shenBond + 1;
+:右边的纸杯下面，一颗柠檬糖滚到了我手心。
+我:第一次选错的机会有三分之二。只要一开始错了，换就能赢。
+沈予安:答得好快。你们大二的都这样吗？
+我:也有比我慢的。比如去年冬天的我，和室友拿三个泡面桶试了半宿。
+jumpLabel:lemon;
+label:stay;
+setVar:shenCup=2;
+setVar:shenBond=shenBond + 2;
+:我掀开左边的杯子。空的。予安把右边那颗糖剥开，往嘴里一送。
+沈予安:现在后悔了吗？
+我:从概率上说，换了能有三分之二的机会赢。从你中午没吃饭这件事上说，我觉得还是给你吧。
+changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-shy.webp -eyesClose=shen-yuan-shy-blink.webp -next;
+沈予安:……含着糖的时候，不许突然说这种话。
+label:lemon;
+changeFigure:none -next;
+:我去隔壁买了两个饭团。回来时，她已经把纸杯收了，正蹲在树下捡一地被风吹跑的答题纸。
+changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-smile.webp -eyesClose=shen-yuan-smile-blink.webp -next;
+沈予安:帮我压着。今天我还问了大家第二个问题。
+:「如果明天放一天假，没人知道你去了哪儿，你会做什么？」
+我:睡觉，去南长街，回家看狗……这张怎么空着？
+沈予安:我的。我想了一个中午，只想到把下周的作业提前写了。
+我:那你真的想写吗？
+沈予安:想。可是写完了呢？
+:她低下头，把饭团的包装袋展得很平。
+沈予安:我高三的时候特别想上大学。那时候觉得，来了以后，我肯定知道自己想干什么。
+我:我比你早来一年。上周选公选课，还给我妈打了二十分钟电话。
+沈予安:选了什么？
+我:羽毛球。因为我妈说，你先下楼活动活动。
+changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-shy.webp -eyesClose=shen-yuan-shy-blink.webp -next;
+:她笑得手里的饭团都快散了。低头在那张纸上写了几笔，递给我。
+:「去看一个人打羽毛球。」
+我:先说好，我发球十次有八次过不了网。
+沈予安:我猜到了。
+我:这也能算出来？
+沈予安:嗯。我想去看的又不是球。
+changeFigure:none -next;
+:第三章完  ·  欢迎反悔
+setVar:novemberDate=4;
+changeScene:invite-fourth.txt;

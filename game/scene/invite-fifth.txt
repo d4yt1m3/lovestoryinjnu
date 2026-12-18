@@ -19,9 +19,14 @@ jumpLabel:chenDone;
 label:chenCall;
 陈映禾:春天的第一张，我想跟你一起拍。明天相机归我，地点你挑。
 label:chenDone;
+jumpLabel:shenCall -when=shenBond>6;
+jumpLabel:shenDone;
+label:shenCall;
+沈予安:新课表印好了。这次有一格，我想等你来了再填。
+label:shenDone;
 :这一次，我想认真想一想，那个「她」是谁。
 :接下来进入她的结局篇。见面以后，仍然可以选择恋人或挚友。
-choose:回东门见许知夏:xu|去听林晚晴的朗读会:lin|和陈映禾拍双人照:chen;
+choose:回东门见许知夏:xu|去听林晚晴的朗读会:lin|和陈映禾拍双人照:chen|去教室见沈予安:shen;
 label:xu;
 setVar:xuBond=xuBond + 1;
 jumpLabel:xuReady -when=winterDate==1;
@@ -87,3 +92,10 @@ label:chenClose;
 label:chenMeet;
 setVar:springDate=3;
 changeScene:fifth-chen.txt;
+label:shen;
+jumpLabel:introduced -when=shenBond>0;
+setVar:shenBond=1;
+label:introduced;
+setVar:shenBond=shenBond + 1;
+setVar:springDate=4;
+changeScene:fifth-shen.txt;

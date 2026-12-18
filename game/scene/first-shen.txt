@@ -1,0 +1,55 @@
+setVar:campusScene=26;
+changeBg:avenue-afternoon.webp -next;
+:中午十二点二十九，沈予安从食堂二楼跑下来，朝我举起一个纸袋。
+changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-smile.webp -eyesClose=shen-yuan-smile-blink.webp -next;
+沈予安:出来吃。里面好多人等座位，我看一眼书就忍不住想掏笔，怕坐到晚饭。
+我:你先吃，我帮你拿。
+:袋子还在她手里。我接过的是一本书、两支笔、一盒回形针，还有一张折成八层的纸。
+:本子角上，一只小乌龟正在爬坡。旁边是圆滚滚的一行字，「今天就算爬到这儿也很好」。
+沈予安:我爸画的。每次翻到它，我就知道该歇一歇了。
+沈予安:对了，最上面那张，你先别打开。
+我:好。
+:她捧着蛋挞，看了我好一会儿。
+沈予安:……你都不好奇吗？
+我:我在等你咽下去。怕你急着解释。
+changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-shy.webp -eyesClose=shen-yuan-shy-blink.webp -next;
+:她背过身去，肩膀一耸一耸。过了一会儿，塞给我半个还热着的蛋挞。
+沈予安:打开吧。先猜猜十六页的小册子，第一页和哪一页印在同一面？
+:我展开纸。最外面那张，左边十六，右边一。下一面是二和十五。
+我:加起来都是十七。
+changeFigure:shen-yuan-smile.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-smile.webp -eyesClose=shen-yuan-smile-blink.webp -next;
+沈予安:我昨天拿宿舍的宣传册试了一晚上。后来我室友说，予安，你能不能给我留一本没拆过的。
+我:那你今天带了几本来？
+沈予安:一本。想找个人听我讲，为什么总是十七。
+choose:把纸折回去，当她的第一个学生:student|用餐巾纸折一本八页的小书:book;
+label:student;
+setVar:shenFirst=1;
+setVar:shenBond=shenBond + 2;
+我:沈老师，我有个要求。我没点头以前，不许说「显然」。
+:她很郑重地点了一下头。
+沈予安:好。从最外面往里，每翻过一张，左边少一，右边多一。显……
+:她咬住嘴唇。我赶紧点头。
+沈予安:你刚才根本没看纸！
+我:我看老师讲得挺好的。
+jumpLabel:bell;
+label:book;
+setVar:shenFirst=2;
+setVar:shenBond=shenBond + 1;
+:我折了本巴掌大的小书，在第一页写上「一」，最后一页写上「八」。
+我:这回加起来是九。你看，中间这两页正好四和五。
+沈予安:第四页沾了蛋挞渣。第五页也是。
+我:实验证据充分。
+:她把小书装进透明笔袋，和一排削得整整齐齐的铅笔放在一起。
+label:bell;
+changeFigure:shen-yuan-shy.webp -duration=220 -animationFlag=on -eyesOpen=shen-yuan-shy.webp -eyesClose=shen-yuan-shy-blink.webp -next;
+沈予安:其实今天第一节课，老师问谁愿意上去讲例题。我一直在底下举手。
+我:没叫到你？
+:她把手缩到膝盖旁边，悄悄举起一根指头。
+沈予安:举到这儿。
+我:下次要不要我来旁听？坐第一排，负责点头。
+沈予安:那你得把课表给我一份。
+我:查我有没有空？
+沈予安:嗯。我也想知道，你有没有哪一格是粉色的。
+changeFigure:none -next;
+:午休结束前，我往自己的课表上涂了第一小块粉色。周三，十二点半。我拍了张照发给她。
+changeScene:first-chen.txt;

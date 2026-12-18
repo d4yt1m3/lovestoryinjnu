@@ -5,9 +5,10 @@
 .Title_main::before {
   content:"";position:absolute;inset:0;
   background:linear-gradient(90deg,#fffdf7ed, #fff8f1bd 21%, transparent 43%),
-    url('./figure/xu-zhixia-smile.webp') 37% 100% / auto 91% no-repeat,
-    url('./figure/lin-wanqing-smile.webp') 115% 100% / auto 98% no-repeat,
-    url('./figure/chen-yinghe-smile.webp') 73% 100% / auto 87% no-repeat;
+    url('./figure/xu-zhixia-smile.webp') 30% 100% / auto 86% no-repeat,
+    url('./figure/lin-wanqing-smile.webp') 95% 100% / auto 94% no-repeat,
+    url('./figure/chen-yinghe-smile.webp') 63% 100% / auto 81% no-repeat,
+    url('./figure/shen-yuan-smile.webp') 122% 100% / auto 85% no-repeat;
 }
 .Title_main .Title_buttonList {padding:370px 0 0 300px;background:none!important}
 .Title_buttonList::before {
