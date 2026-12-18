@@ -114,4 +114,8 @@ changeBg:road-night.webp -next;
 许知夏:忘了跟你说。拆下来的第一版，你要不要留个纪念？
 :我把它接过来。歪了的二楼靠窗那一桌，坐着两只捧红薯的兔子。
 :第四章完  ·  空白的一格
+jumpLabel:nextSeason -when=firstVisit>0;
 changeScene:fifth-xu.txt;
+label:nextSeason;
+setVar:winterDate=1;
+changeScene:invite-fifth.txt;

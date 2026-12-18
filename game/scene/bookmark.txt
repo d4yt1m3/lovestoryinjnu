@@ -1,6 +1,6 @@
 setVar:campusScene=5;
 changeBg:road-night.webp -next;
-:第二天，傍晚六点五十二分。图书馆门口。
+:傍晚六点五十二分。图书馆门口。
 :隔着一排自行车，我看见晚晴学姐把书从包里拿出来，又放回去。
 :第三次拿出来时，她终于看见了我。
 changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
@@ -59,5 +59,9 @@ changeFigure:lin-wanqing-smile.webp -duration=165 -animationFlag=on -eyesOpen=li
 我:怕我读得太快？
 林晚晴:嗯。明天我还想跟你从这一页接着看。
 changeFigure:none -next;
+jumpLabel:group -when=firstVisit>0;
 :第一章完  ·  还差一行
 changeScene:walk-lin.txt;
+label:group;
+:回寝室时，四人群已经改名了。新群名叫「离交稿还有二十一天」。
+changeScene:binding.txt;

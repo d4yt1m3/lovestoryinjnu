@@ -56,7 +56,9 @@ changeFigure:lin-wanqing-smile.webp -duration=165 -animationFlag=on -eyesOpen=li
 林晚晴:嗯。你帮我看看，能不能跟寄信的人商量一下，再宽限几天。
 :「林晚晴，等到明年银杏黄的时候，你的小说总该写完了吧。」
 :落款旁边画着一扇窗。窗框上趴着一个小人，一头长发垂到楼下。
+jumpLabel:unseen -when=autumnDate==1;
 jumpLabel:window -when=photoSpot==4;
+label:unseen;
 林晚晴:去年秋天，我总坐在图书馆左起第三扇窗边。写一会儿，发一会儿呆。
 jumpLabel:finish;
 label:window;
@@ -114,4 +116,8 @@ changeFigure:none -next;
 林晚晴:……怎么啦？
 我:我饿了。还有，明天记得带上那几张空白纸。
 :第三章完  ·  头一位读者
+jumpLabel:nextSeason -when=firstVisit>0;
 changeScene:fourth-lin.txt;
+label:nextSeason;
+setVar:novemberDate=2;
+changeScene:invite-fourth.txt;

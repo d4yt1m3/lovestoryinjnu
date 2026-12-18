@@ -1,0 +1,51 @@
+changeFigure:none -next;
+setVar:campusScene=1;
+setVar:sharedMonth=3;
+changeBg:road-night.webp -next;
+:期末的日历上，我用红笔圈出了三个日期。总得从复习里偷出半天，去见一个想见的人。
+jumpLabel:xuCall -when=xuBond>5;
+jumpLabel:xuDone;
+label:xuCall;
+许知夏:我偷偷量了下，校车站那张凳子能坐两个人。书包得放腿上。
+label:xuDone;
+jumpLabel:linCall -when=linBond>5;
+jumpLabel:linDone;
+label:linCall;
+林晚晴:我今天总算写完了。赶在我把它划掉之前，来读给我听吧。
+label:linDone;
+jumpLabel:chenCall -when=chenBond>5;
+jumpLabel:chenDone;
+label:chenCall;
+陈映禾:我妈问我是不是交了个特别会讲笑话的朋友。你哪天有空，我想拍张证据。
+label:chenDone;
+:我把笔尖落在其中一个圈里。
+choose:陪知夏等放假前的校车:xu|找晚晴改完最后一稿:lin|陪映禾去车站拍照:chen;
+label:xu;
+setVar:xuBond=xuBond + 1;
+jumpLabel:xuReady -when=novemberDate==1;
+许知夏:你还欠我一页！九月欠到十二月，利息算多少？
+:她发来一本摊开的周历。第一页是银杏叶做裙子的兔子，裙摆底下，两只左脚。
+我:利息算我每周补一张照片？
+许知夏:成交。咱们就把聊天记录当底稿吧。不开心的事也可以往里发。
+label:xuReady;
+changeScene:fourth-xu.txt;
+label:lin;
+setVar:linBond=linBond + 1;
+jumpLabel:linReady -when=novemberDate==2;
+林晚晴:我寄给自己的信，能不能请你拆？
+:信封里是一张画着两个小人的卡片，还有半篇没有结尾的小说。小姑娘在馄饨店等妈妈下班。
+我:那我读完，能去第三扇窗边找作者吗？
+林晚晴:可以。带上橡皮。她改结尾改得有点费。
+label:linReady;
+changeScene:fourth-lin.txt;
+label:chen;
+setVar:chenBond=chenBond + 1;
+jumpLabel:chenReady -when=novemberDate==3;
+陈映禾:还记得我十一月的摄影展吗？
+我:没赶上。撤展那天我去看，只剩个消防栓。
+:她发来一张现场照。整面墙贴满了小人，角落里还空着一小格。
+我:给我留的？
+陈映禾:嗯。现在补交也行。
+:我用手机画了个火柴人。她说画得真好，转头就发给了她妈妈。
+label:chenReady;
+changeScene:fourth-chen.txt;

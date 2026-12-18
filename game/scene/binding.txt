@@ -1,0 +1,80 @@
+setVar:campusScene=1;
+changeBg:classroom-afternoon.webp -next;
+:九月底，群名终于变成「离交稿还有四十分钟」。
+:我们四个围在讲台边，盯着手工书的最后一页。
+changeFigure:xu-zhixia-smile.webp -duration=220 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
+许知夏:你们有没有觉得，这只兔子有一点点……扁？
+陈映禾:它刚才还好好的。
+林晚晴:刚才我没把书合上。
+:学姐又合了一次。兔子从书缝里探出半个脑袋，啪地一声，耳朵折了。
+许知夏:啊！别试了！它知道错了！
+changeFigure:chen-yinghe-smile.webp -duration=220 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
+陈映禾:等一下。你们谁有创可贴？
+我:纸割到手了？
+陈映禾:给它。工伤。
+:我还真从钱包里摸出一片。三个人凑过来看，包装上印着一行小字，防水，透气，肤色。
+changeFigure:lin-wanqing-smile.webp -duration=220 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
+林晚晴:要不要让耳朵留在外面？合起来，正好可以当书签。
+许知夏:那得有个往外钻的理由。最后一页写了什么？
+:我翻开本子。我们各自写了一句话，四行字挤在一块儿。
+jumpLabel:lake -when=firstVisit==1;
+jumpLabel:thread -when=firstVisit==2;
+:「两块五的合照。」最后那个句号被谁改成了一个小镜头。
+陈映禾:还差一张。下次我要拍到整张脸。
+jumpLabel:fix;
+label:lake;
+:「七点二十。」那个零上头长了两只长耳朵。
+许知夏:现在改七点十五啦。多出来的五分钟，是给猫的。
+我:可那只猫这礼拜一次都没来。
+许知夏:……你又没少来。
+jumpLabel:fix;
+label:thread;
+:「希望这本小说，能连载得久一点。」旁边一行小字，「已向作者转达。」
+我:你认识作者？
+林晚晴:从今天起认识了。你写的，自己负责连载。
+label:fix;
+changeFigure:none -next;
+:晚晴把剪刀和胶水往中间一推。离交稿还有三十七分钟，足够给兔子找个去处。
+choose:陪知夏剪一扇能推开的小窗:paper|和晚晴给兔子续写一句:line|借映禾的镜头拍窗外:focus;
+label:paper;
+setVar:workshop=1;
+setVar:xuBond=xuBond + 2;
+changeFigure:xu-zhixia-smile.webp -duration=220 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
+:知夏握着剪刀，我替她转动硬纸。拐到最后一个角，她突然停住了。
+许知夏:学长，你怎么知道我要往哪边剪？
+我:你一紧张，嘴巴就先往那边歪了。
+changeFigure:xu-zhixia-shy.webp -duration=220 -animationFlag=on -eyesOpen=xu-zhixia-shy.webp -eyesClose=xu-zhixia-shy-blink.webp -next;
+:她把嘴抿成一条直线。我转错了方向。
+许知夏:……好吧。你看。只准看一小会儿。
+jumpLabel:done;
+label:line;
+setVar:workshop=2;
+setVar:linBond=linBond + 2;
+changeFigure:lin-wanqing-smile.webp -duration=220 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
+我:「兔子竖起耳朵，听见有人在叫它。」
+林晚晴:谁在叫？
+我:还没想好。要不你读一遍，我听听？
+:她凑到我耳边，念了我的名字。
+changeFigure:lin-wanqing-shy.webp -duration=220 -animationFlag=on -eyesOpen=lin-wanqing-shy.webp -eyesClose=lin-wanqing-shy-blink.webp -next;
+林晚晴:听清了吗？听不清的话，我可以再叫一次。
+我:……等一下。我刚才把自己的名字写上去了。
+jumpLabel:done;
+label:focus;
+setVar:workshop=3;
+setVar:chenBond=chenBond + 2;
+changeFigure:chen-yinghe-smile.webp -duration=220 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
+:我把镜头对准窗外。玻璃里，映禾正踮着脚看我怎么构图。
+我:陈老师，往左半步。
+陈映禾:我又不挡窗户。
+:快门响了。玻璃上的小圆脸稳稳落在两只兔耳朵中间。
+changeFigure:chen-yinghe-shy.webp -duration=220 -animationFlag=on -eyesOpen=chen-yinghe-shy.webp -eyesClose=chen-yinghe-shy-blink.webp -next;
+陈映禾:这张不许交。再拍一张。
+我:刚才那张删了？
+陈映禾:发我。原图。
+label:done;
+changeFigure:none -next;
+:交稿前三分钟，我们把书塞进了展柜。兔子两只耳朵露在外面，隔着玻璃，冲路过的人招手。
+:第二天去看，柜门上贴着一张便签。「请问这本能借吗？」
+:底下三种笔迹，写的全是「能」。
+:第一章完  ·  一本书的四个作者
+changeScene:invite-october.txt;

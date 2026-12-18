@@ -1,7 +1,7 @@
 setVar:campusScene=19;
 bgm:september.mp3 -volume=50;
 changeBg:avenue-afternoon.webp -next;
-:第一章　少了一个人  ·  陈映禾
+:梧桐道  ·  少了一个人
 :周三下午四点四十九。我把打好勾的照片递给陈映禾。
 changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
 陈映禾:你怎么两个都勾了？
@@ -68,5 +68,9 @@ changeBg:road-night.webp -next;
 陈映禾:我刚刚看了五分钟。
 我:那要不要删？
 陈映禾:我在想，下次得找把大点的勺子。
+jumpLabel:evening -when=firstVisit>0;
 :第一章完  ·  十六个人
 changeScene:october-chen.txt;
+label:evening;
+:六点半，映禾去冲洗店取相纸。我拿着她塞给我的薄荷糖，拐上了通往图书馆的小路。
+changeScene:bookmark.txt;

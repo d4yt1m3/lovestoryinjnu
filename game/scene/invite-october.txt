@@ -1,0 +1,31 @@
+changeFigure:none -next;
+setVar:campusScene=1;
+setVar:sharedMonth=1;
+changeBg:osmanthus-path.webp -next;
+:十月，第一阵桂花香飘进宿舍。课表空出来的那一格，终于能拿来做点自己喜欢的事。
+jumpLabel:xuCall -when=xuBond>3;
+jumpLabel:xuDone;
+label:xuCall;
+许知夏:学长，折页上留了个空，刚好放得下一张你拍的照片。
+label:xuDone;
+jumpLabel:linCall -when=linBond>3;
+jumpLabel:linDone;
+label:linCall;
+林晚晴:刚才在书里发现一根猫毛。还书的时候，能不能连猫一起带来？
+label:linDone;
+jumpLabel:chenCall -when=chenBond>3;
+jumpLabel:chenDone;
+label:chenCall;
+陈映禾:我给你留了块满电的电池。今天允许你浪费三百次快门。
+label:chenDone;
+:我打开通讯录。这个月，想约谁一起出去？
+choose:给知夏的折页拍封面:xu|带上借的书去找晚晴:lin|去小蠡湖找映禾学摄影:chen;
+label:xu;
+setVar:xuBond=xuBond + 1;
+changeScene:walk-xu.txt;
+label:lin;
+setVar:linBond=linBond + 1;
+changeScene:walk-lin.txt;
+label:chen;
+setVar:chenBond=chenBond + 1;
+changeScene:october-chen.txt;

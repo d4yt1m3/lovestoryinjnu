@@ -81,4 +81,8 @@ changeFigure:chen-yinghe-shy.webp -duration=165 -animationFlag=on -eyesOpen=chen
 陈映禾:那你先别放下来。我想看看，你左眼里能不能照到我。
 changeFigure:none -next;
 :第二章完  ·  没闭上的左眼
+jumpLabel:nextSeason -when=firstVisit>0;
 changeScene:third-chen.txt;
+label:nextSeason;
+setVar:autumnDate=3;
+changeScene:invite-third.txt;

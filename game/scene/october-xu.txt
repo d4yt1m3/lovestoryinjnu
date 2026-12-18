@@ -208,4 +208,8 @@ label:original;
 :到宿舍才发现，原稿背面还有一行字。
 :「下周五，不用带相机。你来就好。」
 :第二章完  ·  一张纸的距离
+jumpLabel:nextSeason -when=firstVisit>0;
 changeScene:third-xu.txt;
+label:nextSeason;
+setVar:autumnDate=1;
+changeScene:invite-third.txt;

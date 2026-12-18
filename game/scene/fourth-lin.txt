@@ -7,11 +7,16 @@ changeFigure:lin-wanqing-smile.webp -enter=enter-from-left-v2 -animationFlag=on 
 林晚晴:你猜这次是第几个结尾？
 我:第十二个。上个星期你写了两个，上上个星期的那个，活了四十分钟。
 林晚晴:四十三分钟。吃完饭才划掉的。
+jumpLabel:rememberlinMail -when=linMail>0;
+:从她把信交给我的那天起，每逢她发来新结尾，我就到第三扇窗边去找她。
+jumpLabel:resumelinMail;
+label:rememberlinMail;
 jumpLabel:today -when=linMail==2;
 :十一月那晚，她把画着两个小人的卡片塞进稿子里。从那以后，我们每周都先去吃饭，再到第三扇窗边动笔。
 jumpLabel:deadline;
 label:today;
 :她说到做到。领信那天的四点二十，她从我身边借过，往靠窗的位置一坐，再也没逃过一次。
+label:resumelinMail;
 label:deadline;
 :今天那张桌子有人备考。我们只好抱着稿子，去找文学社的教室。
 我:春季刊什么时候截稿？
@@ -111,4 +116,8 @@ changeFigure:lin-wanqing-shy.webp -duration=165 -animationFlag=on -eyesOpen=lin-
 :是那颗一直没舍得吃的薄荷糖。糖纸上，细细地写着「头一位读者」。
 林晚晴:开春以后，陪我去趟湖边好吗？我想把它念给一个人听。
 :第四章完  ·  不放葱
+jumpLabel:nextSeason -when=firstVisit>0;
 changeScene:fifth-lin.txt;
+label:nextSeason;
+setVar:winterDate=2;
+changeScene:invite-fifth.txt;

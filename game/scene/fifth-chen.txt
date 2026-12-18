@@ -4,6 +4,11 @@ changeBg:spring.webp -next;
 :第五章　延时十秒  ·  陈映禾
 :三月，小蠡湖边。地上一截粉笔线，线上两个小叉。陈映禾说，只要站在这里，就不会把身后的桥挡住。
 changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
+jumpLabel:rememberchenWinter -when=chenWinter>0;
+陈映禾:定十秒吧。够我从相机后面跑到你身边了。
+我:那我也往你那边走几步。
+jumpLabel:resumechenWinter;
+label:rememberchenWinter;
 我:这次还是二十秒？
 陈映禾:十秒。上次有十秒钟不知道该干吗，站得像等红灯。
 jumpLabel:scarf -when=chenWinter==1;
@@ -17,6 +22,7 @@ label:scarf;
 我:万一哪天在路上碰到了呢？夹了一个月，今天总算碰到了。
 :她低头摆弄了两下，把夹子别回我领口。
 陈映禾:再借你一个月。
+label:resumechenWinter;
 label:timer;
 changeFigure:none -next;
 :映禾按下快门，跑到我旁边，站好。红灯闪了两下，熄了。

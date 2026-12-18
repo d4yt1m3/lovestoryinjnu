@@ -74,6 +74,7 @@ changeFigure:none -next;
 choose:叶柄朝下，做一把伞:umbrella|叶柄朝上，做一条裙子:skirt;
 label:umbrella;
 setVar:xuLeaf=1;
+setVar:xuBond=xuBond + 2;
 :我把黄叶撑在兔子头顶。知夏在伞沿上添了三滴雨。
 我:晴得这么好，哪来的雨？
 许知夏:借我用一下嘛。
@@ -84,6 +85,7 @@ setVar:xuLeaf=1;
 jumpLabel:book;
 label:skirt;
 setVar:xuLeaf=2;
+setVar:xuBond=xuBond + 1;
 :我用叶柄给兔子束了个腰。她把纸翘起来，裙摆就跟着翘起来。
 许知夏:糟了。
 我:贴歪了？
@@ -111,4 +113,8 @@ changeBg:road-night.webp -next;
 许知夏:说了你不用带相机，又没说我不能带。
 :那张照片后来贴进了第一个周五的格子。仔细看，地上有两个人的影子。
 :第三章完  ·  星期五不许空
+jumpLabel:nextSeason -when=firstVisit>0;
 changeScene:fourth-xu.txt;
+label:nextSeason;
+setVar:novemberDate=1;
+changeScene:invite-fourth.txt;

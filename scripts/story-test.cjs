@@ -4,6 +4,9 @@ const assert = require('node:assert/strict');
 const scenes = new Map();
 const totals = new Map();
 const visited = new Set();
+const rotations = new Set();
+const invitations = new Set();
+const routes=['xu','lin','chen'];
 for (const file of fs.readdirSync('game/scene')) {
   const lines = fs.readFileSync('game/scene/'+file,'utf8').trim().split(/\r?\n/);
   const labels = new Map();
@@ -18,40 +21,50 @@ for (const file of fs.readdirSync('game/scene')) {
       assert(fs.existsSync('dist/game/'+folder+'/'+asset[2]),asset[2]);
     }
   });
-  scenes.set(file,{lines,labels});
+  const ops = lines.map(line=>{
+    const [cmd,cond]=line.replace(/;$/,'').split(' -when=');
+    const [action,...args]=cmd.split(':');
+    if(!['jumpLabel','changeScene','choose','setVar','unlockCg','end'].includes(action))return null;
+    const target=args[0] || '';
+    const test=cond && /^(\w+)(==|>)(\d+)$/.exec(cond);
+    if(cond)assert(test,cond);
+    const [key,expr='']=target.split('=');
+    const [a,b]=expr.split(' + ');
+    return {action,target,test,key,a,b,choices:action==='choose'?args.join(':').split('|').map(opt=>opt.split(':')[1]):null};
+  });
+  scenes.set(file,{ops,labels});
 }
 function play(file,pc,v,quick,steps=0){
   visited.add(file);
-  const {lines,labels}=scenes.get(file);
+  const {ops,labels}=scenes.get(file);
   function address(name){
     const n = labels.get('label:'+name+';');
     assert.notEqual(n,undefined,file+' missing '+name);
     return n;
   }
-  for(;pc<lines.length;pc++){
+  for(;pc<ops.length;pc++){
     assert(++steps<2000,'possible loop in '+file);
-    const [cmd,cond]=lines[pc].replace(/;$/,'').split(' -when=');
-    if(cond){
-      const [,key,op,value]=/^(\w+)(==|>)(\d+)$/.exec(cond);
-      if(!(op==='>'?v[key]>+value:v[key]===+value))continue;
+    if(!ops[pc])continue;
+    const {action,target,test,key,a,b,choices}=ops[pc];
+    if(test){
+      const [,name,op,value]=test;
+      if(!(op==='>'?v[name]>+value:v[name]===+value))continue;
     }
-    const [action,...args]=cmd.split(':');
-    const target=args[0];
-    if(action==='jumpLabel')pc=address(target);
+    if(action==='jumpLabel'){
+      if(file.startsWith('invite-') && target.endsWith('Call'))invitations.add(file+target);
+      pc=address(target);
+    }
     if(action==='changeScene')return play(target,0,v,quick,steps);
     if(action==='choose'){
-      for(const opt of args.join(':').split('|')){
-        const to=opt.split(':')[1];
+      for(const to of choices){
         if(to.endsWith('.txt'))play(to,0,{...v},quick,steps);
         else play(file,address(to),{...v},quick,steps);
       }
       return;
     }
     if(action==='setVar'){
-      const [key,expr]=target.split('=');
-      const [a,b]=expr.split(' + ');
       v[key]=b?v[a]+Number(b):Number(a);
-      assert(Number.isFinite(v[key]),cmd);
+      assert(Number.isFinite(v[key]),target);
     }
     if(action==='unlockCg'&&target.includes('finale'))v.cg=target.split('-')[0];
     if(action==='end'){
@@ -59,12 +72,17 @@ function play(file,pc,v,quick,steps=0){
       assert(['xu','lin','chen'].includes(route) && [1,2].includes(ending));
       assert.equal(v.cg,ending===1?route:undefined);
       assert.equal(v.campusScene,{xu:16,lin:17,chen:24}[route]);
-      if(route==='chen'){
-        assert.equal(!v.chenFirst,quick);
-        assert(v.chenShot && v.chenPrint && v.chenWinter);
+      const dates=[v.autumnDate,v.novemberDate,v.winterDate];
+      const events=[['xuHand','linTake','chenShot'],['xuLeaf','linMail','chenPrint'],['xuWinter','linProof','chenWinter']];
+      if(quick){
+        for(const event of events)assert(v[event[routes.indexOf(route)]]);
       }else{
-        assert.equal(!v[route+'Memory'],quick);
-      assert(v[route==='xu'?'xuLeaf':'linMail']&&v[route==='xu'?'xuWinter':'linProof']);
+        assert(v.xuMemory && v.linMemory && v.chenFirst && v.workshop);
+        assert.equal(routes[v.springDate-1],route);
+        for(let i=0;i<3;i++){
+          for(let j=0;j<3;j++)assert.equal(!!v[events[i][j]],dates[i]===j+1);
+        }
+        rotations.add(''+v.firstVisit+v.workshop+v.autumnDate+v.novemberDate+v.winterDate+v.springDate+ending);
       }
       const id=(quick?'october':'full')+' '+route+' '+ending;
       totals.set(id,(totals.get(id)||0)+1);
@@ -77,4 +95,6 @@ play('start.txt',0,{},false);
 for(const id of ['xu','lin','chen'])play('october-'+id+'.txt',0,{photoSpot:0},true);
 assert.equal(visited.size,scenes.size);
 assert.equal(totals.size,12);
+assert.equal(invitations.size,12,'Every heroine can initiate a date in each season');
+assert.equal(rotations.size,3**6*2,'A prior choice blocked a later invitation or ending');
 console.log(Object.fromEntries(totals));

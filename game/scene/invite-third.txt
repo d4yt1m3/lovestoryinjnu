@@ -1,0 +1,50 @@
+changeFigure:none -next;
+setVar:campusScene=1;
+setVar:sharedMonth=2;
+changeBg:ginkgo.webp -next;
+:十一月，四人群收到一条招募消息。「周五活动，急招一名机动志愿者。」
+jumpLabel:xuCall -when=xuBond>4;
+jumpLabel:xuDone;
+label:xuCall;
+许知夏:先别报名！我想把你借走一下午。本人来就行，别的什么都不用带。
+label:xuDone;
+jumpLabel:linCall -when=linBond>4;
+jumpLabel:linDone;
+label:linCall;
+林晚晴:第三扇窗底下有两个信箱。我一直在想，你会投哪一个。
+label:linDone;
+jumpLabel:chenCall -when=chenBond>4;
+jumpLabel:chenDone;
+label:chenCall;
+陈映禾:有几张舍不得删的照片。你过来的话，我可以让你看。但你不许笑。
+label:chenDone;
+:报名表的最后一栏是「想去的摊位」。
+choose:帮知夏捡银杏叶:xu|陪晚晴在信箱旁值班:lin|去给映禾的摄影展选片:chen;
+label:xu;
+setVar:xuBond=xuBond + 1;
+jumpLabel:xuReady -when=autumnDate==1;
+许知夏:你来得正好，帮我看看这个。
+:知夏把书展上发给新生的折页塞进我手里。一辆自行车，两只煎鸡蛋当轮子。
+我:许老师，画到这儿的时候是不是有点饿？
+许知夏:饿得把原稿背面也写满了。你翻过来。
+:「周五，银杏树下。空手来，不用带相机。工资奶茶一杯。」
+label:xuReady;
+changeScene:third-xu.txt;
+label:lin;
+setVar:linBond=linBond + 1;
+jumpLabel:linReady -when=autumnDate==2;
+林晚晴:值班有福利，发你一张声音明信片。
+:她发来一段录音。有人翻书，有人从远处跑来，接着，书页又往回翻了一张。
+我:怎么还往回读？
+林晚晴:有个人来还书了。我没看进去。
+label:linReady;
+changeScene:third-lin.txt;
+label:chen;
+setVar:chenBond=chenBond + 1;
+jumpLabel:chenReady -when=autumnDate==3;
+陈映禾:应聘评委要先交一张作业。打开相册，十月最后一张风景照，不许挑。
+:我翻到月底。拍的是下课路上的晚霞，刚好有辆自行车从中间穿过去。
+我:这个也算？
+陈映禾:算。发原图，评委证得用。
+label:chenReady;
+changeScene:third-chen.txt;

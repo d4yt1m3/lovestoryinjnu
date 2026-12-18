@@ -50,12 +50,22 @@ changeBg:avenue-afternoon.webp -next;
 我:出第三卷了？上回去书店，店员还说作者休刊呢。
 changeFigure:lin-wanqing-shy.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=lin-wanqing-shy.webp -eyesClose=lin-wanqing-shy-blink.webp -next;
 林晚晴:我自己写的。只有一本。还有好几页没填。
+jumpLabel:rememberlinSound -when=linSound>0;
+:第一页是一张图书馆的借阅单，日期停在去年九月。背面贴着一片银杏叶。
+jumpLabel:resumelinSound;
+label:rememberlinSound;
 :第一页夹着我们在湖边的两张半截明信片。再往后是两张电影票、一支用到只剩笔头的铅笔，还有一小块糖纸。
+label:resumelinSound;
+jumpLabel:rememberlinMail -when=linMail>0;
+:再往后翻，是我给她写的第一张读者回信。
+jumpLabel:resumelinMail;
+label:rememberlinMail;
 jumpLabel:past -when=linMail==1;
 :那张寄给明天的卡片也在。最下面多了行小字，「作者没有逃跑。读者也没有。」
 jumpLabel:today;
 label:past;
 :窗框底下的两个小人，这回牵上了手。
+label:resumelinMail;
 label:today;
 :我翻到最后一页。收件人一栏空着，日期已经填好，正是今天。
 林晚晴:今年多了一只信箱。你想跟今天的我说什么？

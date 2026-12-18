@@ -50,5 +50,6 @@ changeFigure:chen-yinghe-shy.webp -duration=165 -animationFlag=on -eyesOpen=chen
 changeFigure:none -next;
 :回去以后我才发现，她在照片背面写的是「明天可以一起吃晚饭吗」。
 :底下画了两个小方框。一个写「可以」，另一个写「可以，想吃面」。
-:序章完  ·  两块五的合照
-changeScene:first-chen.txt;
+setVar:firstVisit=3;
+setVar:chenBond=chenBond + 1;
+changeScene:invitations.txt;

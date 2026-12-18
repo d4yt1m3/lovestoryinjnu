@@ -79,4 +79,8 @@ changeBg:ginkgo.webp -next;
 :她把梯子一放，指着眼镜框里两粒亮晶晶的光点。
 陈映禾:上次在她们宿舍楼下拍的。玻璃门，能照到我。
 :第三章完  ·  两寸的陈映禾
+jumpLabel:nextSeason -when=firstVisit>0;
 changeScene:fourth-chen.txt;
+label:nextSeason;
+setVar:novemberDate=3;
+changeScene:invite-fourth.txt;

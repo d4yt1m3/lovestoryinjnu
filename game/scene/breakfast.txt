@@ -1,6 +1,7 @@
 setVar:campusScene=4;
 changeBg:avenue-afternoon.webp -next;
-:第二天，早上七点零六分。
+:第一章　同一天的三次碰面
+:周三，早上七点零六分。我还完马甲，口袋里多了一张志愿服务回执。
 :拐过第三棵梧桐树，我终于明白了，为什么从宿舍到食堂这段五分钟的路，知夏能画满一整张纸。
 :她把每一只可能遇见的猫都标了出来。
 我:橘白，左耳缺个小角……嗯，对上了。
@@ -71,5 +72,9 @@ setTransform:{"position":{"x":0,"y":42}} -target=fig-center -duration=360 -next;
 我:嗯？
 许知夏:想带你绕个远路。还有一只猫，你今天没见到。
 changeFigure:none -next;
+jumpLabel:afternoon -when=firstVisit>0;
 :第一章完  ·  明天七点十五
 changeScene:walk-xu.txt;
+label:afternoon;
+:走到教室才发现，回执背面多了一只打哈欠的小猫，抱着一块「七点十五」的牌子。
+changeScene:first-chen.txt;
