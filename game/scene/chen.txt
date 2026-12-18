@@ -1,0 +1,54 @@
+setVar:campusScene=18;
+bgm:september.mp3 -volume=52;
+changeBg:clubs-afternoon.webp -next;
+:摄影社收摊了。遮阳棚下只剩下一个纸箱，两只从纸箱后面伸出来的手，和一声闷响。
+changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
+陈映禾:完了。
+我:镜头磕了？
+陈映禾:我的头。镜头放包里了。
+我:那就好。
+:她推了推滑到鼻尖的圆眼镜。
+我:……我重新说。
+陈映禾:晚了。人工智能专业在人类情感这一项，扣两分。
+我:你怎么知道我是哪个学院的？
+陈映禾:你胸牌写着呢。还有，刚刚那句话，摄影社的标准答案也是这个。
+changeFigure:chen-yinghe-smile-blink.webp -duration=165 -next;
+:她终于没忍住，先笑了。
+changeFigure:chen-yinghe-smile.webp -duration=165 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
+我:我来拿照片。举牌子的那张。
+陈映禾:你刚才走的时候，我就把相纸装好了。
+:她掀开纸箱盖子。一台巴掌大的照片打印机嗡嗡地转，吐出一张只有黄色的脸。
+我:我今天气色挺别致的。
+陈映禾:等一下，还要再进去三次。
+:我看着自己被机器吞回去，又红着脸出来。最后一次，照片上多了一小块青绿色。
+我:等会儿，右下角这是什么？
+陈映禾:……我的头发。风太大了。
+:她捏着照片，抽出一把小剪刀。
+我:留着吧。今天难得有一张合照。
+changeFigure:chen-yinghe-shy.webp -duration=165 -animationFlag=on -eyesOpen=chen-yinghe-shy.webp -eyesClose=chen-yinghe-shy-blink.webp -next;
+陈映禾:按这个标准，我跟校长也合过影。
+我:也有头发？
+陈映禾:镜头盖。掉在他脚边了。
+changeFigure:none -next;
+changeBg:lakeside-sunset.webp -next;
+:我们把纸箱送回活动室，沿着小蠡湖往食堂走。她每走两步就把手心摊开，看一眼那张照片。
+changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
+我:怎么，还是想剪？
+陈映禾:我在算钱。一张相纸两块六，你这张印歪了，按两块五收。
+我:那我转给你。
+陈映禾:好。备注写「陈映禾同学明天下午有空吗」。
+:我刚点开手机，抬起头。她的耳朵已经红了，脸倒是还绷得住。
+changeFigure:chen-yinghe-shy.webp -duration=165 -animationFlag=on -eyesOpen=chen-yinghe-shy.webp -eyesClose=chen-yinghe-shy-blink.webp -next;
+陈映禾:明天周三，社里拍招新照。缺个人帮我把外套还有书包看一下。
+我:能给我个更有技术含量的职位吗？
+陈映禾:行。你站在地上，帮我判断地平线平不平。
+我:几点上班？
+:她把照片抵在相机包上，低头写了几笔。圆眼镜里，湖面上的太阳也跟着落下去。
+陈映禾:四点五十，梧桐道。记得带眼睛。
+我:陈老师，工资呢？
+陈映禾:日结。干满一天，退你两块五。
+changeFigure:none -next;
+:回去以后我才发现，她在照片背面写的是「明天可以一起吃晚饭吗」。
+:底下画了两个小方框。一个写「可以」，另一个写「可以，想吃面」。
+:序章完  ·  两块五的合照
+changeScene:first-chen.txt;

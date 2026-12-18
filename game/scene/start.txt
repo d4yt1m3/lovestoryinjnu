@@ -42,11 +42,26 @@ setVar:linBond=1;
 changeFigure:lin-wanqing-smile-blink.webp -duration=165 -next;
 林晚晴:骗你的。我叫林晚晴，大三。你看背面。
 :卡片背后，一只戴歪帽子的兔子举着箭头。箭头指向一间教室的门牌号。
+changeFigure:none -next;
+:晾衣绳的另一头，一只手拨开两张卡片。一副圆眼镜从缝里探出来。
+changeFigure:chen-yinghe-smile.webp -enter=enter-from-right-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
+？？？:红马甲同学，方便看一下吗？早上拍东门，你刚好经过。
+:她把相机转过来。画面里，我举着路牌往左指，身后的新生齐刷刷往右走。
+我:能把箭头转过来吗？
+？？？:可以。不过那样你的手腕就得去校医院了。
+setVar:chenBond=1;
+陈映禾:我叫陈映禾，摄影社的。也是大二。这张我能留吗？不往外发。
+我:留吧。也给我一张？以后拿它提醒自己。
+陈映禾:行，等会儿来摊位拿。看见那块写着「摄影社」的牌子了吗？
+我:看见了。
+changeFigure:chen-yinghe-smile-blink.webp -duration=165 -next;
+陈映禾:我刚刚扶正了。你就别碰了啊。
+changeFigure:none -next;
 changeBg:classroom-afternoon.webp -next;
 changeFigure:lin-wanqing-smile.webp -duration=165 -animationFlag=on -eyesOpen=lin-wanqing-smile.webp -eyesClose=lin-wanqing-smile-blink.webp -next;
-林晚晴:我们借了这间教室做手工书。她负责画，我负责装订。现在还缺一个人。
+林晚晴:我们借了这间教室做手工书。知夏负责画，我负责装订。现在还缺一个人。
 我:负责什么？
 林晚晴:把今天的故事写完。你看，最后一页还空着。
 changeFigure:none -next;
-:窗外的树影爬上了黑板。知夏约我去湖边补画最后一景，晚晴学姐在窗边给书穿线。
-choose:带上彩铅，去湖边找知夏:xu.txt|留下来，陪晚晴把书订好:lin.txt;
+:窗外的树影爬上了黑板。知夏约我去湖边补画最后一景，晚晴学姐在给书穿线。手机一响，映禾说照片也快印好了。
+choose:带上彩铅，去湖边找知夏:xu.txt|留下来，陪晚晴把书订好:lin.txt|回摄影社，找映禾拿照片:chen.txt;

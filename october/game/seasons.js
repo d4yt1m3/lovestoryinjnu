@@ -32,11 +32,13 @@ window.Seasons = (() => {
     ['许知夏','恋人','xu-finale','今天地图上又多了一条小路。','从我这里，到你身边。'],
     ['许知夏','挚友','ginkgo','下一版地图的署名顺序，','石头剪刀布，三局两胜！'],
     ['林晚晴','恋人','lin-finale','这一次，借阅期限由我来填。','写到纸的背面，也还没写完。'],
-    ['林晚晴','挚友','spring','靠窗的位子还空着。','新稿子到了，老规矩，你先读。']
+    ['林晚晴','挚友','spring','靠窗的位子还空着。','新稿子到了，老规矩，你先读。'],
+    ['陈映禾','恋人','chen-finale','自拍倒计时只剩一秒。','来得及，再靠近一点。'],
+    ['陈映禾','挚友','lakeside-sunset','下次换我给你看包。','地平线就交给你啦。']
   ];
   const key=['LoveStoryInJNU','letters',1].join('.');
   function collected(){
-    try{return Number(localStorage.getItem(key))&15}catch{return 0}
+    try{return Number(localStorage.getItem(key))&63}catch{return 0}
   }
   function Card({index,close,archive=false}){
     const [name,relation,pic,a,b]=cards[index];
@@ -56,8 +58,8 @@ window.Seasons = (() => {
         h('footer',null,error?'浏览器未允许保存明信片':archive?'江南来信':'故事完　·　已收进江南来信',btn('翻面',()=>flip(!reverse),'turn'),btn(archive?'返回':'回到标题',close,'oct-confirm'))));
   }
   function End({options,finish}){
-    const id=options[0].text.includes('知夏')?'xu':'lin';
-    const index=(id==='xu'?0:2)+(window.Campus.ending(id)===2?1:0);
+    const id=options[0].text.includes('映禾')?'chen':options[0].text.includes('知夏')?'xu':'lin';
+    const index=(id==='xu'?0:id==='lin'?2:4)+(window.Campus.ending(id)===2?1:0);
     return h(Card,{index,close:()=>finish(0)});
   }
   function Letters(){
@@ -67,7 +69,7 @@ window.Seasons = (() => {
     if(i===-2)return btn(h('span',{className:'Title_button_text'},'江南来信'),()=>select(-1),'Title_button');
     if(i>=0)return h(Card,{index:i,archive:true,close:()=>select(-1)});
     return h('section',{className:'october afterword',role:'dialog'},h('div',{className:'oct-sheet'},
-      h('header',null,'江南来信',h('small',null,'已收到　'+cards.filter((_,j)=>bits&1<<j).length+' / 4')),
+      h('header',null,'江南来信',h('small',null,'已收到　'+cards.filter((_,j)=>bits&1<<j).length+' / '+cards.length)),
       h('div',{className:'mailbox'},cards.map(([name,rel,pic],j)=>{
         const open=bits&1<<j;
         return btn(h('span',null,name+'　·　'+(open?rel:'未寄达')),()=>select(j),'envelope',{key:j,disabled:!open,style:open?{backgroundImage:'url(./game/background/'+pic+'.webp)'}:{}});

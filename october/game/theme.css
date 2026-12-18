@@ -4,9 +4,10 @@
 .title-enter-container__center-text > div {color:white!important;letter-spacing:.26em;text-shadow:0 3px 16px #3d426a}
 .Title_main::before {
   content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,#fffdf7ed, #fff8f1bd 21%, transparent 50%),
-    url('./figure/xu-zhixia-smile.webp') 57% 100% / auto 94% no-repeat,
-    url('./figure/lin-wanqing-smile.webp') 96% 100% / auto 99% no-repeat;
+  background:linear-gradient(90deg,#fffdf7ed, #fff8f1bd 21%, transparent 43%),
+    url('./figure/xu-zhixia-smile.webp') 37% 100% / auto 91% no-repeat,
+    url('./figure/lin-wanqing-smile.webp') 115% 100% / auto 98% no-repeat,
+    url('./figure/chen-yinghe-smile.webp') 73% 100% / auto 87% no-repeat;
 }
 .Title_main .Title_buttonList {padding:370px 0 0 300px;background:none!important}
 .Title_buttonList::before {

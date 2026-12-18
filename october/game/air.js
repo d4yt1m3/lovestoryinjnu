@@ -11,7 +11,7 @@
     if (/ginkgo/.test(bg)) return 'ginkgo';
     if (/spring|finale/.test(bg)) return 'spring';
     if (/lin-listen/.test(bg)) return 'quiet';
-    if (/road-night/.test(bg)) return ['xu', 'lin'].includes(scene) ? 'rain' : 'night';
+    if (/road-night/.test(bg)) return ['xu', 'lin','chen'].includes(scene) ? 'rain' : 'night';
     if (/bookmark/.test(bg)) return 'night';
     if (/classroom/.test(bg)) return scene === 'october-xu' ? 'call' : 'room';
     if (/lakeside/.test(bg)) return 'lake';

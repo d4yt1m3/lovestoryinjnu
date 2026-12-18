@@ -1,0 +1,84 @@
+setVar:campusScene=23;
+bgm:spring.mp3 -volume=49;
+changeBg:spring.webp -next;
+:第五章　延时十秒  ·  陈映禾
+:三月，小蠡湖边。地上一截粉笔线，线上两个小叉。陈映禾说，只要站在这里，就不会把身后的桥挡住。
+changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
+我:这次还是二十秒？
+陈映禾:十秒。上次有十秒钟不知道该干吗，站得像等红灯。
+jumpLabel:scarf -when=chenWinter==1;
+:她打开相机包，先掏出两个带盖的茶杯。
+陈映禾:你看，今天我也带了两个。
+陈映禾:少糖的奶茶归我。我得喝一口你的，比较一下。
+jumpLabel:timer;
+label:scarf;
+:她伸手到我衣领下面摸了一把，摸出来那只夹子。
+陈映禾:让你还我，没让你夹在自己身上。
+我:万一哪天在路上碰到了呢？夹了一个月，今天总算碰到了。
+:她低头摆弄了两下，把夹子别回我领口。
+陈映禾:再借你一个月。
+label:timer;
+changeFigure:none -next;
+:映禾按下快门，跑到我旁边，站好。红灯闪了两下，熄了。
+:第一张，她在看我。第二张，我在看她。第三张，我们互相盯着，谁都不肯先转头。
+changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
+陈映禾:再来一次。你这回看镜头，我想留一张我看着你的。
+:她说得太顺口，过了好几秒，才意识到自己把哪句话说出来了。
+changeFigure:chen-yinghe-shy.webp -duration=165 -animationFlag=on -eyesOpen=chen-yinghe-shy.webp -eyesClose=chen-yinghe-shy-blink.webp -next;
+:一阵风吹过来。她的短发扫到镜片，挡住半边眼睛。
+陈映禾:寒假我妈问我，等下次带这个同学回来吃饭，你想让我怎么介绍他？
+:她没去按快门。我们两个还站在粉笔画的小叉上，脚尖隔着一寸。
+陈映禾:我想先听听你想怎么说。
+changeFigure:none -next;
+choose:我喜欢你，映禾。想做你男朋友:love|我想做那个能陪你拍到老的朋友:friend;
+label:love;
+setVar:chenEnding=1;
+我:我喜欢你，映禾。想做你男朋友。
+:湖边一阵叮铃铃。两个骑车的人按着铃过去了。她还站在原地，镜片里闪着很细的光。
+我:刚才那句，听清了吗？
+陈映禾:听清了。快，你拿手机拍我一下。我现在肯定笑得特别好看。
+changeBg:chen-finale.webp -next;
+unlockCg:chen-finale.webp -name=她说现在就拍;
+:她跑过去把相机从架子上摘下来，抱在怀里。回头看我时，圆眼镜都被笑鼓了的脸颊顶起来了。
+:我掏出手机，按了一下。
+我:陈映禾同学，这一张可以留吗？
+陈映禾:可以。我也喜欢你。刚才按快门的那位同学，今天开始是我男朋友了。
+jumpLabel:extra -when=chenBond>7;
+jumpLabel:together;
+label:extra;
+:她在手机上点开一个上了锁的小相册。第一张，是我举着箭头站在东门，右下角有一绺青绿色的头发。
+:她往左一划。原来还有下一张。照片里，我把牌子端端正正举好了，冲她笑得特别傻。
+我:这张怎么不给我？
+陈映禾:你想想，开学第一天，我就跟你说「你再冲我笑一次，我喜欢这张」，合适吗？
+我:现在合适了。
+陈映禾:好。你再冲我笑一次。
+label:together;
+:她往那个小叉上一站，伸出了手。
+陈映禾:你站得那么远，女朋友都够不着了。
+:我把手机调成前置，握住她的手。这回，取景框里终于有了两个笑着看镜头的人。
+:第五章完  ·  再靠近一点
+jumpLabel:next;
+label:friend;
+setVar:chenEnding=2;
+我:映禾，我想当你的好朋友。等咱俩老得连三脚架都支不开了，还能在一块儿拍照的那种。
+changeFigure:chen-yinghe-shy.webp -duration=165 -animationFlag=on -eyesOpen=chen-yinghe-shy.webp -eyesClose=chen-yinghe-shy-blink.webp -next;
+:她用鞋跟蹭了蹭地上的粉笔线。白色的粉末粘在鞋边上，前后拖出很长的一道。
+陈映禾:那我今天得先回去了。
+我:好。我帮你拿……
+陈映禾:让我自己慢慢收。今天的三张，我过几天再发给你，行吗？
+changeFigure:none -next;
+:过了一个星期，我收到三张原图，外加一张摄影社招募海报。
+陈映禾:缺一个会修电脑的人。也能修三脚架的优先。
+我:我会。能面试吗？
+陈映禾:试用期到八十岁。到了八十，看你还能不能蹲下去。
+changeBg:clubs-afternoon.webp -next;
+changeFigure:chen-yinghe-smile.webp -enter=enter-from-left-v2 -animationFlag=on -eyesOpen=chen-yinghe-smile.webp -eyesClose=chen-yinghe-smile-blink.webp -next;
+:我扛着工具箱找到她。她给我让出半张椅子，把一块印着名字的小牌子别在我胸前。
+我:「陈映禾的朋友」。这算什么职位？
+陈映禾:你说的那个，要干好多年的。想退社我也不拦着。
+:她又低头去看那根总是滑下来的脚架。我捏住松掉的螺丝，等她拿扳手来。
+我:再拿一个螺母吧。这个要用到八十岁，得拧牢点。
+changeFigure:none -next;
+:第五章完  ·  试用期到八十岁
+label:next;
+changeScene:epilogue-chen.txt;
