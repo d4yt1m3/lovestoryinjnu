@@ -61,3 +61,6 @@
   #lihu-air[data-mode] { animation: none; }
   #lihu-air i { display: none; }
 }
+#lihu-air[data-mode=frost] i {border-radius:50%;background:white;box-shadow:0 0 9px #fff}
+#lihu-air[data-mode=spring] i {width:17px;height:26px;border-radius:85% 12%;background:#fff2f7;box-shadow:inset 5px 3px 6px #ffa9c7}
+#lihu-air[data-mode=ginkgo] i {width:36px;height:28px;clip-path:polygon(50% 100%,0 30%,20% 0,46% 0,50% 28%,59% 2%,80% 0,100% 31%);background:linear-gradient(#ffe773,#e29529)}

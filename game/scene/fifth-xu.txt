@@ -1,0 +1,146 @@
+setVar:campusScene=14;
+bgm:spring.mp3 -volume=48;
+changeBg:east-gate-morning.webp -next;
+:第五章　今天往哪边走  ·  许知夏
+:开学那天，我改签了早一班的车。一直到东门才给知夏发消息，打算吓她一跳。
+我:还有十分钟到东门。你在哪儿？
+许知夏:你先别过来！
+:我拖着箱子站在东门外，眼看一个粉色的脑袋从石头后面冒出来，又缩了回去。
+我:来不及了。箱子轮子刹不住。
+changeFigure:xu-zhixia-smile.webp -enter=enter-from-right-v2 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
+许知夏:按你报的车次，你起码还有两站地铁呢！
+我:那我往回坐两站？
+许知夏:敢走你试试。
+:她冲过来，一手抓住拉杆，另一只手里还攥着半张没写完的纸。
+我:「热烈欢迎……」怎么空了这么大一块？
+changeFigure:xu-zhixia-shy.webp -duration=165 -animationFlag=on -eyesOpen=xu-zhixia-shy.webp -eyesClose=xu-zhixia-shy-blink.webp -next;
+许知夏:写学长，显得咱俩不太熟。写名字，感觉像接旅行团。
+我:给我留着吧。我想好了自己填。
+:她把纸卷成筒，塞进我箱子旁边的网兜。一路上那半截白纸跟着箱子，一颠一颠。
+changeFigure:none -next;
+changeBg:spring.webp -next;
+:那张纸留在了我桌上。窗外的树冒了芽，知夏的第一条消息从「到站了吗」变成了「楼下，快，生煎要凉了」。
+:三月最后一个周五，我们终于凑齐了那本手账。为了给它选个封面，花掉了三顿午饭的时间。
+:最终胜出的是我那张接站牌。她把印着「热烈欢迎」的那条裁下来，在剩下的纸上画了东门。
+changeBg:classroom-afternoon.webp -next;
+changeFigure:xu-zhixia-smile.webp -enter=enter-from-right-v2 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
+许知夏:请作者做最后一次检查。确认没问题，就可以装订啦。
+:我捧着两叠刚印好的纸，从头翻到尾。翻到那几格空白时，我停了一下。
+:知夏画了个楼梯拐角。小小的人坐在台阶上，脸埋进膝盖里。身边摆着六个大拇指，个个比她脑袋还高。
+我:你把我画得有点吵。
+许知夏:这六个可救了我的命。一个都不许少。
+:旁边那页是我的。我拍下了歪掉的食堂，还在窗前摆了一台纸糊的笔记本电脑。
+许知夏:这是给谁加的座？
+我:给那天改到两点的我。坐这桌，一抬头就能看见你。
+jumpLabel:window -when=xuWinter==1;
+:她按了一下纸上的喇叭。恰好，我的手机里响起一阵呼呼的风。
+许知夏:一月十四号，风好大，红薯好甜，学长好……
+:我赶紧把录音掐掉。她在教室里笑得趴到了桌子上。
+许知夏:这句我现在知道怎么接了。
+jumpLabel:binding;
+label:window;
+:她在电脑背面添了一只长着兔耳朵的蜗牛。
+我:「明天见」？寒假过得怎么样？
+许知夏:过得很好。它从一月出发，今天总算爬到你旁边了。
+label:binding;
+:她拿出订书机。我帮她压住纸，咔哒两声，第一本就好了。
+:第二本落下去的时候，订书机只发出一声空响。
+我:没钉了？
+许知夏:包里有。你帮我找一下，笔袋旁边。
+:我从笔袋旁边摸出一小盒钉子。盒底挤着一截刚刚裁下来的纸。
+:「热烈欢迎」后面的空白，不知道什么时候已经填好了。
+:「热烈欢迎我喜欢的人回到无锡。」
+changeFigure:xu-zhixia-shy.webp -duration=165 -animationFlag=on -eyesOpen=xu-zhixia-shy.webp -eyesClose=xu-zhixia-shy-blink.webp -next;
+:我把那一截纸放回桌上。知夏没抬头，拿着空订书机，又按了两下。
+我:知夏。
+许知夏:到！
+我:你写的？
+许知夏:……嗯。本来想粘在你的那本里面。装订之前又撕下来了。
+我:怎么了？
+许知夏:万一你不想收呢。好好的一本书，翻开第一页就不敢往下看了。
+:她摸索着把订书机装好。弹簧啪地弹了回去。
+许知夏:后来我想了想。咱俩说好的，各写各的半边。你那半边该写什么，我猜了也不算。
+:她把两本书并排放好，又把笔推到我面前。
+许知夏:我喜欢你。来，轮到你了。
+changeFigure:none -next;
+choose:告诉她，我也喜欢她:love|诚实地告诉她，我想做朋友:friend;
+label:love;
+setVar:xuEnding=1;
+我:我也喜欢你，许知夏。想跟你谈恋爱。
+:笔尖在纸上顿出一个大墨点。我讲完了，手还没来得及写。
+changeFigure:xu-zhixia-smile.webp -enter=enter-from-right-v2 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
+许知夏:你……你先等我一下。
+:她推开椅子就往门外跑。我赶到走廊的时候，她正对着一面玻璃，使劲拍自己的脸。
+我:我说得太快了？
+许知夏:你知道我练了几遍吗？从寒假练到今天。你怎么一下子就说出来了！
+我:其实我也练了好些遍。
+我:每次练到「你愿不愿意做我女朋友」，你就从宿舍楼里出来，把生煎往我手里一塞。
+changeFigure:xu-zhixia-smile-blink.webp -duration=165 -next;
+许知夏:怪不得有两回，你对着袋子说「愿意」。
+changeFigure:none -next;
+changeBg:spring.webp -next;
+:她拉着我跑回了东门。我们站到迎新那天我举牌子的地方，把两本书摊在石头边上。
+许知夏:好了。手里没吃的。再来一遍。
+我:许知夏同学，你愿不愿意做我女朋友？
+许知夏:我愿意！
+changeBg:xu-finale.webp -next;
+unlockCg:xu-finale.webp -name=热烈欢迎我喜欢的人;
+:她的手伸过来，握住了我的。校门口进进出出那么多人，这回她连头都没低。
+jumpLabel:finger -when=xuHand==1;
+许知夏:我宣布，试用期结束。
+我:能问问试用结果吗？
+许知夏:以后想牵的时候，你可以直接来找我。
+jumpLabel:closer;
+label:finger;
+:她先勾住我的小指，接着一根一根，把剩下的手指也握好。
+许知夏:胶带呢？这次谁来借，我都不松手了。
+label:closer;
+jumpLabel:bonus -when=xuBond>8;
+jumpLabel:inside;
+label:bonus;
+setVar:xuKeepsake=1;
+许知夏:男朋友。手借我一下。
+我:不是正牵着吗？
+许知夏:另一只！
+:她把一张叠得只有指甲盖大的纸放进我掌心。打开，是一只紧紧抱着红箭头的兔子。
+许知夏:开学第一天画的。一直想给你，结果每次见了面，都舍不得。
+我:那今天怎么舍得了？
+许知夏:本人归我啦。
+label:inside;
+:我把那句「热烈欢迎」贴在扉页上。另一本的同一个位置，我一笔一画地写下了我的那一半。
+我:「到达以后，请给许知夏一个拥抱。」
+许知夏:咦，这人怎么光顾着写……
+:我把她轻轻抱住了。书页被风吹得哗哗响。她在我肩头笑，发梢蹭得我脸上好痒。
+:第五章完  ·  热烈欢迎
+jumpLabel:next;
+label:friend;
+setVar:xuEnding=2;
+我:知夏，我想继续跟你做朋友。之前牵你手的时候，我也想过我们在一起会是什么样。
+我:可你刚才问我，我最想留住的，还是我俩趴在桌上把一本书做完的时候。
+:她把那截纸翻了个面，指尖压着纸角，一点点捋平。
+changeFigure:xu-zhixia-shy.webp -enter=enter-from-right-v2 -animationFlag=on -eyesOpen=xu-zhixia-shy.webp -eyesClose=xu-zhixia-shy-blink.webp -next;
+许知夏:我想过你会这么说。好像还是要难过一下。
+我:对不起。那天牵手，我……
+许知夏:那天我很高兴。那一页我要留着，你不能赖账。
+:她把第二本书订好，递给了我。
+许知夏:这几个周五我想自己过。等我想好下一本画什么，再来找你。
+我:好。我等你消息。
+changeFigure:none -next;
+changeBg:spring.webp -next;
+:四月过去了。去食堂的路上偶尔碰到知夏，她跟室友坐一桌，远远地朝我摆摆手。
+:五月的一天，我在图书馆接到一条消息。
+许知夏:摄影助理，还接活吗？有工资，真金白银。
+我:多真？
+许知夏:班里要办个小展。预算二十。只要拍得好，二十全归你。
+:到教室才知道，题目叫《一个人的星期五》。她一个人去了无锡好些地方，画了满满一整面墙。
+changeFigure:xu-zhixia-smile.webp -enter=enter-from-right-v2 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
+许知夏:拍完这个，再帮我跟画合个影吧。
+我:你往左边站一点。对，别动。
+:按下快门之前，我看见她在脑袋上比了两只很长的耳朵。
+许知夏:哎，拍得真不错！下回咱们合作，署名我在前面。你有意见吗？
+我:有。工资得涨。
+许知夏:二十一。成交！
+changeFigure:none -next;
+:第五章完  ·  最佳拍档
+label:next;
+changeScene:epilogue-xu.txt;

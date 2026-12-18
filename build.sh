@@ -27,7 +27,7 @@ const fs = require("node:fs");
 const file = "dist/manifest.json";
 const manifest = JSON.parse(fs.readFileSync(file));
 manifest.name = manifest.short_name = "恋在江南";
-manifest.description = "江南大学校园恋爱短篇 · 迎新序章";
+manifest.description = "江南大学校园恋爱短篇 · 从迎新到下一个九月";
 fs.writeFileSync(file, JSON.stringify(manifest, null, 2));
 '
 node scripts/eyelids.cjs

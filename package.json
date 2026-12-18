@@ -3,9 +3,10 @@
   "private": true,
   "scripts": {
     "build": "bash build.sh",
+    "test": "npm run build && node scripts/story-test.cjs",
     "start": "npm run build && python3 serve.py",
     "october": "npm run build && python3 serve.py --october"
   },
-  "version": "0.1.2",
+  "version": "1.0.0",
   "license": "MIT"
 }

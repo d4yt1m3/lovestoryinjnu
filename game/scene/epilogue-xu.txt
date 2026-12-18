@@ -1,0 +1,63 @@
+setVar:campusScene=16;
+bgm:september.mp3 -volume=48;
+changeBg:east-gate-morning.webp -next;
+:尾声　又到九月  ·  许知夏
+:升上大三的第一天，我在江南大学东门，遇见一个穿红马甲的学妹。
+:她背对着我，举着一块指路牌。箭头端端正正，纹丝不动。
+我:学姐，设计学院怎么走啊？
+changeFigure:xu-zhixia-smile.webp -enter=enter-from-right-v2 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
+许知夏:沿这条路直走，到前面路口……学长？
+jumpLabel:partners -when=xuEnding==2;
+:她先看了看我，又看了看我手里的两个纸袋。
+许知夏:你今天不是要睡到中午吗？
+我:我女朋友第一天当学姐，得来看看。
+许知夏:你昨天还说，大三了，坚决不再早起。
+我:那是昨天。今天醒得早，发现手机上少了个人催我下楼。
+:她把指路牌往我手里一塞，接过纸袋，隔着袋子轻轻碰了碰我的手背。
+许知夏:亏你还记得。醋呢？
+我:左边。豆浆少糖，吸管插好了。
+:有个拖着箱子的男生问报到处在哪儿。我刚要转身，她一把按住了我的胳膊。
+许知夏:别动！你还记得去年怎么走丢的吗？
+我:记得。绕了两圈，还把你绕到我这儿来了。
+changeFigure:xu-zhixia-shy.webp -duration=165 -animationFlag=on -eyesOpen=xu-zhixia-shy.webp -eyesClose=xu-zhixia-shy-blink.webp -next;
+许知夏:其实第二圈的时候，我已经看见设计学院的牌子了。
+我:……那你还跟着我走？
+许知夏:你帽子快掉了，手里又全是东西。我想跟过去帮你捡。
+我:后来呢？
+changeFigure:xu-zhixia-smile.webp -duration=165 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
+许知夏:后来呀，一直没掉。害我只好主动跟你说话。
+:一阵风过来。我松了松帽扣，把帽子往她那边偏了偏。
+许知夏:学长，这都一年了，怎么还要我帮忙啊。
+:她踮起脚，把我的帽子戴正。趁帽檐挡住了旁边的视线，飞快地在我脸上亲了一下。
+changeFigure:none -next;
+:那天我举了整整一个钟头的箭头。没有指错一次路。
+:知夏就在旁边。想看她的时候，我只要稍稍偏一下头。
+:许知夏线完  ·  往你那边
+jumpLabel:postcard;
+label:partners;
+许知夏:哟，摄影老师。迟到三分钟，扣一块。
+我:你给的这二十一块钱里，还包括全勤啊？
+许知夏:学姐我现在有经费了。喏，新生手册一人一本，你也有。
+:她腾出一只手，从包里抽出一本巴掌大的册子。
+:一页是她的画，一页是我的照片。每页下边，都有一长条空格。
+我:这一栏呢？昨晚催着我多拍两张，我还以为怕印不满。
+许知夏:有人要拿回去跟妈妈打电话的。总得给别人留个地方写字吧。
+:一个新生凑过来，问能不能多拿一本。说她妹妹今年上高三，也想考到无锡来。
+许知夏:当然可以。你等我一下。
+:她在扉页画了两只兔子。一只拖着箱子，另一只穿着校服，背着比人还大的书包。
+新生:学姐，能签个名吗？
+changeFigure:xu-zhixia-smile-blink.webp -duration=165 -next;
+许知夏:听见没有！就说会有人找我签名吧！
+changeFigure:xu-zhixia-smile.webp -duration=165 -animationFlag=on -eyesOpen=xu-zhixia-smile.webp -eyesClose=xu-zhixia-smile-blink.webp -next;
+我:行行行，午饭我请。牌子给我，你慢慢签。
+:她写完，又把笔伸过来。
+许知夏:你也得签啊。最佳拍档，别躲镜头后面。
+:我们一人按住纸的一角。她签在前面，我签在后面。
+changeFigure:none -next;
+:等那两本手册消失在人群里，我们才发现，两个作者谁都没想起来拍张照。
+:好在还有一整箱，一整个九月。
+:许知夏线完  ·  署名请写两个人
+label:postcard;
+choose:收好知夏的明信片:finish;
+label:finish;
+end;
