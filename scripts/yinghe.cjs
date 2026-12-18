@@ -1,5 +1,7 @@
-// Original layered sprite. Regenerate the checked-in PNGs with Node and librsvg.
+// Original vector sprite study. Render to .cache/legacy with Node and librsvg.
 const fs=require('node:fs');
+// Keep the original vector studies separate from the finished game art.
+for (const dir of ['backgrounds','characters']) fs.mkdirSync('.cache/legacy/'+dir,{recursive:true});
 const {execFileSync}=require('node:child_process');
 const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const path=(d,fill='none',stroke='none',w=1,alpha=1)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" opacity="${alpha}"/>`;
@@ -101,7 +103,7 @@ function sprite(shy,closed,finale=false){
  return group(tilt,locks)+neck+outfit+folds+
  group(tilt,face(shy,closed)+bangs+fine)+camera+(finale?circle(521,556,51,'#252739','#101224',3)+box(485,545,72,23,7,'#37394a'):'')+arms;
 }
-function render(name,xml){execFileSync('rsvg-convert',['-o','assets/'+name+'.png'],{input:xml})}
+function render(name,xml){execFileSync('rsvg-convert',['-o','.cache/legacy/'+name+'.png'],{input:xml})}
 for(const shy of [false,true])for(const closed of [false,true]){
   render('characters/chen-yinghe-'+(shy?'shy':'smile')+(closed?'-blink':''),svg(1024,1536,sprite(shy,closed)));
 }

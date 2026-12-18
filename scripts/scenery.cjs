@@ -1,5 +1,7 @@
-// Render the five seasonal stage layouts. Run once with Node and librsvg.
+// Original seasonal studies. Render to .cache/legacy with Node and librsvg.
 const fs=require('node:fs');
+// Keep the original vector studies separate from the finished game art.
+for (const dir of ['backgrounds','characters']) fs.mkdirSync('.cache/legacy/'+dir,{recursive:true});
 const {execFileSync}=require('node:child_process');
 let seed=44;
 const rand=()=> (seed=seed*16807%2147483647)/2147483647;
@@ -92,5 +94,5 @@ for(const name of ['winter','ginkgo','spring','xu-finale','lin-finale']){
     });
   }
   const svg='<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs>'+defs+'</defs>'+body+'</svg>';
-  execFileSync('rsvg-convert',['-o','assets/backgrounds/'+name+'.png'],{input:svg});
+  execFileSync('rsvg-convert',['-o','.cache/legacy/backgrounds/'+name+'.png'],{input:svg});
 }

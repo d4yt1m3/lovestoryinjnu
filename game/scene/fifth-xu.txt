@@ -78,7 +78,7 @@ changeFigure:xu-zhixia-smile.webp -enter=enter-from-right-v2 -animationFlag=on -
 changeFigure:xu-zhixia-smile-blink.webp -duration=165 -next;
 许知夏:怪不得有两回，你对着袋子说「愿意」。
 changeFigure:none -next;
-changeBg:spring.webp -next;
+changeBg:east-gate-morning.webp -next;
 :她拉着我跑回了东门。我们站到迎新那天我举牌子的地方，把两本书摊在石头边上。
 许知夏:好了。手里没吃的。再来一遍。
 我:许知夏同学，你愿不愿意做我女朋友？
